@@ -16,7 +16,7 @@ Before you start: wallet connected on Fuji with a few cents of test AVAX, the ap
 2. **Swap dollars for PKR (30 s).** Enter 100. Point at the rate (about PKR 276.6 per dollar from the on-chain oracle) and the 0.30% fee. Confirm. Open the transaction link. Say: "The rate and the fee are on the screen before I sign. First time it is two taps, allow then swap."
 3. **Swap AVAX for PKR in one step (30 s).** Open **Pools**, AVAX. Sell 0.004 AVAX. Say: "Plain AVAX in, PKR out, no waiting. The pool is small on purpose, so I keep the trade small. The 0.30% fee goes to whoever adds to the pool."
 4. **Show the hourly auction (20 s).** Open **Auction**. Show the countdown and the line "Last round cleared at ...". Say: "Every hour, everyone in the round trades at one price. There is no priority inside a round. The fee is 0.10%."
-5. **Show it lives on-chain (20 s).** Say: "This page is served by a contract, `KerbSite.html()`. There is no web server to take down." Show the contract on the explorer and the byte count (about ~722 KB). Do not scroll the raw output.
+5. **Show it lives on-chain (20 s).** Say: "This page is served by a contract, `KerbSite.html()`. There is no web server to take down." Show the contract on the explorer and the byte count (about ~739 KB). Do not scroll the raw output.
 6. **One more thing (20 s).** In **Pools**, switch to Gold and buy 100 PKR of gold. Say: "The same pool contract lists metals and Pakistani stocks against PKR."
 
 ## Why Avalanche (15 seconds)

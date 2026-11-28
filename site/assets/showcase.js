@@ -18,6 +18,48 @@
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
   ready(function () {
+
+    /* ---- "where next" popup (overview only) ----
+       Opens once per browser session a moment after the overview loads. Skipped for deep links
+       and for people who already scrolled or clicked, since they are exploring. A footer button
+       reopens it. It is a non-modal <dialog>: no backdrop, no focus trap, the page stays usable. */
+    document.querySelectorAll("dialog[data-guide]").forEach(function (dlg) {
+      if (typeof dlg.show !== "function") return;
+      var KEY = "kerb-guide-seen", opener = null, timer = 0;
+      function seen() { try { return window.sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+      function mark() { try { window.sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+      function open(from) {
+        if (dlg.open) return;
+        opener = from || null;
+        dlg.show();
+        mark();
+        /* show() moves focus into the note; on the automatic open, give it back so no ring appears
+           and the visitor's place on the page is untouched. A deliberate reopen keeps focus inside. */
+        if (!from && document.activeElement && dlg.contains(document.activeElement)) document.activeElement.blur();
+      }
+      function close() { if (dlg.open) dlg.close(); }
+      dlg.addEventListener("close", function () {
+        mark();
+        if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+        opener = null;
+      });
+      dlg.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-guide-close]") : null;
+        if (b) close();
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.open) close(); });
+      document.querySelectorAll("[data-guide-open]").forEach(function (b) {
+        b.addEventListener("click", function () { open(b); });
+      });
+      var deep = location.hash.indexOf("#", 1) > 0;                      /* #/docs#risks style links */
+      if (!seen() && !deep) {
+        timer = window.setTimeout(function () { open(null); }, 3500);
+        var cancel = function () { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+        var onScroll = function () { if (window.scrollY > 900) cancel(); };   /* already reading the page */
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+    });
+
     /* ---- machine drawing: tag focus ---- */
     document.querySelectorAll("[data-draw]").forEach(function (root) {
       var tags = Array.prototype.slice.call(root.querySelectorAll("[data-tag]"));

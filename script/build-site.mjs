@@ -114,6 +114,7 @@ for (const k of ["earn", "stocks", "pools", "demo", "core", "showcase"]) {
 }
 const jsApp = enc(noV(rd(JS.app)));
 const jsMotion = enc(noV(rd(JS.motion)));
+const jsShowcase = enc(noV(rd(JS.showcase)));
 const router = rd("script/site-router.js");
 if (/<\/script/i.test(router)) throw new Error("router contains </script");
 
@@ -130,6 +131,7 @@ const out =
   `<script type="application/json" id="k-manifest">${manifestJson}</script>\n` +
   `<script data-k="js:app">${jsApp}</script>\n` +
   `<script data-k="js:motion">${jsMotion}</script>\n` +
+  `<script data-k="js:showcase-live">${jsShowcase}</script>\n` +
   `<script id="k-router">${router}</script>\n</body></html>\n`;
 
 const legacy = join(root, "frontend/kerb.built.legacy.html");

@@ -422,6 +422,25 @@
     </section>
   </main>
 
+  <dialog class="kguide" id="guide" aria-labelledby="guide-title" data-guide>
+    <div class="kguide__panel">
+      <button class="kguide__close" type="button" data-guide-close aria-label="Close this note">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>
+      </button>
+      <p class="kguide__title" id="guide-title">Want to go deeper?</p>
+      <a class="kguide__row" href="docs.html" data-guide-link>
+        <span class="kguide__dot kguide__dot--blue" aria-hidden="true"></span>
+        <span class="kguide__text"><strong>Technical docs</strong><span>Contracts, fees, how to call them</span></span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+      </a>
+      <a class="kguide__row" href="pitch.html" data-guide-link>
+        <span class="kguide__dot kguide__dot--green" aria-hidden="true"></span>
+        <span class="kguide__text"><strong>Full overview</strong><span>Why Kerb, what backs PKR</span></span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+      </a>
+    </div>
+  </dialog>
+
   <footer class="site-foot">
     <div class="wrap">
       <div class="foot-grid">
@@ -442,6 +461,7 @@
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Try the demo</a></li>
             <li><a href="pitch.html">Pitch and platform guide</a></li>
+            <li><button class="kguide__reopen" type="button" data-guide-open>Docs or pitch? Help me choose</button></li>
             <li><a href="docs.html">Technical guide</a></li>
             <li><a href="index.html#how-title">How Kerb works</a></li>
           </ul>

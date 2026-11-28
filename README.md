@@ -106,7 +106,7 @@ cast call 0x4e4c544DAC174C505524cE90Ae00f8b099590048 'html()(string)' \
   --rpc-url https://avalanche-fuji-c-chain-rpc.publicnode.com
 ```
 
-The output is the whole app as one document (about 722 KB in 31 chunks, fonts embedded, no external requests). Save it as `index.html` and open it. The pages are hash routes: `#/`, `#/pitch`, `#/docs`, `#/demo`, `#/app` and `#/app/{swap,auction,earn,credit,stocks,pools}`.
+The output is the whole app as one document (about 739 KB in 31 chunks, fonts embedded, no external requests). Save it as `index.html` and open it. The pages are hash routes: `#/`, `#/pitch`, `#/docs`, `#/demo`, `#/app` and `#/app/{swap,auction,earn,credit,stocks,pools}`.
 
 ## Run it yourself
 
