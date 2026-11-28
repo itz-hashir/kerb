@@ -3808,6 +3808,8 @@ pre { overflow-x: auto; max-width: 100%; }
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="index.html" aria-current="page">Overview</a>
         <a href="app/">Wallet</a>
+        <a href="app/auction.html">Auction</a>
+        <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html">Demo</a>
       </nav>
@@ -4124,7 +4126,7 @@ pre { overflow-x: auto; max-width: 100%; }
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Try the demo</a></li>
             <li><a href="docs.html">Technical guide</a></li>
-            <li><a href="index.html#system-title">How Kerb works</a></li>
+            <li><a href="index.html#how-title">How Kerb works</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -4157,6 +4159,8 @@ pre { overflow-x: auto; max-width: 100%; }
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="index.html" aria-current="page">Overview</a>
         <a href="app/">Wallet</a>
+        <a href="app/auction.html">Auction</a>
+        <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html">Demo</a>
       </nav>
@@ -4473,7 +4477,7 @@ pre { overflow-x: auto; max-width: 100%; }
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Try the demo</a></li>
             <li><a href="docs.html">Technical guide</a></li>
-            <li><a href="index.html#system-title">How Kerb works</a></li>
+            <li><a href="index.html#how-title">How Kerb works</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -4506,6 +4510,8 @@ pre { overflow-x: auto; max-width: 100%; }
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="index.html">Overview</a>
         <a href="app/">Wallet</a>
+        <a href="app/auction.html">Auction</a>
+        <a href="app/pools.html">Pools</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="demo.html">Demo</a>
       </nav>
@@ -4699,7 +4705,7 @@ buy:  gross = kpkrIn * 1e8 / price
           <p>
             BatchFX runs one order book per market and one epoch at a time. The Fuji deployment
             sets a one-hour <code>epochDuration</code>. Orders can be submitted only before the
-            epoch ends. At most 128 live orders fit in an epoch.
+            epoch ends. At most 48 live orders fit in an epoch.
           </p>
           <h3>Markets and prices</h3>
           <p>
@@ -5377,7 +5383,7 @@ console.log({ chain: chain.name, pkrPerUsd });
             PegModule pays only from funded balances. Large orders can revert for insufficient
             kPKR or USDT inventory, and no mint function can rescue the trade. AdvancePool exits
             are capped by idle kPKR; outstanding receivables do not become liquid just because a
-            lender wants out. BatchFX orders may not fill, the book accepts at most 128 orders per
+            lender wants out. BatchFX orders may not fill, the book accepts at most 48 orders per
             epoch, and settlement must happen before anyone can claim. A delayed settlement also
             delays the next epoch because it starts at settlement time.
           </p>
@@ -5550,7 +5556,7 @@ console.log({ chain: chain.name, pkrPerUsd });
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Interactive demo</a></li>
             <li><a href="docs.html">Documentation</a></li>
-            <li><a href="index.html#system-title">System overview</a></li>
+            <li><a href="index.html#how-title">System overview</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -5584,6 +5590,8 @@ console.log({ chain: chain.name, pkrPerUsd });
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="index.html">Overview</a>
         <a href="app/">Wallet</a>
+        <a href="app/auction.html">Auction</a>
+        <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html" aria-current="page">Demo</a>
       </nav>
@@ -5928,7 +5936,7 @@ PegModule:
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Interactive demo</a></li>
             <li><a href="docs.html">Documentation</a></li>
-            <li><a href="index.html#system-title">System overview</a></li>
+            <li><a href="index.html#how-title">System overview</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -5962,6 +5970,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -6188,6 +6198,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -6434,7 +6446,7 @@ PegModule:
 
                 <div class="field">
                   <label for="avax-limit">The worst rate you'll accept (PKR per AVAX)</label>
-                  <input id="avax-limit" type="text" inputmode="decimal" autocomplete="off" value="3200">
+                  <input id="avax-limit" type="text" inputmode="decimal" autocomplete="off" value="1600">
                   <small class="mono" id="avax-limit-wad"></small>
                 </div>
 
@@ -6535,6 +6547,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -6691,6 +6705,7 @@ PegModule:
               <span><b class="num" id="batch-orders">…</b> orders this round</span>
               <span id="batch-state">reading</span>
             </div>
+            <p class="hint" id="batch-last" hidden></p>
 
             <div class="batch-tools">
               <div class="countdown-block">
@@ -6828,6 +6843,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -7192,6 +7209,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -7437,6 +7456,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -7724,6 +7745,8 @@ PegModule:
       <nav class="nav" id="site-nav" data-nav aria-label="Primary">
         <a href="../index.html">Overview</a>
         <a href="index.html" aria-current="page">Wallet</a>
+        <a href="auction.html">Auction</a>
+        <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
       </nav>
@@ -8692,7 +8715,7 @@ PegModule:
       var btns = document.querySelectorAll("#pp-picker button");
       for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-market") === key));
       setText("pp-title", m.pair);
-      dir = "sell"; edited = false;
+      dir = m.native ? "sell" : "buy"; edited = false;
       res = { a: null, k: null, supply: null }; mine = 0n; bals = { asset: null, kpkr: null };
       syncDir();
       $("pp-add-asset").value = m.swapDef; $("pp-add-kpkr").value = ""; $("pp-rm-shares").value = "";
@@ -10414,8 +10437,8 @@ PegModule:
     var updatedAt = await K.read.oracleUpdatedAt().catch(function () { return null; });
     if (updatedAt != null) {
       var age = Math.max(0, Math.floor(Date.now() / 1000) - Number(updatedAt));
-      setText("sell-age", age + "s ago");
-      setText("buy-age", age + "s ago");
+      setText("sell-age", ago(age));
+      setText("buy-age", ago(age));
     }
 
     /* Peg inventory: inventory() -> (kpkrBalance, usdtBalance), two 32-byte words */
@@ -10469,6 +10492,25 @@ PegModule:
 
     if (epoch != null) setText("batch-epoch", epoch.toString());
     if (orders != null) setText("batch-orders", orders.toString());
+
+    /* last settled round: look back a few rounds and show the most recent clearing price */
+    var lastEl = $("batch-last");
+    if (lastEl && epoch != null) {
+      var found = false;
+      try {
+        for (var ep = epoch; ep >= 0n && ep > epoch - 8n && !found; ep--) {
+          var st = await K.ethCall(ADDR.batchFx, K.calldata.settlementOf(ADDR.batchFx, marketId, ep).data);
+          if (BigInt("0x" + st.slice(2, 66)) === 1n) {
+            var price = BigInt("0x" + st.slice(66, 130));
+            var mk = marketOf(marketId);
+            lastEl.textContent = "Last round (" + ep + ") cleared at " + K.fmt.units(price, mk.priceDp, 2) + " PKR per " + mk.symbolA + ".";
+            found = true;
+          }
+        }
+      } catch (e) { /* leave hidden */ }
+      lastEl.hidden = !found;
+      if (!found) { lastEl.hidden = false; lastEl.textContent = "No round has closed on this market yet."; }
+    }
 
     if (tts != null) {
       state.batchDeadline = Math.floor(Date.now() / 1000) + Number(tts);
@@ -10695,6 +10737,12 @@ PegModule:
   /* ------------------------------------------------------------------------
      Form submit handlers
      ------------------------------------------------------------------------ */
+  function ago(sec) {
+    if (sec < 90) return sec + " s ago";
+    if (sec < 5400) return Math.round(sec / 60) + " min ago";
+    return Math.round(sec / 3600) + " h ago";
+  }
+
   function wireFaucet() {
     on("faucet-usdt", "click", async function () {
       if (!requireWallet()) return;
@@ -10847,7 +10895,7 @@ PegModule:
       setText("avax-pay-note", dir === "in"
         ? "Your AVAX joins this hour’s auction. You get a receipt number, and PKR arrives when the auction closes."
         : "Your PKR join this hour’s auction. You get a receipt number. Collect your AVAX after it closes.");
-      setText("avax-submit", dir === "in" ? "Swap AVAX for PKR" : "Swap PKR for AVAX");
+      setText("avax-submit", "Join the hourly auction");
       updateAvaxEstimate();
     }
     function updateAvaxEstimate() {

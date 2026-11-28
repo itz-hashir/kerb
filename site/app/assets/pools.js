@@ -77,7 +77,7 @@
       var btns = document.querySelectorAll("#pp-picker button");
       for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-market") === key));
       setText("pp-title", m.pair);
-      dir = "sell"; edited = false;
+      dir = m.native ? "sell" : "buy"; edited = false;
       res = { a: null, k: null, supply: null }; mine = 0n; bals = { asset: null, kpkr: null };
       syncDir();
       $("pp-add-asset").value = m.swapDef; $("pp-add-kpkr").value = ""; $("pp-rm-shares").value = "";

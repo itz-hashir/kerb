@@ -165,8 +165,8 @@
     var updatedAt = await K.read.oracleUpdatedAt().catch(function () { return null; });
     if (updatedAt != null) {
       var age = Math.max(0, Math.floor(Date.now() / 1000) - Number(updatedAt));
-      setText("sell-age", age + "s ago");
-      setText("buy-age", age + "s ago");
+      setText("sell-age", ago(age));
+      setText("buy-age", ago(age));
     }
 
     /* Peg inventory: inventory() -> (kpkrBalance, usdtBalance), two 32-byte words */
@@ -220,6 +220,25 @@
 
     if (epoch != null) setText("batch-epoch", epoch.toString());
     if (orders != null) setText("batch-orders", orders.toString());
+
+    /* last settled round: look back a few rounds and show the most recent clearing price */
+    var lastEl = $("batch-last");
+    if (lastEl && epoch != null) {
+      var found = false;
+      try {
+        for (var ep = epoch; ep >= 0n && ep > epoch - 8n && !found; ep--) {
+          var st = await K.ethCall(ADDR.batchFx, K.calldata.settlementOf(ADDR.batchFx, marketId, ep).data);
+          if (BigInt("0x" + st.slice(2, 66)) === 1n) {
+            var price = BigInt("0x" + st.slice(66, 130));
+            var mk = marketOf(marketId);
+            lastEl.textContent = "Last round (" + ep + ") cleared at " + K.fmt.units(price, mk.priceDp, 2) + " PKR per " + mk.symbolA + ".";
+            found = true;
+          }
+        }
+      } catch (e) { /* leave hidden */ }
+      lastEl.hidden = !found;
+      if (!found) { lastEl.hidden = false; lastEl.textContent = "No round has closed on this market yet."; }
+    }
 
     if (tts != null) {
       state.batchDeadline = Math.floor(Date.now() / 1000) + Number(tts);
@@ -446,6 +465,12 @@
   /* ------------------------------------------------------------------------
      Form submit handlers
      ------------------------------------------------------------------------ */
+  function ago(sec) {
+    if (sec < 90) return sec + " s ago";
+    if (sec < 5400) return Math.round(sec / 60) + " min ago";
+    return Math.round(sec / 3600) + " h ago";
+  }
+
   function wireFaucet() {
     on("faucet-usdt", "click", async function () {
       if (!requireWallet()) return;
@@ -598,7 +623,7 @@
       setText("avax-pay-note", dir === "in"
         ? "Your AVAX joins this hour’s auction. You get a receipt number, and PKR arrives when the auction closes."
         : "Your PKR join this hour’s auction. You get a receipt number. Collect your AVAX after it closes.");
-      setText("avax-submit", dir === "in" ? "Swap AVAX for PKR" : "Swap PKR for AVAX");
+      setText("avax-submit", "Join the hourly auction");
       updateAvaxEstimate();
     }
     function updateAvaxEstimate() {

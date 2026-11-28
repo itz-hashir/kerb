@@ -6,3 +6,5 @@ broadcast/
 site/.vercel/
 *.log
 node_modules/
+__pycache__/
+*.pyc

@@ -60,15 +60,14 @@ Pools and price feed (added during the hackathon). Every pool is a constant-prod
 | LUCK/PKR pool, token xLUCK | `0xA19092b11410516c9b8910DCfc4feB2c62e300a8`, `0xd8F0B711381B7623945224c2387AcF3e68e8C648` |
 | PsxFeed (OGDC share price) | `0x0D6B428e30d064431BA8caED7BE5c94c46f7fF92` |
 
-PsxFeed is a second `PkrOracle` instance. `/root/.kerb/bin/psx_feed.py` reads the last close from the public PSX company page and pushes it with a push-only key (cron, every 30 minutes on weekdays). The gold, silver, platinum and extra stock tokens are testnet stand-ins issued by the deployer up to a self-set reserve cap. There is no real custody or KYC.
+PsxFeed is a second `PkrOracle` instance. `offchain/psx_feed.py` reads the last close from the public PSX company page and pushes it with a push-only key (cron, every 30 minutes on weekdays). The gold, silver, platinum and extra stock tokens are testnet stand-ins issued by the deployer up to a self-set reserve cap. There is no real custody or KYC.
 
-`forge test` passes 162/162. The on-chain `html()` on `KerbSite` returns the built site byte-for-byte (609,920 bytes), verified on Fuji.
+`forge test` passes 162/162. The on-chain `html()` on `KerbSite` returns the built site byte-for-byte (613,420 bytes), verified on Fuji.
 
 ## Hosted site
 
-Temporary preview: https://kent-hugo-map-onto.trycloudflare.com (Cloudflare quick tunnel to a local `python3 -m http.server --bind 127.0.0.1 --directory site 8731`, started 2026-11-28). It works only while that host keeps both the server and `cloudflared tunnel --url http://127.0.0.1:8731` running, and the URL changes on every restart. The earlier anonymous Vercel preview returned 403 Forbidden to visitors and was dropped. To serve it yourself, run the two commands above; `site/.vercelignore` still applies if you deploy from a logged-in Vercel account.
 
-The contract serves the full new site as one document (609,920 bytes, 26 chunks, fonts embedded, no external requests). Pages are hash routes: `#/` (overview), `#/docs`, `#/demo`, `#/app`, `#/app/swap`, `#/app/auction`, `#/app/earn`, `#/app/credit`, `#/app/stocks`, `#/app/pools`. Rebuild with `node script/build-site.mjs`, then publish with `PublishSite.s.sol`. The previous single-file build is kept as `frontend/kerb.built.legacy.html`. Read it from the contract:
+The contract serves the full new site as one document (613,420 bytes, 26 chunks, fonts embedded, no external requests). Pages are hash routes: `#/` (overview), `#/docs`, `#/demo`, `#/app`, `#/app/swap`, `#/app/auction`, `#/app/earn`, `#/app/credit`, `#/app/stocks`, `#/app/pools`. Rebuild with `node script/build-site.mjs`, then publish with `PublishSite.s.sol`. The previous single-file build is kept as `frontend/kerb.built.legacy.html`. Read it from the contract:
 
 ```bash
 cast call 0x4e4c544DAC174C505524cE90Ae00f8b099590048 'html()(string)'

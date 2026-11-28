@@ -19,7 +19,7 @@ whole frontend served on-chain (ERC-8244 `html()`), like zSwap.
   USDT + off-chain HQLA attested on-chain. AVAX only ever transits (swap in → USDT/kPKR
   out), never sits in reserve.
 
-## Components (9 contracts + 2 mocks)
+## Components (12 contracts + mocks)
 1. **kPKR** — ERC20, 6 decimals. Supply mintable only up to `reserveCap` (attested
    off-chain PKR/HQLA reserves, xStocks-style proof-of-reserve). Mint/burn gated to the
    issuer (MINTER role, held by an allowlisted authorized participant). Never minted
@@ -30,12 +30,12 @@ whole frontend served on-chain (ERC-8244 `html()`), like zSwap.
    inventory only — it never mints kPKR**. Rate = oracle USD/PKR ±`tin`/`tout` fee,
    each direction bounded by the module's own token balance. This is the convenience
    instant-swap venue; it cannot inflate kPKR supply or be drained beyond its funded
-   inventory. kPKR backing stays fiat/HQLA-only (Reg 34), not USDT.
+   inventory. kPKR backing stays fiat and high-quality liquid assets only, not USDT.
 4. **BatchFX** — generic hourly uniform-price batch auction per token pair
    (USDT/kPKR, WAVAX/kPKR, PSX/kPKR). Orders collected, cleared at one price,
-   10bps protocol fee. Prevents MEV/frontrunning; makers are the liquidity (no AMM).
+   10bps protocol fee. One price per round with no priority inside a round, so there is no gas-race advantage. Makers are the liquidity here. Instant AMM pools (KerbPair) were added later and sit beside it.
    Optional per-order settlement hook (`IAdvanceHook`) for advance repayment.
-5. **KerbRouter** — wraps native AVAX→WAVAX and routes into BatchFX / PegModule so users
+5. **KerbRouter** — wraps native AVAX→WAVAX and routes into BatchFX so users
    swap AVAX↔kPKR in one tx.
 6. **AdvancePool** — ERC4626 vault denominated in **kPKR**. Lenders deposit kPKR, earn
    flat advance fees. Freelancers draw a kPKR advance against an attested pending-payout
