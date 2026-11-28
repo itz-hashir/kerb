@@ -1,0 +1,66 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/wallet",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/swap",
+      "destination": "/app/swap",
+      "permanent": false
+    },
+    {
+      "source": "/buy",
+      "destination": "/app/swap",
+      "permanent": false
+    },
+    {
+      "source": "/auction",
+      "destination": "/app/auction",
+      "permanent": false
+    },
+    {
+      "source": "/earn",
+      "destination": "/app/earn",
+      "permanent": false
+    },
+    {
+      "source": "/credit",
+      "destination": "/app/credit",
+      "permanent": false
+    },
+    {
+      "source": "/advance",
+      "destination": "/app/credit",
+      "permanent": false
+    },
+    {
+      "source": "/stocks",
+      "destination": "/app/stocks",
+      "permanent": false
+    },
+    {
+      "source": "/pools",
+      "destination": "/app/pools",
+      "permanent": false
+    },
+    {
+      "source": "/overview",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg",
+      "permanent": false
+    },
+    {
+      "source": "/kerb.built",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}
