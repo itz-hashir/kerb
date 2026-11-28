@@ -608,7 +608,7 @@ path.s-line { fill: none; stroke: var(--line-2); stroke-width: 2; stroke-linecap
 .ksteps p { color: var(--ink-2); max-width: 32ch; text-wrap: pretty; }
 
 /* ---- uses ---- */
-.kuses { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.kuses { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; }
 .kuse {
   display: grid; gap: 10px; align-content: start; padding: 24px; border-radius: 20px;
   background: var(--paper); color: inherit; text-decoration: none;
@@ -874,8 +874,6 @@ h2 { letter-spacing: -0.02em; line-height: 1.06; }
 /* ---- wallet hub ---- */
 .hub-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .hub-grid > .choice { grid-column: span 2; }
-.hub-grid > .choice:nth-child(4),
-.hub-grid > .choice:nth-child(5) { grid-column: span 3; }
 .hub-grid > .choice:first-child { background: var(--ink-hero); color: var(--band-ink); box-shadow: none; }
 .hub-grid > .choice:first-child .choice__title { color: var(--band-ink); }
 .hub-grid > .choice:first-child .choice__desc { color: var(--band-muted); }
@@ -1026,3 +1024,6 @@ pre { overflow-x: auto; max-width: 100%; }
 .faucet__text span { color: var(--ink-2); font-size: 0.95rem; }
 .faucet__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 560px) { .faucet { padding: 14px 16px; } .faucet__actions .btn { min-height: 44px; } }
+
+/* wallet hub: the section heading stays above its cards */
+.app-page .app-shell > .hub-h2 { order: 0; margin: 8px 0 0; font-size: 1.1rem; color: var(--ink-2); }
