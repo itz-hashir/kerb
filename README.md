@@ -1,6 +1,7 @@
 # Kerb
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-vercel--kerb.vercel.app-0b3d2e.svg)](https://vercel-kerb.vercel.app)
 [![Network: Avalanche Fuji](https://img.shields.io/badge/network-Avalanche%20Fuji%20(43113)-e84142.svg)](#deployed-contracts)
 
 Kerb lets you buy PKR stablecoin with other crypto. Swap USDT or AVAX for `kPKR` at today's rate, then lend it, borrow against a payout, hold tokens that track Pakistani stocks and metals, or add to a pool and collect swap fees. It runs on Avalanche, and the website itself is served by a contract.
@@ -20,7 +21,7 @@ It started at BASECAMP 2026 (Avalanche Team1 and GDGoC GIKI) with a simple gap. 
 
 ## Try it in two minutes
 
-1. Open the app. The on-chain copy is in [Read the site from the contract](#read-the-site-from-the-contract). For a local copy, run `python3 -m http.server -d site` and open `http://localhost:8000`.
+1. Open the live site at https://vercel-kerb.vercel.app. The same app is also served by the contract itself, see [Read the site from the contract](#read-the-site-from-the-contract). For a local copy, run `python3 -m http.server -d site` and open `http://localhost:8000`.
 2. Connect a wallet on Avalanche Fuji. The page offers a one-click network switch. On a phone, use the Core or MetaMask browser.
 3. Press **Get test AVAX** (it opens the Avalanche faucet), then **Get 1,000 test dollars** (it mints free test USDT to your wallet).
 4. On **Get PKR**, swap the test dollars for kPKR. On **Pools**, swap AVAX for kPKR and back.
