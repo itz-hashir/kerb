@@ -40,7 +40,7 @@ The three-minute demo script is in [docs/pitch.md](docs/pitch.md).
 | `KerbRouter` | Lets people pay in plain AVAX through BatchFX, with a permissionless `claimFor`. |
 | `AdvancePool` | ERC-4626 kPKR vault. Freelancers draw advances against credit lines, and repayment is taken from auction proceeds. |
 | `PsxTracker` | A tokenized PSX share with a dividend multiplier. It is minted up to an attested reserve. |
-| `KerbPair` | Open constant-product pool, one per asset. The reserve is read from balances, so rebasing stock tokens are safe. |
+| `KerbPair` | Open constant-product pool, one per asset. It tracks reserves itself and measures deposits by balance difference, so rebasing stock tokens are safe. `sync()` credits dividends to liquidity providers. |
 | `KerbAvaxRouter` | Lets users send plain AVAX to the AVAX pool. |
 | `KerbCommodity` | Custody-capped token for each metal (gold, silver, platinum). |
 | `KerbPool` | The first kPKR/USDT pool. |
