@@ -38,9 +38,9 @@
     price8: 27642000000n, /* 276.42 PKR per USD */
     avaxUsd8: 3000000000n, /* $30.00 per AVAX, fixed reference */
     advance: 25000000000n, /* 25,000 kPKR gross */
-    advanceFeeBps: 100n, /* 1% */
-    pegTinBps: 25n, /* 0.25% USDT -> kPKR */
-    pegToutBps: 25n, /* 0.25% kPKR -> USDT */
+    advanceFeeBps: 200n, /* 2%, as set on Fuji */
+    pegTinBps: 30n, /* 0.30% USDT -> kPKR, as set on Fuji */
+    pegToutBps: 30n, /* 0.30% kPKR -> USDT, as set on Fuji */
     creditLine: 100000000000n /* 100,000 kPKR */
   };
 
@@ -380,7 +380,7 @@
         fmtK(q.gross) +
         " kPKR against the credit line and withholds " +
         fmtK(q.fee) +
-        " kPKR (1%) for lenders up front.",
+        " kPKR (2%) for lenders up front.",
       { value: q.net, decimals: 6, symbol: "kPKR", sign: "pos" }
     );
     sim.t += 90;

@@ -32,6 +32,7 @@
         <a href="app/pools.html">Pools</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="demo.html">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/">Open the app</a>
@@ -47,11 +48,13 @@
   <main id="main">
     <div class="wrap">
       <section class="page-hero" aria-labelledby="docs-title">
-        <h1 id="docs-title">Documentation for the Kerb settlement stack</h1>
+        <h1 id="docs-title">Kerb technical guide</h1>
         <p class="lede">
-          A PKR token, an inventory-backed FX desk, an hourly batch auction, an AVAX router,
-          a lending vault, and tokenized PSX exposure. The contracts are the source of truth;
-          this page explains how the pieces fit and how to call them.
+          Kerb brings Pakistani assets on-chain: a PKR stablecoin, an instant FX desk, an hourly
+          auction, open pools for gold, silver and stocks, a lending vault, and tokenized PSX exposure.
+          The contracts are the source of truth. This page explains how the pieces fit and how to call
+          them. For the business case, the reserve model and the bear-market plan, read the
+          <a href="pitch.html">pitch</a>.
         </p>
         <div class="page-hero__meta">
           <span class="badge badge--accent">Avalanche Fuji</span>
@@ -98,6 +101,12 @@
             it on claim. AdvancePool lends kPKR against attested freelancer credit lines, while
             PsxTracker models a custodied PSX share as an 18-decimal token.
           </p>
+          <div class="docs-facts">
+            <div><h3>Where to try it</h3><p>Open the <a href="app/">wallet</a>, tap <em>Get 1,000 test dollars</em>, then swap into PKR. Everything on this page is live on Avalanche Fuji (chain 43113).</p></div>
+            <div><h3>What is real today</h3><p>Contracts, pricing rules, fees and limits are deployed and tested. Reserve, custody and licensing are described in the <a href="pitch.html#status">pitch</a>.</p></div>
+            <div><h3>Open pools</h3><p>Seven constant-product pools (AVAX, gold, silver, platinum, OGDC, HUBC, LUCK) with a 0.30% fee kept in the pool and no admin keys.</p></div>
+            <div><h3>Limits to know</h3><p>The auction takes up to 48 orders per round. The rate feed refreshes every six hours and is rejected if older than three days.</p></div>
+          </div>
           <div class="callout">
             <strong>Read this on the testnet.</strong> Fuji deployments use mock USDT and an
             owner-pushed USD/PKR oracle. No real deposit, custody, securities, or payment

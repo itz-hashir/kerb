@@ -16,9 +16,10 @@ const noV = (s) => s.replace(/\?v=\d+/g, "");
 
 // ---- routes: url path -> source file and the scripts the page ran (in original order) -------
 const ROUTES = {
-  "/": { file: "index.html", js: ["app", "motion"] },
+  "/": { file: "index.html", js: ["app", "motion", "showcase"] },
   "/docs": { file: "docs.html", js: ["app"] },
   "/demo": { file: "demo.html", js: ["app", "demo"] },
+  "/pitch": { file: "pitch.html", js: ["app", "showcase"] },
   "/app": { file: "app/index.html", js: ["app", "core"], appcss: true },
   "/app/swap": { file: "app/swap.html", js: ["app", "core"], appcss: true },
   "/app/auction": { file: "app/auction.html", js: ["app", "core"], appcss: true },
@@ -30,6 +31,7 @@ const ROUTES = {
 const JS = {
   app: "site/assets/app.js",
   motion: "site/assets/motion.js",
+  showcase: "site/assets/showcase.js",
   core: "site/app/assets/app-core.js",
   earn: "site/app/assets/earn.js",
   stocks: "site/app/assets/stocks.js",
@@ -105,7 +107,7 @@ for (const [route, r] of Object.entries(ROUTES)) {
 }
 // css blobs are looked up by the router from live <style data-k> (index) or these blobs
 blobs.push(["css:app", enc(cssApp)]);
-for (const k of ["earn", "stocks", "pools", "demo", "core"]) {
+for (const k of ["earn", "stocks", "pools", "demo", "core", "showcase"]) {
   const js = noV(rd(JS[k]));
   assertNoPre("js " + k, js);
   blobs.push(["js:" + k, enc(js)]);

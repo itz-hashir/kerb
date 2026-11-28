@@ -33,6 +33,7 @@
         <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html" aria-current="page">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/">Open the app</a>
@@ -48,15 +49,21 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="demo-title">
       <div class="wrap">
-        <h1 id="demo-title">One invoice, one batch, one price</h1>
+        <h1 id="demo-title">See an hour of Kerb, with real numbers.</h1>
         <p class="lede">
-          Watch an hour of Kerb, step by step. A freelancer draws a kPKR advance,
-          their client pays in AVAX, the hourly auction clears at one uniform
-          price, and the advance is repaid out of the proceeds. No wallet, no
-          network: every number is computed in your browser with the same integer
-          arithmetic as the contracts.
+          One page, no wallet. A seller needs PKR now, a buyer pays in AVAX, and the hourly auction
+          settles everyone at one price. Every figure is computed in your browser with the same
+          integer arithmetic as the contracts on Avalanche Fuji.
         </p>
-        
+        <ul class="demo-bullets">
+          <li><b>1</b><span>Draw a cash advance against money that is on its way.</span></li>
+          <li><b>2</b><span>Watch buy and sell orders join one auction round.</span></li>
+          <li><b>3</b><span>See the single clearing price and where each PKR goes.</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="app/swap.html">Try it with a wallet</a>
+          <a class="btn btn--ghost btn--lg" href="pitch.html">Read the pitch</a>
+        </div>
       </div>
     </section>
 
@@ -148,7 +155,7 @@
                     <input id="demo-advance" type="text" inputmode="decimal" autocomplete="off" value="25000" aria-describedby="demo-hint">
                     <span class="amount-field__suffix">kPKR</span>
                   </div>
-                  <p class="hint">Gross advance; 1% is withheld for lenders. Credit line: 100,000 kPKR.</p>
+                  <p class="hint">Gross advance; 2% is withheld for lenders. Credit line: 100,000 kPKR.</p>
                 </div>
                 <p class="hint" id="demo-hint" role="status" aria-live="polite">
                   Changes restart the simulation. Numbers are illustrative; the math is the contract's.
@@ -165,12 +172,12 @@
                 <div class="quote">
                   <div class="quote__row"><span>USDT in (payment value)</span><b id="demo-peg-sell-in">…</b></div>
                   <div class="quote__row"><span>kPKR before spread</span><b id="demo-peg-sell-gross">…</b></div>
-                  <div class="quote__row"><span>tin spread, 25 bps</span><b id="demo-peg-sell-fee">…</b></div>
+                  <div class="quote__row"><span>tin spread, 30 bps</span><b id="demo-peg-sell-fee">…</b></div>
                   <div class="quote__row"><span>Paid instantly</span><b id="demo-peg-sell-out">…</b></div>
                 </div>
                 <div class="quote">
                   <div class="quote__row"><span>Freelancer kPKR in</span><b id="demo-peg-buy-in">…</b></div>
-                  <div class="quote__row"><span>tout spread, 25 bps</span><b id="demo-peg-buy-fee">…</b></div>
+                  <div class="quote__row"><span>tout spread, 30 bps</span><b id="demo-peg-buy-fee">…</b></div>
                   <div class="quote__row"><span>USDT out</span><b id="demo-peg-buy-out">…</b></div>
                 </div>
                 <p class="hint">
@@ -254,7 +261,7 @@
                 <span class="badge badge--ink">hook</span>
               </div>
               <div class="panel__body stack-12">
-                <div class="meter-row"><span>Advance = 1% fee up front, repaid from the batch output leg.</span></div>
+                <div class="meter-row"><span>Advance = 2% fee up front, repaid from the batch output leg.</span></div>
                 <p class="hint">
                   BatchFX approves the pool on the kPKR it is about to deliver.
                   The pool pulls <span class="mono">min(outstanding, proceeds)</span>
@@ -323,7 +330,7 @@ buyer:  demandA = amountIn × 1e18 / p
           <div class="stack-16">
             <h3>Advance and hook</h3>
             <pre class="code-block"><code>drawAdvance(amount):
-  fee = amount × feeBps / 10_000   // 1% here
+  fee = amount × feeBps / 10_000   // 2% here
   net = amount − fee               // stays in the vault
   outstanding += amount            // face value owed
 

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Kerb is where you buy PKR stablecoin with USDT, AVAX and other digital money. Today's rate, clear fees, every PKR backed by real cash."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#f5f3ed"><title>Kerb | Buy digital PKR with your crypto</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo="><style data-k="css:styles">/* Hallmark · shape: marketing site + app screens · genre: modern-minimal · theme: Studio warm paper (by request) · job: try · draw: kerb-2026
+<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Kerb is where you buy PKR stablecoin with USDT, AVAX and other digital money, then hold Pakistani shares and gold, lend and earn. Every PKR backed by real cash."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#f5f3ed"><title>Kerb | Pakistan on-chain: buy PKR, hold shares and gold, earn</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo="><style data-k="css:styles">/* Hallmark · shape: marketing site + app screens · genre: modern-minimal · theme: Studio warm paper (by request) · job: try · draw: kerb-2026
  * hero: split copy and rate card · nav: top bar · footer: dark band · imagery: the product and inline SVG schematics · signature: the live swap card
  * axes: light/grotesk/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: V, app pages keep legacy spacing; compacted so the action fits 1280x800 */
@@ -3791,6 +3791,231 @@ pre { overflow-x: auto; max-width: 100%; }
 /* wallet hub: the section heading stays above its cards */
 .app-page .app-shell > .hub-h2 { order: 0; margin: 8px 0 0; font-size: 1.1rem; color: var(--ink-2); }
 
+/* ==========================================================================
+   Showcase pages: overview story, machine drawing, scroll route, pitch page
+   Drafting-sheet look (Inkworks): ink outlines, light grey blocks, three hues that
+   always mean the same thing. Blue = your crypto. Green = digital on Avalanche.
+   Ochre = real things in Pakistan.
+   ========================================================================== */
+:root {
+  --d-blue: #2f7de1;
+  --d-ochre: #c98a1b;
+  --d-ink: #161b26;
+  --d-ink-2: #4a5263;
+  --d-grid: rgba(70, 110, 160, 0.07);
+  --d-grid-strong: rgba(70, 110, 160, 0.13);
+  --d-block: #eef1f5;
+  --d-block-side: #c3ccd8;
+  --d-block-top: #dde3ec;
+  --d-sheet: #f8f9fb;
+  --d-danger: #c2412d;
+  --d-coin: #cfeede;
+  --d-coin-edge: #8fcfb0;
+}
+
+/* ---- hero: a plain-words problem line under the headline ---- */
+
+/* ---- numbers band ---- */
+.kfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.kfacts li { padding: clamp(20px, 3vw, 32px) clamp(14px, 2vw, 28px); display: grid; gap: 6px; align-content: start; border-left: 1px solid var(--line); }
+.kfacts li:first-child { border-left: 0; padding-left: 0; }
+.kfacts b { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-hero); }
+.kfacts span { color: var(--ink-2); font-size: 0.95rem; text-wrap: pretty; }
+.kfacts small { color: var(--muted); font-size: 0.78rem; }
+.kfacts small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- problem to answer cards ---- */
+.kproblems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kproblem { display: grid; gap: 14px; align-content: start; padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--shadow-ink-1); }
+.kproblem__who { font-family: var(--display); font-weight: 600; font-size: 1.28rem; letter-spacing: -0.015em; word-spacing: 0.12em; }
+.kproblem__pain, .kproblem__fix { margin: 0; display: grid; gap: 4px; font-size: 0.97rem; color: var(--ink-2); text-wrap: pretty; }
+.kproblem__pain b, .kproblem__fix b { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.kproblem__fix { padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); }
+.kproblem__fix b { color: var(--accent-deep); }
+.kproblem a { margin-top: 2px; }
+
+/* ---- the machine drawing ---- */
+.kdraw { position: relative; background: var(--d-sheet); border-radius: 20px; box-shadow: 0 0 0 1px var(--line-2); padding: clamp(14px, 2.4vw, 28px);
+  background-image: linear-gradient(var(--d-grid) 1px, transparent 1px), linear-gradient(90deg, var(--d-grid) 1px, transparent 1px);
+  background-size: 20px 20px; overflow: hidden; }
+.kdraw__tall { display: none; }
+.kdraw__wide + .kdraw__tall + .kdraw__note, .kdraw__note { margin-top: 18px; }
+.kdraw__svg { width: 100%; height: auto; display: block; }
+.kdraw__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kdraw__tags button { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-2); color: var(--ink); font: inherit; font-size: 0.9rem; min-height: 40px; transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.kdraw__tags button:hover { box-shadow: 0 0 0 1px var(--accent); }
+.kdraw__tags button:active { transform: scale(0.97); }
+.kdraw__tags button[aria-pressed="true"] { background: var(--d-ink); color: var(--surface); box-shadow: none; }
+.kdraw__tags i { font-style: normal; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--d-ink); color: var(--surface); font-family: var(--mono); font-size: 0.78rem; }
+.kdraw__tags button[aria-pressed="true"] i { background: var(--surface); color: var(--d-ink); }
+.kdraw__note { margin: 0 0 14px; min-height: 3.2em; max-width: 70ch; color: var(--ink-2); font-size: 0.98rem; text-wrap: pretty; }
+.kdraw__note b { color: var(--ink); }
+
+.d-front { fill: var(--d-block); }
+.d-top { fill: var(--d-block-top); stroke: var(--d-ink); stroke-width: 1.25; stroke-linejoin: round; }
+.d-side { fill: var(--d-block-side); stroke: var(--d-ink); stroke-width: 1.25; stroke-linejoin: round; }
+.d-outline { fill: none; stroke: var(--d-ink); stroke-width: 1.6; }
+.d-stripe.d-blue, .d-swatch.d-blue { fill: var(--d-blue); }
+.d-stripe.d-green, .d-swatch.d-green { fill: var(--accent); }
+.d-stripe.d-ochre, .d-swatch.d-ochre { fill: var(--d-ochre); }
+.d-div { stroke: var(--d-ink); stroke-width: 1.25; stroke-dasharray: 3 4; }
+.d-title { font-family: var(--display); font-size: 15px; font-weight: 600; fill: var(--d-ink); word-spacing: 0.12em; }
+.d-sub { font-family: var(--sans); font-size: 12.5px; fill: var(--d-ink-2); }
+.d-label { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: var(--d-ink); }
+.d-mono { font-family: var(--mono); font-size: 12px; fill: var(--d-ink-2); letter-spacing: 0.02em; }
+.d-line { fill: none; stroke: var(--d-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.d-flow { stroke: var(--accent); stroke-width: 2.25; stroke-dasharray: 7 6; animation: d-dash 1.1s linear infinite; }
+.d-head { fill: var(--accent); }
+.d-bound { stroke: var(--d-ink-2); stroke-width: 1.25; stroke-dasharray: 2 5; }
+.d-tie { stroke: var(--d-ochre); stroke-width: 2; stroke-dasharray: 4 4; }
+.d-pill rect { fill: var(--d-sheet); stroke: var(--d-ochre); stroke-width: 1.5; }
+.d-pill text { fill: var(--d-ink); font-weight: 600; }
+.d-balloon circle { fill: var(--d-sheet); stroke: var(--d-ink); stroke-width: 1.6; }
+.d-balloon text { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: var(--d-ink); }
+.d-coin { fill: var(--d-coin); stroke: var(--d-ink); stroke-width: 1.5; }
+.d-coin-edge { fill: var(--d-coin-edge); stroke: var(--d-ink); stroke-width: 1.5; }
+.d-coin-t { font-family: var(--display); font-size: 11px; font-weight: 700; fill: var(--d-ink); }
+.d-big { font-family: var(--display); font-size: 28px; font-weight: 600; fill: var(--d-ink); letter-spacing: -0.02em; }
+.d-chip { fill: var(--d-sheet); stroke: var(--d-ink-2); stroke-width: 1; }
+@keyframes d-dash { to { stroke-dashoffset: -26; } }
+
+.d-part { transition: opacity 220ms var(--ease-out); }
+.kdraw[data-focus] .d-part { opacity: 0.34; }
+.kdraw[data-focus] .d-part.is-on { opacity: 1; }
+
+/* ---- the scroll-drawn route ---- */
+.kjourney { position: relative; }
+.kjourney__pin { display: grid; gap: clamp(18px, 3vw, 36px); }
+.kjourney__stage { display: grid; gap: clamp(14px, 2.4vw, 28px); }
+.kjourney__svg { width: 100%; height: auto; display: block; }
+.kjourney__svg--tall { display: none; }
+.j-ghost { fill: none; stroke: var(--line-2); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+.j-path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.j-node circle { fill: var(--paper); stroke: var(--d-ink); stroke-width: 2; }
+.j-node text { font-family: var(--display); font-size: 17px; font-weight: 600; fill: var(--d-ink); }
+.j-node.is-done circle { fill: var(--accent); stroke: var(--accent); }
+.j-node.is-done text { fill: var(--on-accent); }
+.j-node.is-now circle { fill: var(--d-ink); }
+.j-node.is-now text { fill: var(--surface); }
+.j-halo { fill: var(--halo-acc); }
+.j-dot { fill: var(--accent); }
+.kjourney__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+.kjourney__step { display: grid; gap: 6px; align-content: start; padding: 14px clamp(6px, 1.2vw, 16px) 0; border-top: 3px solid var(--line); transition: border-color 220ms var(--ease-out), opacity 220ms var(--ease-out); }
+.kjourney__step { text-align: center; }
+.kjourney__step h3 { font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: 0.12em; }
+.kjourney__step p { margin: 0; color: var(--ink-2); font-size: 0.95rem; text-wrap: pretty; }
+.kjourney__step small { color: var(--muted); font-size: 0.82rem; }
+.js .kjourney--live .kjourney__step { opacity: 0.4; }
+.js .kjourney--live .kjourney__step.is-now { opacity: 1; border-top-color: var(--accent); }
+.js .kjourney--live .kjourney__step.is-done { opacity: 0.8; border-top-color: var(--accent-line); }
+.js .kjourney--live { height: 320vh; }
+.js .kjourney--live .kjourney__pin { position: sticky; top: calc(var(--head-h) + 16px); min-height: calc(100vh - var(--head-h) - 32px); align-content: center; }
+.kjourney__meter { display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
+.kjourney__meter b { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--ink-hero); letter-spacing: -0.02em; }
+
+
+/* ---- why now / bear market cards ---- */
+.kcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kcard { display: grid; gap: 10px; align-content: start; padding: clamp(18px, 2.2vw, 26px); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.kcard h3 { font-family: var(--display); font-size: 1.15rem; letter-spacing: -0.01em; word-spacing: 0.12em; }
+.kcard p { margin: 0; color: var(--ink-2); font-size: 0.97rem; text-wrap: pretty; }
+.kcard ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: 0.95rem; display: grid; gap: 4px; }
+
+/* ---- pitch page ---- */
+.pitch-hero { padding-block: clamp(40px, 6vw, 84px) clamp(24px, 3vw, 40px); }
+.pitch-hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); max-width: 18ch; line-height: 1.02; letter-spacing: -0.03em; }
+.pitch-hero .lede { max-width: 62ch; margin-top: 18px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--ink-2); text-wrap: pretty; }
+.pitch-hero .btn-row { margin-top: 26px; }
+.pitch-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; padding-block: clamp(16px, 3vw, 32px) clamp(64px, 8vw, 110px); }
+.pitch-main { display: grid; gap: clamp(48px, 7vw, 88px); min-width: 0; }
+.psec { display: grid; gap: 18px; min-width: 0; }
+.psec > h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.06; max-width: 24ch; }
+.psec > .plead { margin: 0; max-width: 64ch; font-size: 1.08rem; color: var(--ink-2); text-wrap: pretty; }
+.psec h3 { font-family: var(--display); font-size: 1.12rem; letter-spacing: -0.01em; margin-top: 6px; }
+.psec p, .psec li { color: var(--ink-2); text-wrap: pretty; }
+.psec p { margin: 0; max-width: 68ch; }
+.pfig { margin: 0; display: grid; gap: 10px; }
+.pfig figcaption { color: var(--muted); font-size: 0.86rem; max-width: 70ch; }
+.pcompare { overflow-x: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
+.pcompare table { min-width: 640px; font-size: 0.92rem; }
+.pcompare th, .pcompare td { padding: 12px 14px; vertical-align: top; }
+.pcompare td:first-child { color: var(--ink); font-weight: 600; }
+.pscen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pscen article { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2.2vw, 26px); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.pscen h3 { margin: 0; font-size: 1.12rem; }
+.pscen h3 + p { color: var(--ink); font-weight: 500; }
+.pscen p { margin: 0; font-size: 0.96rem; }
+.proad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.proad article { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2.2vw, 26px); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.proad h3 { margin: 0; }
+.proad ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 0.95rem; }
+.proad .when { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.pmath { display: grid; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--d-sheet); box-shadow: 0 0 0 1px var(--line-2); font-family: var(--mono); font-size: 0.88rem; color: var(--d-ink); overflow-x: auto; }
+.pmath code { background: none; padding: 0; font-size: inherit; white-space: pre; }
+.pnote { padding: 14px 16px; border-radius: 12px; background: var(--surface-3); color: var(--ink-2); font-size: 0.92rem; max-width: 72ch; }
+.psrc { color: var(--muted); font-size: 0.84rem; }
+.psrc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- layout: narrow screens ---- */
+@media (max-width: 1100px) {
+  .kproblems { grid-template-columns: minmax(0, 1fr); }
+  .proad { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .kfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kfacts li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .kfacts li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .kjourney__steps { grid-template-columns: minmax(0, 1fr); }
+  .kjourney__step { text-align: left; }
+  .js .kjourney--live .kjourney__step:not(.is-now) { display: none; }
+  .kcols, .pscen { grid-template-columns: minmax(0, 1fr); }
+  .pitch-shell { grid-template-columns: minmax(0, 1fr); }
+  .pitch-shell .toc { position: static; }
+  .pitch-shell .toc ol { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; gap: 4px; padding-bottom: 6px; }
+  .pitch-shell .toc a { border-left: 0; border-bottom: 2px solid transparent; border-radius: 0; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .kdraw__wide { display: none; }
+  .kdraw__tall { display: block; max-width: 420px; margin-inline: auto; }
+  .kjourney__svg--wide { display: none; }
+  .kjourney__svg--tall { display: block; max-width: 340px; margin-inline: auto; }
+  .kfacts li { padding-inline: 12px; }
+  .js .kjourney--live { height: 420vh; }
+  .kjourney__meter b { font-size: 1.25rem; }
+  .kdraw__tags button { min-height: 44px; }
+  .d-balloon circle { r: 13; }
+}
+@media (max-width: 640px) {
+  .pfig .kdraw { overflow-x: auto; padding: 12px; }
+  .pfig .kdraw__svg { min-width: 760px; }
+  .pfig figcaption::after { content: " Swipe the drawing sideways to see all of it."; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d-flow { animation: none; stroke-dasharray: none; }
+  .d-part, .kjourney__step { transition: none; }
+  .js .kjourney--live { height: auto; }
+  .js .kjourney--live .kjourney__pin { position: static; min-height: 0; }
+  .js .kjourney--live .kjourney__step { opacity: 1; }
+  .j-path { stroke-dashoffset: 0; }
+}
+
+/* ---- demo and docs showcase intros ---- */
+.demo-bullets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; max-width: 900px; }
+.demo-bullets li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 0.95rem; color: var(--ink-2); }
+.demo-bullets b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: var(--surface); font-family: var(--mono); font-size: 0.8rem; }
+.page-hero .btn-row { margin-top: 22px; }
+.docs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.docs-facts > div { padding: 16px 18px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.docs-facts h3 { font-family: var(--display); font-size: 1rem; margin: 0 0 6px; word-spacing: 0.12em; }
+.docs-facts p { margin: 0; font-size: 0.93rem; color: var(--ink-2); }
+@media (max-width: 760px) { .demo-bullets, .docs-facts { grid-template-columns: minmax(0, 1fr); } }
+
+.kdraw__svg--tall .d-sub { font-size: 13.5px; }
+.kdraw__svg--tall .d-mono { font-size: 13px; }
+.kdraw__svg--tall .d-title { font-size: 16px; }
+.pscen h3 + p { font-size: 1.02rem; }
+.pscen, .kcols, .proad { gap: 18px; }
+
 @font-face{font-family:"Clash Display";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 @font-face{font-family:"Clash Display";font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 @font-face{font-family:"Clash Display";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
@@ -3812,6 +4037,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/swap.html">Get PKR</a>
@@ -3835,10 +4061,10 @@ pre { overflow-x: auto; max-width: 100%; }
             <span class="splitline"><span>with your</span></span>
             <span class="splitline"><span>crypto.</span></span>
           </h1>
-          <p class="hero__lede">Swap USDT or AVAX into digital PKR in seconds. A fair rate, clear fees, and every PKR backed by real cash.</p>
+          <p class="hero__lede">Swap USDT or AVAX into digital PKR in seconds. Every PKR is backed by real cash, and once you hold it you can buy Pakistani shares and gold, lend and earn.</p>
           <div class="btn-row">
             <a class="btn btn--primary btn--lg" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-            <a class="btn btn--ghost btn--lg" href="demo.html">Watch how it works</a>
+            <a class="btn btn--ghost btn--lg" href="#why-title">Why Kerb</a>
           </div>
           <div class="hero__meta">
             <span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>Today&#8217;s rate <b>PKR <span data-live-rate>276.42</span> per $1</b></span>
@@ -3883,6 +4109,72 @@ pre { overflow-x: auto; max-width: 100%; }
           <span class="kmarquee__item"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h14" stroke="currentColor" stroke-width="1.5"/></svg>Yours to spend</span>
           <span class="kmarquee__item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l1.800 4.200L16 8l-3.200 3 .900 4.500L10 13l-3.700 2.500.900-4.500L4 8l4.200-.800L10 3Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>No hidden spread</span>
         </div>
+      </div>
+    </section>
+
+    
+    <section class="section ksection" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="why-title">Pakistan has the people and the ideas. The doors are the problem.</h2>
+          <p>If you hold crypto, the Pakistani economy is hard to reach. If you live in Pakistan, the dollar economy is hard to reach. Kerb is one wallet that connects both.</p>
+        </div>
+        <div class="kproblems">
+          <article class="kproblem" data-reveal>
+            <h3 class="kproblem__who">Crypto traders</h3>
+            <p class="kproblem__pain"><b>The problem</b>Your gains sit in dollars and tokens. Turning them into PKR means a slow chain of exchanges, middlemen and bank transfers, and none of it reaches the Pakistan Stock Exchange.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Swap USDT or AVAX into PKR in one step at a rate you see first. Then buy tokens that follow Pakistani shares or gold, from the same wallet.</p>
+            <a class="link-arrow" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+          <article class="kproblem" data-reveal style="--reveal-delay:90ms">
+            <h3 class="kproblem__who">Investors outside Pakistan</h3>
+            <p class="kproblem__pain"><b>The problem</b>Pakistani companies are hard to buy from abroad. Accounts, paperwork and local brokers stand between you and a market you believe in.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Hold tokens that follow OGDC, HUBC and LUCK, priced in PKR, with no brokerage account. Switch back to dollars whenever you want.</p>
+            <a class="link-arrow" href="app/stocks.html">See the stock tokens <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+          <article class="kproblem" data-reveal style="--reveal-delay:180ms">
+            <h3 class="kproblem__who">Savers and lenders</h3>
+            <p class="kproblem__pain"><b>The problem</b>Money sitting in a wallet or a bank account earns little, and a stable place to park PKR on-chain barely exists.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Lend your PKR and earn a fee when others borrow. Add to an open pool and earn a share of every swap, with no one in charge of the pool.</p>
+            <a class="link-arrow" href="app/earn.html">Start earning <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--surface ksection" id="machine" aria-labelledby="machine-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="machine-title">Real things in Pakistan, as tokens on Avalanche.</h2>
+          <p>Kerb turns cash, shares and gold into tokens anyone with a wallet can hold. Tap a number to see one part of the picture.</p>
+        </div>
+        <div class="kdraw" data-draw data-reveal>
+          <div class="kdraw__wide"><svg class="kdraw__svg kdraw__svg--wide" viewBox="0 0 960 470" aria-hidden="true" focusable="false"><defs><marker id="d-arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M1 1.5L8.5 5L1 8.5z"/></marker></defs><line class="d-bound" x1="20" y1="250" x2="940" y2="250"/><text x="20" y="243" text-anchor="start" class="d-mono">On Avalanche</text><text x="20" y="268" text-anchor="start" class="d-mono">In Pakistan</text><g class="d-part" data-p="1"><polygon class="d-top" points="20,120 40,109.0 160,109.0 140,120"/><polygon class="d-side" points="140,120 160,109.0 160,201.0 140,212"/><rect class="d-front" x="20" y="120" width="120" height="92"/><rect class="d-stripe d-blue" x="20" y="120" width="120" height="6"/><rect class="d-outline" x="20" y="120" width="120" height="92"/><text x="80.0" y="167.0" text-anchor="middle" class="d-title">Your wallet</text><text x="80.0" y="185.0" text-anchor="middle" class="d-sub">USDT, AVAX</text></g><g class="d-part" data-p="2"><polygon class="d-top" points="196,120 216,109.0 392,109.0 372,120"/><polygon class="d-side" points="372,120 392,109.0 392,201.0 372,212"/><rect class="d-front" x="196" y="120" width="176" height="92"/><rect class="d-stripe d-green" x="196" y="120" width="176" height="6"/><rect class="d-outline" x="196" y="120" width="176" height="92"/><text x="284.0" y="167.0" text-anchor="middle" class="d-title">Kerb</text><text x="284.0" y="185.0" text-anchor="middle" class="d-sub">Desk, pools,</text><text x="284.0" y="199.0" text-anchor="middle" class="d-sub">hourly auction</text></g><g class="d-part" data-p="4"><polygon class="d-top" points="456,120 476,109.0 588,109.0 568,120"/><polygon class="d-side" points="568,120 588,109.0 588,201.0 568,212"/><rect class="d-front" x="456" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="456" y="120" width="112" height="6"/><rect class="d-outline" x="456" y="120" width="112" height="92"/><text x="512.0" y="167.0" text-anchor="middle" class="d-title">Lend</text><text x="512.0" y="185.0" text-anchor="middle" class="d-sub">earn fees</text></g><g class="d-part" data-p="5"><polygon class="d-top" points="632,120 652,109.0 764,109.0 744,120"/><polygon class="d-side" points="744,120 764,109.0 764,201.0 744,212"/><rect class="d-front" x="632" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="632" y="120" width="112" height="6"/><rect class="d-outline" x="632" y="120" width="112" height="92"/><text x="688.0" y="167.0" text-anchor="middle" class="d-title">Stocks</text><text x="688.0" y="185.0" text-anchor="middle" class="d-sub">Pakistani shares</text></g><g class="d-part" data-p="6"><polygon class="d-top" points="808,120 828,109.0 940,109.0 920,120"/><polygon class="d-side" points="920,120 940,109.0 940,201.0 920,212"/><rect class="d-front" x="808" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="808" y="120" width="112" height="6"/><rect class="d-outline" x="808" y="120" width="112" height="92"/><text x="864.0" y="167.0" text-anchor="middle" class="d-title">Metals</text><text x="864.0" y="185.0" text-anchor="middle" class="d-sub">gold, silver</text></g><g class="d-part" data-p="1 2"><path class="d-line d-flow" d="M166 166H192" marker-end="url(#d-arr-w)"/><text x="179" y="152" text-anchor="middle" class="d-mono">swap</text></g><g class="d-part" data-p="2 3"><path class="d-line d-flow" d="M284 110V80" marker-end="url(#d-arr-w)"/><text x="300" y="100" text-anchor="start" class="d-label">mints</text></g><g class="d-part" data-p="3"><ellipse class="d-coin-edge" cx="284" cy="64" rx="28" ry="11"/><rect class="d-coin-edge" x="256" y="54" width="56" height="10"/><ellipse class="d-coin-edge" cx="284" cy="64" rx="28" ry="11"/><ellipse class="d-coin" cx="284" cy="54" rx="28" ry="11"/><text x="284" y="58" text-anchor="middle" class="d-coin-t">kPKR</text></g><g class="d-part" data-p="3 4 5 6"><path class="d-line d-flow" d="M316 62H864"/><path class="d-line d-flow" d="M512 62V103" marker-end="url(#d-arr-w)"/><path class="d-line d-flow" d="M688 62V103" marker-end="url(#d-arr-w)"/><path class="d-line d-flow" d="M864 62V103" marker-end="url(#d-arr-w)"/><text x="444" y="50" text-anchor="start" class="d-mono">kPKR moves out along here</text></g><g class="d-part" data-p="7"><polygon class="d-top" points="196,330 216,319.0 940,319.0 920,330"/><polygon class="d-side" points="920,330 940,319.0 940,367.0 920,378"/><rect class="d-front" x="196" y="330" width="724" height="48"/><rect class="d-stripe d-ochre" x="196" y="330" width="724" height="6"/><rect class="d-outline" x="196" y="330" width="724" height="48"/><line class="d-div" x1="596" y1="330" x2="596" y2="378"/><line class="d-div" x1="772" y1="330" x2="772" y2="378"/><text x="396" y="356" text-anchor="middle" class="d-title">Cash and T-bills</text><text x="396" y="371" text-anchor="middle" class="d-sub">bank cash, government bills</text><text x="684" y="356" text-anchor="middle" class="d-title">PSX shares</text><text x="684" y="371" text-anchor="middle" class="d-sub">held by a custodian</text><text x="846" y="356" text-anchor="middle" class="d-title">Gold and silver</text><text x="846" y="371" text-anchor="middle" class="d-sub">held in a vault</text></g><g class="d-part" data-p="7"><line class="d-tie" x1="284" y1="216" x2="284" y2="320"/><g class="d-pill"><rect x="262" y="277" width="44" height="18" rx="9"/><text x="284" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="512" y1="216" x2="512" y2="320"/><g class="d-pill"><rect x="490" y="277" width="44" height="18" rx="9"/><text x="512" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="688" y1="216" x2="688" y2="320"/><g class="d-pill"><rect x="666" y="277" width="44" height="18" rx="9"/><text x="688" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="864" y1="216" x2="864" y2="320"/><g class="d-pill"><rect x="842" y="277" width="44" height="18" rx="9"/><text x="864" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g></g><g class="d-balloon" data-n="1" transform="translate(20 112)"><circle r="11"/><text y="4" text-anchor="middle">1</text></g><g class="d-balloon" data-n="2" transform="translate(196 112)"><circle r="11"/><text y="4" text-anchor="middle">2</text></g><g class="d-balloon" data-n="3" transform="translate(330 44)"><circle r="11"/><text y="4" text-anchor="middle">3</text></g><g class="d-balloon" data-n="4" transform="translate(456 112)"><circle r="11"/><text y="4" text-anchor="middle">4</text></g><g class="d-balloon" data-n="5" transform="translate(632 112)"><circle r="11"/><text y="4" text-anchor="middle">5</text></g><g class="d-balloon" data-n="6" transform="translate(808 112)"><circle r="11"/><text y="4" text-anchor="middle">6</text></g><g class="d-balloon" data-n="7" transform="translate(196 322)"><circle r="11"/><text y="4" text-anchor="middle">7</text></g><rect class="d-swatch d-blue" x="20" y="432" width="16" height="10" rx="2"/><text x="42" y="441" text-anchor="start" class="d-mono">Your crypto</text><rect class="d-swatch d-green" x="136.6" y="432" width="16" height="10" rx="2"/><text x="158.6" y="441" text-anchor="start" class="d-mono">Digital, on Avalanche</text><rect class="d-swatch d-ochre" x="319.2" y="432" width="16" height="10" rx="2"/><text x="341.2" y="441" text-anchor="start" class="d-mono">Real, in Pakistan</text></svg></div>
+          <div class="kdraw__tall"><svg class="kdraw__svg kdraw__svg--tall" viewBox="0 0 360 650" aria-hidden="true" focusable="false"><defs><marker id="d-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M1 1.5L8.5 5L1 8.5z"/></marker></defs><line class="d-bound" x1="14" y1="452" x2="346" y2="452"/><text x="72" y="445" text-anchor="start" class="d-mono">On Avalanche</text><text x="72" y="470" text-anchor="start" class="d-mono">In Pakistan</text><g class="d-part" data-p="1"><polygon class="d-top" points="110,28 126,19.2 256,19.2 240,28"/><polygon class="d-side" points="240,28 256,19.2 256,89.2 240,98"/><rect class="d-front" x="110" y="28" width="130" height="70"/><rect class="d-stripe d-blue" x="110" y="28" width="130" height="6"/><rect class="d-outline" x="110" y="28" width="130" height="70"/><text x="175.0" y="64.0" text-anchor="middle" class="d-title">Your wallet</text><text x="175.0" y="82.0" text-anchor="middle" class="d-sub">USDT, AVAX</text></g><g class="d-part" data-p="1 2"><path class="d-line d-flow" d="M175 108V150" marker-end="url(#d-arr-t)"/><text x="206" y="134" text-anchor="start" class="d-mono">swap</text></g><g class="d-part" data-p="2"><polygon class="d-top" points="60,168 76,159.2 296,159.2 280,168"/><polygon class="d-side" points="280,168 296,159.2 296,235.2 280,244"/><rect class="d-front" x="60" y="168" width="220" height="76"/><rect class="d-stripe d-green" x="60" y="168" width="220" height="6"/><rect class="d-outline" x="60" y="168" width="220" height="76"/><text x="170.0" y="207.0" text-anchor="middle" class="d-title">Kerb</text><text x="170.0" y="225.0" text-anchor="middle" class="d-sub">Desk, pools, hourly auction</text></g><g class="d-part" data-p="3"><ellipse class="d-coin-edge" cx="236" cy="132" rx="28" ry="11"/><rect class="d-coin-edge" x="208" y="122" width="56" height="10"/><ellipse class="d-coin-edge" cx="236" cy="132" rx="28" ry="11"/><ellipse class="d-coin" cx="236" cy="122" rx="28" ry="11"/><text x="236" y="126" text-anchor="middle" class="d-coin-t">kPKR</text></g><g class="d-part" data-p="3 4 5 6"><path class="d-line d-flow" d="M175 262V280M60 280H288"/><path class="d-line d-flow" d="M60 280V306" marker-end="url(#d-arr-t)"/><path class="d-line d-flow" d="M174 280V306" marker-end="url(#d-arr-t)"/><path class="d-line d-flow" d="M288 280V306" marker-end="url(#d-arr-t)"/></g><g class="d-part" data-p="4"><polygon class="d-top" points="16,322 30,314.3 118,314.3 104,322"/><polygon class="d-side" points="104,322 118,314.3 118,384.3 104,392"/><rect class="d-front" x="16" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="16" y="322" width="88" height="6"/><rect class="d-outline" x="16" y="322" width="88" height="70"/><text x="60.0" y="358.0" text-anchor="middle" class="d-title">Lend</text><text x="60.0" y="376.0" text-anchor="middle" class="d-sub">earn fees</text></g><g class="d-part" data-p="5"><polygon class="d-top" points="130,322 144,314.3 232,314.3 218,322"/><polygon class="d-side" points="218,322 232,314.3 232,384.3 218,392"/><rect class="d-front" x="130" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="130" y="322" width="88" height="6"/><rect class="d-outline" x="130" y="322" width="88" height="70"/><text x="174.0" y="358.0" text-anchor="middle" class="d-title">Stocks</text><text x="174.0" y="376.0" text-anchor="middle" class="d-sub">Pakistani</text></g><g class="d-part" data-p="6"><polygon class="d-top" points="244,322 258,314.3 346,314.3 332,322"/><polygon class="d-side" points="332,322 346,314.3 346,384.3 332,392"/><rect class="d-front" x="244" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="244" y="322" width="88" height="6"/><rect class="d-outline" x="244" y="322" width="88" height="70"/><text x="288.0" y="358.0" text-anchor="middle" class="d-title">Metals</text><text x="288.0" y="376.0" text-anchor="middle" class="d-sub">gold, silver</text></g><g class="d-part" data-p="7"><polygon class="d-top" points="14,492 28,484.3 348,484.3 334,492"/><polygon class="d-side" points="334,492 348,484.3 348,540.3 334,548"/><rect class="d-front" x="14" y="492" width="320" height="56"/><rect class="d-stripe d-ochre" x="14" y="492" width="320" height="6"/><rect class="d-outline" x="14" y="492" width="320" height="56"/><line class="d-div" x1="126" y1="492" x2="126" y2="548"/><line class="d-div" x1="238" y1="492" x2="238" y2="548"/><text x="70" y="522" text-anchor="middle" class="d-title">Cash, T-bills</text><text x="70" y="538" text-anchor="middle" class="d-sub">in the bank</text><text x="182" y="522" text-anchor="middle" class="d-title">PSX shares</text><text x="182" y="538" text-anchor="middle" class="d-sub">in custody</text><text x="286" y="522" text-anchor="middle" class="d-title">Gold, silver</text><text x="286" y="538" text-anchor="middle" class="d-sub">in a vault</text><line class="d-tie" x1="60" y1="398" x2="60" y2="484"/><line class="d-tie" x1="174" y1="398" x2="174" y2="484"/><line class="d-tie" x1="288" y1="398" x2="288" y2="484"/><g class="d-pill"><rect x="38" y="419" width="44" height="18" rx="9"/><text x="60" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g><g class="d-pill"><rect x="152" y="419" width="44" height="18" rx="9"/><text x="174" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g><g class="d-pill"><rect x="266" y="419" width="44" height="18" rx="9"/><text x="288" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g></g><g class="d-balloon" data-n="1" transform="translate(110 20)"><circle r="11"/><text y="4" text-anchor="middle">1</text></g><g class="d-balloon" data-n="2" transform="translate(60 160)"><circle r="11"/><text y="4" text-anchor="middle">2</text></g><g class="d-balloon" data-n="3" transform="translate(284 112)"><circle r="11"/><text y="4" text-anchor="middle">3</text></g><g class="d-balloon" data-n="4" transform="translate(16 314)"><circle r="11"/><text y="4" text-anchor="middle">4</text></g><g class="d-balloon" data-n="5" transform="translate(130 314)"><circle r="11"/><text y="4" text-anchor="middle">5</text></g><g class="d-balloon" data-n="6" transform="translate(244 314)"><circle r="11"/><text y="4" text-anchor="middle">6</text></g><g class="d-balloon" data-n="7" transform="translate(14 484)"><circle r="11"/><text y="4" text-anchor="middle">7</text></g><rect class="d-swatch d-blue" x="14" y="590" width="16" height="10" rx="2"/><text x="38" y="599" text-anchor="start" class="d-mono">Your crypto</text><rect class="d-swatch d-green" x="14" y="610" width="16" height="10" rx="2"/><text x="38" y="619" text-anchor="start" class="d-mono">Digital, on Avalanche</text><rect class="d-swatch d-ochre" x="14" y="630" width="16" height="10" rx="2"/><text x="38" y="639" text-anchor="start" class="d-mono">Real, in Pakistan</text></svg></div>
+          <p class="kdraw__note" data-note data-idle="Start with 1 and follow the numbers, or tap any tag to see that part on its own." aria-live="polite">Start with 1 and follow the numbers, or tap any tag to see that part on its own.</p>
+          <ul class="kdraw__tags">
+            <li><button type="button" data-tag="1" aria-pressed="false" data-text="<b>Your wallet.</b> You start with what you already hold: USDT, AVAX, or any crypto you can swap into them."><i>1</i>Your wallet</button></li>
+            <li><button type="button" data-tag="2" aria-pressed="false" data-text="<b>Kerb.</b> The instant desk gives you a quote at today&#8217;s rate. The hourly auction gives everyone one fair price. Open pools let anyone swap or earn fees."><i>2</i>Kerb</button></li>
+            <li><button type="button" data-tag="3" aria-pressed="false" data-text="<b>Digital PKR (kPKR).</b> One token for each PKR of reserve behind it. You hold it, send it or spend it like any other token."><i>3</i>kPKR</button></li>
+            <li><button type="button" data-tag="4" aria-pressed="false" data-text="<b>Lend and earn.</b> Lend PKR to others and earn a fee. Borrow against money that is on its way and it repays itself when it lands."><i>4</i>Lend and earn</button></li>
+            <li><button type="button" data-tag="5" aria-pressed="false" data-text="<b>Pakistani stocks.</b> Tokens that follow OGDC, HUBC and LUCK, priced in PKR. No brokerage account, and you can sell back to PKR at any time."><i>5</i>Stocks</button></li>
+            <li><button type="button" data-tag="6" aria-pressed="false" data-text="<b>Gold and silver.</b> Tokens that follow metal prices, also in PKR. A familiar store of value, now as easy to hold as a balance."><i>6</i>Gold and silver</button></li>
+            <li><button type="button" data-tag="7" aria-pressed="false" data-text="<b>Real reserve.</b> Behind the tokens sit cash, government bills, shares and metal in Pakistan. Each token is meant to be backed one for one, with the reserve published for anyone to check."><i>7</i>Real reserve</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section ksection" aria-label="Kerb at a glance">
+      <div class="wrap">
+        <ul class="kfacts" data-reveal>
+          <li><b>0.30%</b><span>to swap into PKR instantly. Shown before you confirm.</span></li>
+          <li><b>1 hour</b><span>between auctions, with one shared price for everyone in the round.</span></li>
+          <li><b>7</b><span>open pools: AVAX, gold, silver, platinum and three Pakistani stocks.</span></li>
+          <li><b>1 : 1</b><span>the aim for every token: one token for one unit of reserve behind it.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -4013,6 +4305,33 @@ pre { overflow-x: auto; max-width: 100%; }
       </div>
     </section>
 
+
+    
+    <section class="section section--surface ksection" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="journey-title">From a crypto balance to a Pakistani portfolio.</h2>
+          <p>Five steps, one wallet. Scroll to follow the line.</p>
+        </div>
+        <div class="kjourney" data-journey>
+          <div class="kjourney__pin">
+            <div class="kjourney__stage">
+              <svg class="kjourney__svg kjourney__svg--wide" viewBox="0 0 1000 230" aria-hidden="true" focusable="false"><path class="j-ghost" d="M100 150 C200.0 150 200.0 70 300 70 C400.0 70 400.0 160 500 160 C600.0 160 600.0 70 700 70 C800.0 70 800.0 150 900 150"/><path class="j-path" pathLength="1" d="M100 150 C200.0 150 200.0 70 300 70 C400.0 70 400.0 160 500 160 C600.0 160 600.0 70 700 70 C800.0 70 800.0 150 900 150"/><g class="j-rider"><circle r="12" class="j-halo"/><circle r="5" class="j-dot"/></g><g class="j-node" data-n="1" transform="translate(100 150)"><circle r="24"/><text y="7" text-anchor="middle">1</text></g><g class="j-node" data-n="2" transform="translate(300 70)"><circle r="24"/><text y="7" text-anchor="middle">2</text></g><g class="j-node" data-n="3" transform="translate(500 160)"><circle r="24"/><text y="7" text-anchor="middle">3</text></g><g class="j-node" data-n="4" transform="translate(700 70)"><circle r="24"/><text y="7" text-anchor="middle">4</text></g><g class="j-node" data-n="5" transform="translate(900 150)"><circle r="24"/><text y="7" text-anchor="middle">5</text></g></svg>
+              <svg class="kjourney__svg kjourney__svg--tall" viewBox="0 0 320 360" aria-hidden="true" focusable="false"><path class="j-ghost" d="M60 36 C60 73.0 250 73.0 250 110 C250 147.0 60 147.0 60 184 C60 221.0 250 221.0 250 258 C250 294.0 60 294.0 60 330"/><path class="j-path" pathLength="1" d="M60 36 C60 73.0 250 73.0 250 110 C250 147.0 60 147.0 60 184 C60 221.0 250 221.0 250 258 C250 294.0 60 294.0 60 330"/><g class="j-rider"><circle r="12" class="j-halo"/><circle r="5" class="j-dot"/></g><g class="j-node" data-n="1" transform="translate(60 36)"><circle r="24"/><text y="7" text-anchor="middle">1</text></g><g class="j-node" data-n="2" transform="translate(250 110)"><circle r="24"/><text y="7" text-anchor="middle">2</text></g><g class="j-node" data-n="3" transform="translate(60 184)"><circle r="24"/><text y="7" text-anchor="middle">3</text></g><g class="j-node" data-n="4" transform="translate(250 258)"><circle r="24"/><text y="7" text-anchor="middle">4</text></g><g class="j-node" data-n="5" transform="translate(60 330)"><circle r="24"/><text y="7" text-anchor="middle">5</text></g></svg>
+            </div>
+            <ol class="kjourney__steps">
+              <li class="kjourney__step" data-step><h3>Connect</h3><p>Open Kerb with the wallet you already use. Looking around needs no wallet at all.</p></li>
+              <li class="kjourney__step" data-step><h3>Get PKR</h3><p>Swap USDT or AVAX into digital PKR. You see the rate and the fee before you confirm.</p></li>
+              <li class="kjourney__step" data-step><h3>Choose a market</h3><p>Buy tokens that follow Pakistani shares or gold, or hold PKR as it is.</p></li>
+              <li class="kjourney__step" data-step><h3>Earn</h3><p>Lend your PKR or add it to a pool and collect fees while you wait.</p></li>
+              <li class="kjourney__step" data-step><h3>Go back anytime</h3><p>Swap back to dollars or send PKR to someone else. Nothing is locked in.</p></li>
+            </ol>
+            <p class="kjourney__meter" aria-hidden="true"><b data-meter>1 of 5</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     
     <section class="section ksection" aria-labelledby="how-title">
       <div class="wrap">
@@ -4099,7 +4418,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <h2 id="close-title" class="statement" data-reveal>Ready for <em class="nb">your first PKR?</em></h2>
         <div class="btn-row kclose__actions" data-reveal style="--reveal-delay:100ms">
           <a class="btn btn--primary btn--lg" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-          <a class="btn btn--ghost btn--lg" href="docs.html">How it works</a>
+          <a class="btn btn--ghost btn--lg" href="pitch.html">Read the full pitch</a>
         </div>
         <p class="kclose__note" data-reveal style="--reveal-delay:160ms">Preview network only. No real money, deposits or live stock prices.</p>
       </div>
@@ -4115,7 +4434,7 @@ pre { overflow-x: auto; max-width: 100%; }
             <span class="brand__word">Kerb</span>
           </a>
           <p>
-            Buy digital PKR with your crypto at today's rate. Swap, lend, borrow and follow Pakistani stocks from one wallet.
+            Pakistan on-chain. Buy digital PKR with your crypto at today&#8217;s rate, hold tokens that follow Pakistani shares and gold, then lend and earn from one wallet.
           </p>
         
           <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
@@ -4125,6 +4444,7 @@ pre { overflow-x: auto; max-width: 100%; }
           <ul>
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Try the demo</a></li>
+            <li><a href="pitch.html">Pitch and platform guide</a></li>
             <li><a href="docs.html">Technical guide</a></li>
             <li><a href="index.html#how-title">How Kerb works</a></li>
           </ul>
@@ -4144,7 +4464,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <p>
           Preview software on a test network. Not an offer of securities, deposits or investment advice. Prices shown are examples.
         </p>
-        <p class="nowrap">© <span data-year>2026</span> Kerb · Preview network</p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, preview network</p>
       </div>
     </div>
   </footer>
@@ -4163,6 +4483,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/swap.html">Get PKR</a>
@@ -4186,10 +4507,10 @@ pre { overflow-x: auto; max-width: 100%; }
             <span class="splitline"><span>with your</span></span>
             <span class="splitline"><span>crypto.</span></span>
           </h1>
-          <p class="hero__lede">Swap USDT or AVAX into digital PKR in seconds. A fair rate, clear fees, and every PKR backed by real cash.</p>
+          <p class="hero__lede">Swap USDT or AVAX into digital PKR in seconds. Every PKR is backed by real cash, and once you hold it you can buy Pakistani shares and gold, lend and earn.</p>
           <div class="btn-row">
             <a class="btn btn--primary btn--lg" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-            <a class="btn btn--ghost btn--lg" href="demo.html">Watch how it works</a>
+            <a class="btn btn--ghost btn--lg" href="#why-title">Why Kerb</a>
           </div>
           <div class="hero__meta">
             <span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>Today&#8217;s rate <b>PKR <span data-live-rate>276.42</span> per $1</b></span>
@@ -4234,6 +4555,72 @@ pre { overflow-x: auto; max-width: 100%; }
           <span class="kmarquee__item"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h14" stroke="currentColor" stroke-width="1.5"/></svg>Yours to spend</span>
           <span class="kmarquee__item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l1.800 4.200L16 8l-3.200 3 .900 4.500L10 13l-3.700 2.500.900-4.500L4 8l4.200-.800L10 3Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>No hidden spread</span>
         </div>
+      </div>
+    </section>
+
+    
+    <section class="section ksection" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="why-title">Pakistan has the people and the ideas. The doors are the problem.</h2>
+          <p>If you hold crypto, the Pakistani economy is hard to reach. If you live in Pakistan, the dollar economy is hard to reach. Kerb is one wallet that connects both.</p>
+        </div>
+        <div class="kproblems">
+          <article class="kproblem" data-reveal>
+            <h3 class="kproblem__who">Crypto traders</h3>
+            <p class="kproblem__pain"><b>The problem</b>Your gains sit in dollars and tokens. Turning them into PKR means a slow chain of exchanges, middlemen and bank transfers, and none of it reaches the Pakistan Stock Exchange.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Swap USDT or AVAX into PKR in one step at a rate you see first. Then buy tokens that follow Pakistani shares or gold, from the same wallet.</p>
+            <a class="link-arrow" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+          <article class="kproblem" data-reveal style="--reveal-delay:90ms">
+            <h3 class="kproblem__who">Investors outside Pakistan</h3>
+            <p class="kproblem__pain"><b>The problem</b>Pakistani companies are hard to buy from abroad. Accounts, paperwork and local brokers stand between you and a market you believe in.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Hold tokens that follow OGDC, HUBC and LUCK, priced in PKR, with no brokerage account. Switch back to dollars whenever you want.</p>
+            <a class="link-arrow" href="app/stocks.html">See the stock tokens <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+          <article class="kproblem" data-reveal style="--reveal-delay:180ms">
+            <h3 class="kproblem__who">Savers and lenders</h3>
+            <p class="kproblem__pain"><b>The problem</b>Money sitting in a wallet or a bank account earns little, and a stable place to park PKR on-chain barely exists.</p>
+            <p class="kproblem__fix"><b>What Kerb does</b>Lend your PKR and earn a fee when others borrow. Add to an open pool and earn a share of every swap, with no one in charge of the pool.</p>
+            <a class="link-arrow" href="app/earn.html">Start earning <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--surface ksection" id="machine" aria-labelledby="machine-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="machine-title">Real things in Pakistan, as tokens on Avalanche.</h2>
+          <p>Kerb turns cash, shares and gold into tokens anyone with a wallet can hold. Tap a number to see one part of the picture.</p>
+        </div>
+        <div class="kdraw" data-draw data-reveal>
+          <div class="kdraw__wide"><svg class="kdraw__svg kdraw__svg--wide" viewBox="0 0 960 470" aria-hidden="true" focusable="false"><defs><marker id="d-arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M1 1.5L8.5 5L1 8.5z"/></marker></defs><line class="d-bound" x1="20" y1="250" x2="940" y2="250"/><text x="20" y="243" text-anchor="start" class="d-mono">On Avalanche</text><text x="20" y="268" text-anchor="start" class="d-mono">In Pakistan</text><g class="d-part" data-p="1"><polygon class="d-top" points="20,120 40,109.0 160,109.0 140,120"/><polygon class="d-side" points="140,120 160,109.0 160,201.0 140,212"/><rect class="d-front" x="20" y="120" width="120" height="92"/><rect class="d-stripe d-blue" x="20" y="120" width="120" height="6"/><rect class="d-outline" x="20" y="120" width="120" height="92"/><text x="80.0" y="167.0" text-anchor="middle" class="d-title">Your wallet</text><text x="80.0" y="185.0" text-anchor="middle" class="d-sub">USDT, AVAX</text></g><g class="d-part" data-p="2"><polygon class="d-top" points="196,120 216,109.0 392,109.0 372,120"/><polygon class="d-side" points="372,120 392,109.0 392,201.0 372,212"/><rect class="d-front" x="196" y="120" width="176" height="92"/><rect class="d-stripe d-green" x="196" y="120" width="176" height="6"/><rect class="d-outline" x="196" y="120" width="176" height="92"/><text x="284.0" y="167.0" text-anchor="middle" class="d-title">Kerb</text><text x="284.0" y="185.0" text-anchor="middle" class="d-sub">Desk, pools,</text><text x="284.0" y="199.0" text-anchor="middle" class="d-sub">hourly auction</text></g><g class="d-part" data-p="4"><polygon class="d-top" points="456,120 476,109.0 588,109.0 568,120"/><polygon class="d-side" points="568,120 588,109.0 588,201.0 568,212"/><rect class="d-front" x="456" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="456" y="120" width="112" height="6"/><rect class="d-outline" x="456" y="120" width="112" height="92"/><text x="512.0" y="167.0" text-anchor="middle" class="d-title">Lend</text><text x="512.0" y="185.0" text-anchor="middle" class="d-sub">earn fees</text></g><g class="d-part" data-p="5"><polygon class="d-top" points="632,120 652,109.0 764,109.0 744,120"/><polygon class="d-side" points="744,120 764,109.0 764,201.0 744,212"/><rect class="d-front" x="632" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="632" y="120" width="112" height="6"/><rect class="d-outline" x="632" y="120" width="112" height="92"/><text x="688.0" y="167.0" text-anchor="middle" class="d-title">Stocks</text><text x="688.0" y="185.0" text-anchor="middle" class="d-sub">Pakistani shares</text></g><g class="d-part" data-p="6"><polygon class="d-top" points="808,120 828,109.0 940,109.0 920,120"/><polygon class="d-side" points="920,120 940,109.0 940,201.0 920,212"/><rect class="d-front" x="808" y="120" width="112" height="92"/><rect class="d-stripe d-green" x="808" y="120" width="112" height="6"/><rect class="d-outline" x="808" y="120" width="112" height="92"/><text x="864.0" y="167.0" text-anchor="middle" class="d-title">Metals</text><text x="864.0" y="185.0" text-anchor="middle" class="d-sub">gold, silver</text></g><g class="d-part" data-p="1 2"><path class="d-line d-flow" d="M166 166H192" marker-end="url(#d-arr-w)"/><text x="179" y="152" text-anchor="middle" class="d-mono">swap</text></g><g class="d-part" data-p="2 3"><path class="d-line d-flow" d="M284 110V80" marker-end="url(#d-arr-w)"/><text x="300" y="100" text-anchor="start" class="d-label">mints</text></g><g class="d-part" data-p="3"><ellipse class="d-coin-edge" cx="284" cy="64" rx="28" ry="11"/><rect class="d-coin-edge" x="256" y="54" width="56" height="10"/><ellipse class="d-coin-edge" cx="284" cy="64" rx="28" ry="11"/><ellipse class="d-coin" cx="284" cy="54" rx="28" ry="11"/><text x="284" y="58" text-anchor="middle" class="d-coin-t">kPKR</text></g><g class="d-part" data-p="3 4 5 6"><path class="d-line d-flow" d="M316 62H864"/><path class="d-line d-flow" d="M512 62V103" marker-end="url(#d-arr-w)"/><path class="d-line d-flow" d="M688 62V103" marker-end="url(#d-arr-w)"/><path class="d-line d-flow" d="M864 62V103" marker-end="url(#d-arr-w)"/><text x="444" y="50" text-anchor="start" class="d-mono">kPKR moves out along here</text></g><g class="d-part" data-p="7"><polygon class="d-top" points="196,330 216,319.0 940,319.0 920,330"/><polygon class="d-side" points="920,330 940,319.0 940,367.0 920,378"/><rect class="d-front" x="196" y="330" width="724" height="48"/><rect class="d-stripe d-ochre" x="196" y="330" width="724" height="6"/><rect class="d-outline" x="196" y="330" width="724" height="48"/><line class="d-div" x1="596" y1="330" x2="596" y2="378"/><line class="d-div" x1="772" y1="330" x2="772" y2="378"/><text x="396" y="356" text-anchor="middle" class="d-title">Cash and T-bills</text><text x="396" y="371" text-anchor="middle" class="d-sub">bank cash, government bills</text><text x="684" y="356" text-anchor="middle" class="d-title">PSX shares</text><text x="684" y="371" text-anchor="middle" class="d-sub">held by a custodian</text><text x="846" y="356" text-anchor="middle" class="d-title">Gold and silver</text><text x="846" y="371" text-anchor="middle" class="d-sub">held in a vault</text></g><g class="d-part" data-p="7"><line class="d-tie" x1="284" y1="216" x2="284" y2="320"/><g class="d-pill"><rect x="262" y="277" width="44" height="18" rx="9"/><text x="284" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="512" y1="216" x2="512" y2="320"/><g class="d-pill"><rect x="490" y="277" width="44" height="18" rx="9"/><text x="512" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="688" y1="216" x2="688" y2="320"/><g class="d-pill"><rect x="666" y="277" width="44" height="18" rx="9"/><text x="688" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g><line class="d-tie" x1="864" y1="216" x2="864" y2="320"/><g class="d-pill"><rect x="842" y="277" width="44" height="18" rx="9"/><text x="864" y="290" text-anchor="middle" class="d-mono">1 : 1</text></g></g><g class="d-balloon" data-n="1" transform="translate(20 112)"><circle r="11"/><text y="4" text-anchor="middle">1</text></g><g class="d-balloon" data-n="2" transform="translate(196 112)"><circle r="11"/><text y="4" text-anchor="middle">2</text></g><g class="d-balloon" data-n="3" transform="translate(330 44)"><circle r="11"/><text y="4" text-anchor="middle">3</text></g><g class="d-balloon" data-n="4" transform="translate(456 112)"><circle r="11"/><text y="4" text-anchor="middle">4</text></g><g class="d-balloon" data-n="5" transform="translate(632 112)"><circle r="11"/><text y="4" text-anchor="middle">5</text></g><g class="d-balloon" data-n="6" transform="translate(808 112)"><circle r="11"/><text y="4" text-anchor="middle">6</text></g><g class="d-balloon" data-n="7" transform="translate(196 322)"><circle r="11"/><text y="4" text-anchor="middle">7</text></g><rect class="d-swatch d-blue" x="20" y="432" width="16" height="10" rx="2"/><text x="42" y="441" text-anchor="start" class="d-mono">Your crypto</text><rect class="d-swatch d-green" x="136.6" y="432" width="16" height="10" rx="2"/><text x="158.6" y="441" text-anchor="start" class="d-mono">Digital, on Avalanche</text><rect class="d-swatch d-ochre" x="319.2" y="432" width="16" height="10" rx="2"/><text x="341.2" y="441" text-anchor="start" class="d-mono">Real, in Pakistan</text></svg></div>
+          <div class="kdraw__tall"><svg class="kdraw__svg kdraw__svg--tall" viewBox="0 0 360 650" aria-hidden="true" focusable="false"><defs><marker id="d-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M1 1.5L8.5 5L1 8.5z"/></marker></defs><line class="d-bound" x1="14" y1="452" x2="346" y2="452"/><text x="72" y="445" text-anchor="start" class="d-mono">On Avalanche</text><text x="72" y="470" text-anchor="start" class="d-mono">In Pakistan</text><g class="d-part" data-p="1"><polygon class="d-top" points="110,28 126,19.2 256,19.2 240,28"/><polygon class="d-side" points="240,28 256,19.2 256,89.2 240,98"/><rect class="d-front" x="110" y="28" width="130" height="70"/><rect class="d-stripe d-blue" x="110" y="28" width="130" height="6"/><rect class="d-outline" x="110" y="28" width="130" height="70"/><text x="175.0" y="64.0" text-anchor="middle" class="d-title">Your wallet</text><text x="175.0" y="82.0" text-anchor="middle" class="d-sub">USDT, AVAX</text></g><g class="d-part" data-p="1 2"><path class="d-line d-flow" d="M175 108V150" marker-end="url(#d-arr-t)"/><text x="206" y="134" text-anchor="start" class="d-mono">swap</text></g><g class="d-part" data-p="2"><polygon class="d-top" points="60,168 76,159.2 296,159.2 280,168"/><polygon class="d-side" points="280,168 296,159.2 296,235.2 280,244"/><rect class="d-front" x="60" y="168" width="220" height="76"/><rect class="d-stripe d-green" x="60" y="168" width="220" height="6"/><rect class="d-outline" x="60" y="168" width="220" height="76"/><text x="170.0" y="207.0" text-anchor="middle" class="d-title">Kerb</text><text x="170.0" y="225.0" text-anchor="middle" class="d-sub">Desk, pools, hourly auction</text></g><g class="d-part" data-p="3"><ellipse class="d-coin-edge" cx="236" cy="132" rx="28" ry="11"/><rect class="d-coin-edge" x="208" y="122" width="56" height="10"/><ellipse class="d-coin-edge" cx="236" cy="132" rx="28" ry="11"/><ellipse class="d-coin" cx="236" cy="122" rx="28" ry="11"/><text x="236" y="126" text-anchor="middle" class="d-coin-t">kPKR</text></g><g class="d-part" data-p="3 4 5 6"><path class="d-line d-flow" d="M175 262V280M60 280H288"/><path class="d-line d-flow" d="M60 280V306" marker-end="url(#d-arr-t)"/><path class="d-line d-flow" d="M174 280V306" marker-end="url(#d-arr-t)"/><path class="d-line d-flow" d="M288 280V306" marker-end="url(#d-arr-t)"/></g><g class="d-part" data-p="4"><polygon class="d-top" points="16,322 30,314.3 118,314.3 104,322"/><polygon class="d-side" points="104,322 118,314.3 118,384.3 104,392"/><rect class="d-front" x="16" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="16" y="322" width="88" height="6"/><rect class="d-outline" x="16" y="322" width="88" height="70"/><text x="60.0" y="358.0" text-anchor="middle" class="d-title">Lend</text><text x="60.0" y="376.0" text-anchor="middle" class="d-sub">earn fees</text></g><g class="d-part" data-p="5"><polygon class="d-top" points="130,322 144,314.3 232,314.3 218,322"/><polygon class="d-side" points="218,322 232,314.3 232,384.3 218,392"/><rect class="d-front" x="130" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="130" y="322" width="88" height="6"/><rect class="d-outline" x="130" y="322" width="88" height="70"/><text x="174.0" y="358.0" text-anchor="middle" class="d-title">Stocks</text><text x="174.0" y="376.0" text-anchor="middle" class="d-sub">Pakistani</text></g><g class="d-part" data-p="6"><polygon class="d-top" points="244,322 258,314.3 346,314.3 332,322"/><polygon class="d-side" points="332,322 346,314.3 346,384.3 332,392"/><rect class="d-front" x="244" y="322" width="88" height="70"/><rect class="d-stripe d-green" x="244" y="322" width="88" height="6"/><rect class="d-outline" x="244" y="322" width="88" height="70"/><text x="288.0" y="358.0" text-anchor="middle" class="d-title">Metals</text><text x="288.0" y="376.0" text-anchor="middle" class="d-sub">gold, silver</text></g><g class="d-part" data-p="7"><polygon class="d-top" points="14,492 28,484.3 348,484.3 334,492"/><polygon class="d-side" points="334,492 348,484.3 348,540.3 334,548"/><rect class="d-front" x="14" y="492" width="320" height="56"/><rect class="d-stripe d-ochre" x="14" y="492" width="320" height="6"/><rect class="d-outline" x="14" y="492" width="320" height="56"/><line class="d-div" x1="126" y1="492" x2="126" y2="548"/><line class="d-div" x1="238" y1="492" x2="238" y2="548"/><text x="70" y="522" text-anchor="middle" class="d-title">Cash, T-bills</text><text x="70" y="538" text-anchor="middle" class="d-sub">in the bank</text><text x="182" y="522" text-anchor="middle" class="d-title">PSX shares</text><text x="182" y="538" text-anchor="middle" class="d-sub">in custody</text><text x="286" y="522" text-anchor="middle" class="d-title">Gold, silver</text><text x="286" y="538" text-anchor="middle" class="d-sub">in a vault</text><line class="d-tie" x1="60" y1="398" x2="60" y2="484"/><line class="d-tie" x1="174" y1="398" x2="174" y2="484"/><line class="d-tie" x1="288" y1="398" x2="288" y2="484"/><g class="d-pill"><rect x="38" y="419" width="44" height="18" rx="9"/><text x="60" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g><g class="d-pill"><rect x="152" y="419" width="44" height="18" rx="9"/><text x="174" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g><g class="d-pill"><rect x="266" y="419" width="44" height="18" rx="9"/><text x="288" y="432" text-anchor="middle" class="d-mono">1 : 1</text></g></g><g class="d-balloon" data-n="1" transform="translate(110 20)"><circle r="11"/><text y="4" text-anchor="middle">1</text></g><g class="d-balloon" data-n="2" transform="translate(60 160)"><circle r="11"/><text y="4" text-anchor="middle">2</text></g><g class="d-balloon" data-n="3" transform="translate(284 112)"><circle r="11"/><text y="4" text-anchor="middle">3</text></g><g class="d-balloon" data-n="4" transform="translate(16 314)"><circle r="11"/><text y="4" text-anchor="middle">4</text></g><g class="d-balloon" data-n="5" transform="translate(130 314)"><circle r="11"/><text y="4" text-anchor="middle">5</text></g><g class="d-balloon" data-n="6" transform="translate(244 314)"><circle r="11"/><text y="4" text-anchor="middle">6</text></g><g class="d-balloon" data-n="7" transform="translate(14 484)"><circle r="11"/><text y="4" text-anchor="middle">7</text></g><rect class="d-swatch d-blue" x="14" y="590" width="16" height="10" rx="2"/><text x="38" y="599" text-anchor="start" class="d-mono">Your crypto</text><rect class="d-swatch d-green" x="14" y="610" width="16" height="10" rx="2"/><text x="38" y="619" text-anchor="start" class="d-mono">Digital, on Avalanche</text><rect class="d-swatch d-ochre" x="14" y="630" width="16" height="10" rx="2"/><text x="38" y="639" text-anchor="start" class="d-mono">Real, in Pakistan</text></svg></div>
+          <p class="kdraw__note" data-note data-idle="Start with 1 and follow the numbers, or tap any tag to see that part on its own." aria-live="polite">Start with 1 and follow the numbers, or tap any tag to see that part on its own.</p>
+          <ul class="kdraw__tags">
+            <li><button type="button" data-tag="1" aria-pressed="false" data-text="<b>Your wallet.</b> You start with what you already hold: USDT, AVAX, or any crypto you can swap into them."><i>1</i>Your wallet</button></li>
+            <li><button type="button" data-tag="2" aria-pressed="false" data-text="<b>Kerb.</b> The instant desk gives you a quote at today&#8217;s rate. The hourly auction gives everyone one fair price. Open pools let anyone swap or earn fees."><i>2</i>Kerb</button></li>
+            <li><button type="button" data-tag="3" aria-pressed="false" data-text="<b>Digital PKR (kPKR).</b> One token for each PKR of reserve behind it. You hold it, send it or spend it like any other token."><i>3</i>kPKR</button></li>
+            <li><button type="button" data-tag="4" aria-pressed="false" data-text="<b>Lend and earn.</b> Lend PKR to others and earn a fee. Borrow against money that is on its way and it repays itself when it lands."><i>4</i>Lend and earn</button></li>
+            <li><button type="button" data-tag="5" aria-pressed="false" data-text="<b>Pakistani stocks.</b> Tokens that follow OGDC, HUBC and LUCK, priced in PKR. No brokerage account, and you can sell back to PKR at any time."><i>5</i>Stocks</button></li>
+            <li><button type="button" data-tag="6" aria-pressed="false" data-text="<b>Gold and silver.</b> Tokens that follow metal prices, also in PKR. A familiar store of value, now as easy to hold as a balance."><i>6</i>Gold and silver</button></li>
+            <li><button type="button" data-tag="7" aria-pressed="false" data-text="<b>Real reserve.</b> Behind the tokens sit cash, government bills, shares and metal in Pakistan. Each token is meant to be backed one for one, with the reserve published for anyone to check."><i>7</i>Real reserve</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section ksection" aria-label="Kerb at a glance">
+      <div class="wrap">
+        <ul class="kfacts" data-reveal>
+          <li><b>0.30%</b><span>to swap into PKR instantly. Shown before you confirm.</span></li>
+          <li><b>1 hour</b><span>between auctions, with one shared price for everyone in the round.</span></li>
+          <li><b>7</b><span>open pools: AVAX, gold, silver, platinum and three Pakistani stocks.</span></li>
+          <li><b>1 : 1</b><span>the aim for every token: one token for one unit of reserve behind it.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -4364,6 +4751,33 @@ pre { overflow-x: auto; max-width: 100%; }
       </div>
     </section>
 
+
+    
+    <section class="section section--surface ksection" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <div class="ksection__head" data-reveal>
+          <h2 id="journey-title">From a crypto balance to a Pakistani portfolio.</h2>
+          <p>Five steps, one wallet. Scroll to follow the line.</p>
+        </div>
+        <div class="kjourney" data-journey>
+          <div class="kjourney__pin">
+            <div class="kjourney__stage">
+              <svg class="kjourney__svg kjourney__svg--wide" viewBox="0 0 1000 230" aria-hidden="true" focusable="false"><path class="j-ghost" d="M100 150 C200.0 150 200.0 70 300 70 C400.0 70 400.0 160 500 160 C600.0 160 600.0 70 700 70 C800.0 70 800.0 150 900 150"/><path class="j-path" pathLength="1" d="M100 150 C200.0 150 200.0 70 300 70 C400.0 70 400.0 160 500 160 C600.0 160 600.0 70 700 70 C800.0 70 800.0 150 900 150"/><g class="j-rider"><circle r="12" class="j-halo"/><circle r="5" class="j-dot"/></g><g class="j-node" data-n="1" transform="translate(100 150)"><circle r="24"/><text y="7" text-anchor="middle">1</text></g><g class="j-node" data-n="2" transform="translate(300 70)"><circle r="24"/><text y="7" text-anchor="middle">2</text></g><g class="j-node" data-n="3" transform="translate(500 160)"><circle r="24"/><text y="7" text-anchor="middle">3</text></g><g class="j-node" data-n="4" transform="translate(700 70)"><circle r="24"/><text y="7" text-anchor="middle">4</text></g><g class="j-node" data-n="5" transform="translate(900 150)"><circle r="24"/><text y="7" text-anchor="middle">5</text></g></svg>
+              <svg class="kjourney__svg kjourney__svg--tall" viewBox="0 0 320 360" aria-hidden="true" focusable="false"><path class="j-ghost" d="M60 36 C60 73.0 250 73.0 250 110 C250 147.0 60 147.0 60 184 C60 221.0 250 221.0 250 258 C250 294.0 60 294.0 60 330"/><path class="j-path" pathLength="1" d="M60 36 C60 73.0 250 73.0 250 110 C250 147.0 60 147.0 60 184 C60 221.0 250 221.0 250 258 C250 294.0 60 294.0 60 330"/><g class="j-rider"><circle r="12" class="j-halo"/><circle r="5" class="j-dot"/></g><g class="j-node" data-n="1" transform="translate(60 36)"><circle r="24"/><text y="7" text-anchor="middle">1</text></g><g class="j-node" data-n="2" transform="translate(250 110)"><circle r="24"/><text y="7" text-anchor="middle">2</text></g><g class="j-node" data-n="3" transform="translate(60 184)"><circle r="24"/><text y="7" text-anchor="middle">3</text></g><g class="j-node" data-n="4" transform="translate(250 258)"><circle r="24"/><text y="7" text-anchor="middle">4</text></g><g class="j-node" data-n="5" transform="translate(60 330)"><circle r="24"/><text y="7" text-anchor="middle">5</text></g></svg>
+            </div>
+            <ol class="kjourney__steps">
+              <li class="kjourney__step" data-step><h3>Connect</h3><p>Open Kerb with the wallet you already use. Looking around needs no wallet at all.</p></li>
+              <li class="kjourney__step" data-step><h3>Get PKR</h3><p>Swap USDT or AVAX into digital PKR. You see the rate and the fee before you confirm.</p></li>
+              <li class="kjourney__step" data-step><h3>Choose a market</h3><p>Buy tokens that follow Pakistani shares or gold, or hold PKR as it is.</p></li>
+              <li class="kjourney__step" data-step><h3>Earn</h3><p>Lend your PKR or add it to a pool and collect fees while you wait.</p></li>
+              <li class="kjourney__step" data-step><h3>Go back anytime</h3><p>Swap back to dollars or send PKR to someone else. Nothing is locked in.</p></li>
+            </ol>
+            <p class="kjourney__meter" aria-hidden="true"><b data-meter>1 of 5</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     
     <section class="section ksection" aria-labelledby="how-title">
       <div class="wrap">
@@ -4450,7 +4864,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <h2 id="close-title" class="statement" data-reveal>Ready for <em class="nb">your first PKR?</em></h2>
         <div class="btn-row kclose__actions" data-reveal style="--reveal-delay:100ms">
           <a class="btn btn--primary btn--lg" href="app/swap.html">Get PKR <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-          <a class="btn btn--ghost btn--lg" href="docs.html">How it works</a>
+          <a class="btn btn--ghost btn--lg" href="pitch.html">Read the full pitch</a>
         </div>
         <p class="kclose__note" data-reveal style="--reveal-delay:160ms">Preview network only. No real money, deposits or live stock prices.</p>
       </div>
@@ -4466,7 +4880,7 @@ pre { overflow-x: auto; max-width: 100%; }
             <span class="brand__word">Kerb</span>
           </a>
           <p>
-            Buy digital PKR with your crypto at today's rate. Swap, lend, borrow and follow Pakistani stocks from one wallet.
+            Pakistan on-chain. Buy digital PKR with your crypto at today&#8217;s rate, hold tokens that follow Pakistani shares and gold, then lend and earn from one wallet.
           </p>
         
           <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
@@ -4476,6 +4890,7 @@ pre { overflow-x: auto; max-width: 100%; }
           <ul>
             <li><a href="app/">Wallet</a></li>
             <li><a href="demo.html">Try the demo</a></li>
+            <li><a href="pitch.html">Pitch and platform guide</a></li>
             <li><a href="docs.html">Technical guide</a></li>
             <li><a href="index.html#how-title">How Kerb works</a></li>
           </ul>
@@ -4495,7 +4910,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <p>
           Preview software on a test network. Not an offer of securities, deposits or investment advice. Prices shown are examples.
         </p>
-        <p class="nowrap">© <span data-year>2026</span> Kerb · Preview network</p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, preview network</p>
       </div>
     </div>
   </footer></script>
@@ -4514,6 +4929,7 @@ pre { overflow-x: auto; max-width: 100%; }
         <a href="app/pools.html">Pools</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="demo.html">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/">Open the app</a>
@@ -4529,11 +4945,13 @@ pre { overflow-x: auto; max-width: 100%; }
   <main id="main">
     <div class="wrap">
       <section class="page-hero" aria-labelledby="docs-title">
-        <h1 id="docs-title">Documentation for the Kerb settlement stack</h1>
+        <h1 id="docs-title">Kerb technical guide</h1>
         <p class="lede">
-          A PKR token, an inventory-backed FX desk, an hourly batch auction, an AVAX router,
-          a lending vault, and tokenized PSX exposure. The contracts are the source of truth;
-          this page explains how the pieces fit and how to call them.
+          Kerb brings Pakistani assets on-chain: a PKR stablecoin, an instant FX desk, an hourly
+          auction, open pools for gold, silver and stocks, a lending vault, and tokenized PSX exposure.
+          The contracts are the source of truth. This page explains how the pieces fit and how to call
+          them. For the business case, the reserve model and the bear-market plan, read the
+          <a href="pitch.html">pitch</a>.
         </p>
         <div class="page-hero__meta">
           <span class="badge badge--accent">Avalanche Fuji</span>
@@ -4580,6 +4998,12 @@ pre { overflow-x: auto; max-width: 100%; }
             it on claim. AdvancePool lends kPKR against attested freelancer credit lines, while
             PsxTracker models a custodied PSX share as an 18-decimal token.
           </p>
+          <div class="docs-facts">
+            <div><h3>Where to try it</h3><p>Open the <a href="app/">wallet</a>, tap <em>Get 1,000 test dollars</em>, then swap into PKR. Everything on this page is live on Avalanche Fuji (chain 43113).</p></div>
+            <div><h3>What is real today</h3><p>Contracts, pricing rules, fees and limits are deployed and tested. Reserve, custody and licensing are described in the <a href="pitch.html#status">pitch</a>.</p></div>
+            <div><h3>Open pools</h3><p>Seven constant-product pools (AVAX, gold, silver, platinum, OGDC, HUBC, LUCK) with a 0.30% fee kept in the pool and no admin keys.</p></div>
+            <div><h3>Limits to know</h3><p>The auction takes up to 48 orders per round. The rate feed refreshes every six hours and is rejected if older than three days.</p></div>
+          </div>
           <div class="callout">
             <strong>Read this on the testnet.</strong> Fuji deployments use mock USDT and an
             owner-pushed USD/PKR oracle. No real deposit, custody, securities, or payment
@@ -5594,6 +6018,7 @@ console.log({ chain: chain.name, pkrPerUsd });
         <a href="app/pools.html">Pools</a>
         <a href="docs.html">Docs</a>
         <a href="demo.html" aria-current="page">Demo</a>
+        <a href="pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="app/">Open the app</a>
@@ -5609,15 +6034,21 @@ console.log({ chain: chain.name, pkrPerUsd });
   <main id="main">
     <section class="page-hero" aria-labelledby="demo-title">
       <div class="wrap">
-        <h1 id="demo-title">One invoice, one batch, one price</h1>
+        <h1 id="demo-title">See an hour of Kerb, with real numbers.</h1>
         <p class="lede">
-          Watch an hour of Kerb, step by step. A freelancer draws a kPKR advance,
-          their client pays in AVAX, the hourly auction clears at one uniform
-          price, and the advance is repaid out of the proceeds. No wallet, no
-          network: every number is computed in your browser with the same integer
-          arithmetic as the contracts.
+          One page, no wallet. A seller needs PKR now, a buyer pays in AVAX, and the hourly auction
+          settles everyone at one price. Every figure is computed in your browser with the same
+          integer arithmetic as the contracts on Avalanche Fuji.
         </p>
-        
+        <ul class="demo-bullets">
+          <li><b>1</b><span>Draw a cash advance against money that is on its way.</span></li>
+          <li><b>2</b><span>Watch buy and sell orders join one auction round.</span></li>
+          <li><b>3</b><span>See the single clearing price and where each PKR goes.</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="app/swap.html">Try it with a wallet</a>
+          <a class="btn btn--ghost btn--lg" href="pitch.html">Read the pitch</a>
+        </div>
       </div>
     </section>
 
@@ -5709,7 +6140,7 @@ console.log({ chain: chain.name, pkrPerUsd });
                     <input id="demo-advance" type="text" inputmode="decimal" autocomplete="off" value="25000" aria-describedby="demo-hint">
                     <span class="amount-field__suffix">kPKR</span>
                   </div>
-                  <p class="hint">Gross advance; 1% is withheld for lenders. Credit line: 100,000 kPKR.</p>
+                  <p class="hint">Gross advance; 2% is withheld for lenders. Credit line: 100,000 kPKR.</p>
                 </div>
                 <p class="hint" id="demo-hint" role="status" aria-live="polite">
                   Changes restart the simulation. Numbers are illustrative; the math is the contract's.
@@ -5726,12 +6157,12 @@ console.log({ chain: chain.name, pkrPerUsd });
                 <div class="quote">
                   <div class="quote__row"><span>USDT in (payment value)</span><b id="demo-peg-sell-in">…</b></div>
                   <div class="quote__row"><span>kPKR before spread</span><b id="demo-peg-sell-gross">…</b></div>
-                  <div class="quote__row"><span>tin spread, 25 bps</span><b id="demo-peg-sell-fee">…</b></div>
+                  <div class="quote__row"><span>tin spread, 30 bps</span><b id="demo-peg-sell-fee">…</b></div>
                   <div class="quote__row"><span>Paid instantly</span><b id="demo-peg-sell-out">…</b></div>
                 </div>
                 <div class="quote">
                   <div class="quote__row"><span>Freelancer kPKR in</span><b id="demo-peg-buy-in">…</b></div>
-                  <div class="quote__row"><span>tout spread, 25 bps</span><b id="demo-peg-buy-fee">…</b></div>
+                  <div class="quote__row"><span>tout spread, 30 bps</span><b id="demo-peg-buy-fee">…</b></div>
                   <div class="quote__row"><span>USDT out</span><b id="demo-peg-buy-out">…</b></div>
                 </div>
                 <p class="hint">
@@ -5815,7 +6246,7 @@ console.log({ chain: chain.name, pkrPerUsd });
                 <span class="badge badge--ink">hook</span>
               </div>
               <div class="panel__body stack-12">
-                <div class="meter-row"><span>Advance = 1% fee up front, repaid from the batch output leg.</span></div>
+                <div class="meter-row"><span>Advance = 2% fee up front, repaid from the batch output leg.</span></div>
                 <p class="hint">
                   BatchFX approves the pool on the kPKR it is about to deliver.
                   The pool pulls <span class="mono">min(outstanding, proceeds)</span>
@@ -5884,7 +6315,7 @@ buyer:  demandA = amountIn × 1e18 / p
           <div class="stack-16">
             <h3>Advance and hook</h3>
             <pre class="code-block"><code>drawAdvance(amount):
-  fee = amount × feeBps / 10_000   // 1% here
+  fee = amount × feeBps / 10_000   // 2% here
   net = amount − fee               // stays in the vault
   outstanding += amount            // face value owed
 
@@ -5959,6 +6390,263 @@ PegModule:
       </div>
     </div>
   </footer></script>
+<script type="text/plain" data-k="r:/pitch"><a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="index.html" aria-label="Kerb home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+        <span class="brand__word">Kerb</span>
+      </a>
+      <nav class="nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="app/">Wallet</a>
+        <a href="app/auction.html">Auction</a>
+        <a href="app/pools.html">Pools</a>
+        <a href="docs.html">Docs</a>
+        <a href="demo.html">Demo</a>
+        <a href="pitch.html" aria-current="page">Pitch</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn--primary" href="app/swap.html">Get PKR</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <svg class="menu-open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+          <svg class="menu-close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pitch-hero">
+      <div class="wrap">
+        <h1>The Pakistani economy, one wallet away.</h1>
+        <p class="lede">Kerb turns PKR, Pakistani shares and gold into tokens on Avalanche, so a trader anywhere can buy them, lend them and earn on them. This page covers how PKR is issued, what backs it, how its price is held and what happens when markets turn.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="app/swap.html">Try it on the preview network <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          <a class="btn btn--ghost btn--lg" href="demo.html">See the numbers</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap pitch-shell">
+      <nav class="toc" aria-label="Pitch contents">
+        <p class="toc__title">On this page</p>
+        <ol>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#platform">The platform</a></li>
+          <li><a href="#issue">Issue and redeem</a></li>
+          <li><a href="#reserve">What backs PKR</a></li>
+          <li><a href="#peers">How Tether and xStocks do it</a></li>
+          <li><a href="#peg">Holding the price</a></li>
+          <li><a href="#bear">Bear markets</a></li>
+          <li><a href="#ops">Daily operations</a></li>
+          <li><a href="#status">Built and planned</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="pitch-main">
+
+        <section class="psec" id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Crypto holders cannot reach Pakistan, and Pakistan cannot reach crypto.</h2>
+          <p class="plead">A trader with USDT cannot easily buy PKR, let alone Pakistani shares. A saver in Pakistan has few safe places for PKR that earn something. Kerb connects the two sides with real assets on a public chain.</p>
+          <div class="kcols">
+            <div class="kcard"><h3>Hard to get in</h3><p>Moving from crypto to PKR today means several exchanges, bank transfers and days of waiting, with the rate hidden in the spread.</p></div>
+            <div class="kcard"><h3>Hard to get exposure</h3><p>Pakistan Stock Exchange shares need a local brokerage account. Foreign traders and many young Pakistanis never get one.</p></div>
+            <div class="kcard"><h3>Hard to earn</h3><p>PKR held in a wallet earns nothing, and there is no open place to lend it or provide liquidity for it.</p></div>
+            <div class="kcard"><h3>Hard to trust</h3><p>Stablecoins have broken before when their reserves were unclear. People need to see what is behind a token before they hold it.</p></div>
+          </div>
+        </section>
+
+        <section class="psec" id="platform" aria-labelledby="platform-h">
+          <h2 id="platform-h">Four layers, each one simple.</h2>
+          <p class="plead">People use a handful of screens. Those screens call contracts that follow fixed rules. The contracts are tied to real assets held by regulated partners.</p>
+          <figure class="pfig">
+            <div class="kdraw"><svg class="kdraw__svg kdraw__svg--wide" viewBox="0 0 960 400" aria-hidden="true" focusable="false"><rect class="d-front" x="20" y="20" width="920" height="78" rx="6"/><rect class="d-stripe d-blue" x="20" y="20" width="8" height="78"/><rect class="d-outline" x="20" y="20" width="920" height="78" rx="6"/><text x="44" y="50" text-anchor="start" class="d-title">Who uses it</text><rect class="d-chip" x="226.0" y="36" width="163.0" height="46" rx="6"/><text x="307.5" y="64" text-anchor="middle" class="d-sub">Freelancers</text><rect class="d-chip" x="401.0" y="36" width="163.0" height="46" rx="6"/><text x="482.5" y="64" text-anchor="middle" class="d-sub">Crypto traders</text><rect class="d-chip" x="576.0" y="36" width="163.0" height="46" rx="6"/><text x="657.5" y="64" text-anchor="middle" class="d-sub">Pakistanis abroad</text><rect class="d-chip" x="751.0" y="36" width="163.0" height="46" rx="6"/><text x="832.5" y="64" text-anchor="middle" class="d-sub">Lenders</text><rect class="d-front" x="20" y="118" width="920" height="78" rx="6"/><rect class="d-stripe d-green" x="20" y="118" width="8" height="78"/><rect class="d-outline" x="20" y="118" width="920" height="78" rx="6"/><text x="44" y="148" text-anchor="start" class="d-title">What they touch</text><rect class="d-chip" x="226.0" y="134" width="128.0" height="46" rx="6"/><text x="290.0" y="162" text-anchor="middle" class="d-sub">Swap desk</text><rect class="d-chip" x="366.0" y="134" width="128.0" height="46" rx="6"/><text x="430.0" y="162" text-anchor="middle" class="d-sub">Hourly auction</text><rect class="d-chip" x="506.0" y="134" width="128.0" height="46" rx="6"/><text x="570.0" y="162" text-anchor="middle" class="d-sub">Open pools</text><rect class="d-chip" x="646.0" y="134" width="128.0" height="46" rx="6"/><text x="710.0" y="162" text-anchor="middle" class="d-sub">Lend and advance</text><rect class="d-chip" x="786.0" y="134" width="128.0" height="46" rx="6"/><text x="850.0" y="162" text-anchor="middle" class="d-sub">Stock tracker</text><rect class="d-front" x="20" y="216" width="920" height="78" rx="6"/><rect class="d-stripe d-green" x="20" y="216" width="8" height="78"/><rect class="d-outline" x="20" y="216" width="920" height="78" rx="6"/><text x="44" y="246" text-anchor="start" class="d-title">Tokens and rules</text><rect class="d-chip" x="226.0" y="232" width="221.33333333333334" height="46" rx="6"/><text x="336.6666666666667" y="260" text-anchor="middle" class="d-sub">kPKR (capped by attested reserve)</text><rect class="d-chip" x="459.33333333333337" y="232" width="221.33333333333334" height="46" rx="6"/><text x="570.0" y="260" text-anchor="middle" class="d-sub">Stock and metal tokens</text><rect class="d-chip" x="692.6666666666667" y="232" width="221.33333333333334" height="46" rx="6"/><text x="803.3333333333334" y="260" text-anchor="middle" class="d-sub">Oracles with limits</text><rect class="d-front" x="20" y="314" width="920" height="78" rx="6"/><rect class="d-stripe d-ochre" x="20" y="314" width="8" height="78"/><rect class="d-outline" x="20" y="314" width="920" height="78" rx="6"/><text x="44" y="344" text-anchor="start" class="d-title">Real world</text><rect class="d-chip" x="226.0" y="330" width="163.0" height="46" rx="6"/><text x="307.5" y="358" text-anchor="middle" class="d-sub">Cash and T-bills</text><rect class="d-chip" x="401.0" y="330" width="163.0" height="46" rx="6"/><text x="482.5" y="358" text-anchor="middle" class="d-sub">Shares at a custodian</text><rect class="d-chip" x="576.0" y="330" width="163.0" height="46" rx="6"/><text x="657.5" y="358" text-anchor="middle" class="d-sub">Metal in a vault</text><rect class="d-chip" x="751.0" y="330" width="163.0" height="46" rx="6"/><text x="832.5" y="358" text-anchor="middle" class="d-sub">Licensed partners</text></svg></div>
+            <figcaption>Blue is who uses Kerb, green is what runs on Avalanche, ochre is what exists in Pakistan.</figcaption>
+          </figure>
+          <div class="kcols">
+            <div class="kcard"><h3>Swap desk</h3><p>Instant PKR for USDT at today&#8217;s rate, with a posted fee in both directions.</p></div>
+            <div class="kcard"><h3>Hourly auction</h3><p>Orders gather for an hour and settle together at one price, so nobody can jump the queue.</p></div>
+            <div class="kcard"><h3>Open pools</h3><p>Anyone can add to a pool for AVAX, gold, silver, platinum or a Pakistani stock and earn a share of the swap fees.</p></div>
+            <div class="kcard"><h3>Lend and advance</h3><p>Lenders fund a vault. Borrowers draw cash against money that is on its way, and it repays itself when the money lands.</p></div>
+          </div>
+        </section>
+
+        <section class="psec" id="issue" aria-labelledby="issue-h">
+          <h2 id="issue-h">PKR is created only when real PKR arrives.</h2>
+          <p class="plead">Issue and redeem is the one rule that keeps PKR honest. Tokens are minted after the reserve is confirmed, and burned when the reserve is paid back out.</p>
+          <figure class="pfig">
+            <div class="kdraw"><svg class="kdraw__svg kdraw__svg--wide" viewBox="0 0 960 330" aria-hidden="true" focusable="false"><defs><marker id="d-arr-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M1 1.5L8.5 5L1 8.5z"/></marker></defs><text x="20" y="30" text-anchor="start" class="d-mono">Mint: PKR in, kPKR out</text><g class="d-part" data-p=""><polygon class="d-top" points="20,52 34,44.3 230,44.3 216,52"/><polygon class="d-side" points="216,52 230,44.3 230,110.3 216,118"/><rect class="d-front" x="20" y="52" width="196" height="66"/><rect class="d-stripe d-ochre" x="20" y="52" width="196" height="6"/><rect class="d-outline" x="20" y="52" width="196" height="66"/><text x="118.0" y="86.0" text-anchor="middle" class="d-title">Customer sends</text><text x="118.0" y="104.0" text-anchor="middle" class="d-sub">PKR through a bank</text></g><path class="d-line d-flow" d="M234 85.0H259" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="260,52 274,44.3 470,44.3 456,52"/><polygon class="d-side" points="456,52 470,44.3 470,110.3 456,118"/><rect class="d-front" x="260" y="52" width="196" height="66"/><rect class="d-stripe d-ochre" x="260" y="52" width="196" height="6"/><rect class="d-outline" x="260" y="52" width="196" height="66"/><text x="358.0" y="86.0" text-anchor="middle" class="d-title">Custodian bank</text><text x="358.0" y="104.0" text-anchor="middle" class="d-sub">holds the PKR</text></g><path class="d-line d-flow" d="M474 85.0H499" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="500,52 514,44.3 710,44.3 696,52"/><polygon class="d-side" points="696,52 710,44.3 710,110.3 696,118"/><rect class="d-front" x="500" y="52" width="196" height="66"/><rect class="d-stripe d-green" x="500" y="52" width="196" height="6"/><rect class="d-outline" x="500" y="52" width="196" height="66"/><text x="598.0" y="86.0" text-anchor="middle" class="d-title">Reserve confirmed</text><text x="598.0" y="104.0" text-anchor="middle" class="d-sub">by an independent party</text></g><path class="d-line d-flow" d="M714 85.0H739" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="740,52 754,44.3 950,44.3 936,52"/><polygon class="d-side" points="936,52 950,44.3 950,110.3 936,118"/><rect class="d-front" x="740" y="52" width="196" height="66"/><rect class="d-stripe d-green" x="740" y="52" width="196" height="6"/><rect class="d-outline" x="740" y="52" width="196" height="66"/><text x="838.0" y="86.0" text-anchor="middle" class="d-title">kPKR is minted</text><text x="838.0" y="104.0" text-anchor="middle" class="d-sub">into the wallet</text></g><text x="20" y="178" text-anchor="start" class="d-mono">Redeem: kPKR in, PKR out</text><g class="d-part" data-p=""><polygon class="d-top" points="20,200 34,192.3 230,192.3 216,200"/><polygon class="d-side" points="216,200 230,192.3 230,258.3 216,266"/><rect class="d-front" x="20" y="200" width="196" height="66"/><rect class="d-stripe d-blue" x="20" y="200" width="196" height="6"/><rect class="d-outline" x="20" y="200" width="196" height="66"/><text x="118.0" y="234.0" text-anchor="middle" class="d-title">Customer sends</text><text x="118.0" y="252.0" text-anchor="middle" class="d-sub">kPKR to the desk</text></g><path class="d-line d-flow" d="M234 233.0H259" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="260,200 274,192.3 470,192.3 456,200"/><polygon class="d-side" points="456,200 470,192.3 470,258.3 456,266"/><rect class="d-front" x="260" y="200" width="196" height="66"/><rect class="d-stripe d-green" x="260" y="200" width="196" height="6"/><rect class="d-outline" x="260" y="200" width="196" height="66"/><text x="358.0" y="234.0" text-anchor="middle" class="d-title">kPKR is burned</text><text x="358.0" y="252.0" text-anchor="middle" class="d-sub">supply goes down</text></g><path class="d-line d-flow" d="M474 233.0H499" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="500,200 514,192.3 710,192.3 696,200"/><polygon class="d-side" points="696,200 710,192.3 710,258.3 696,266"/><rect class="d-front" x="500" y="200" width="196" height="66"/><rect class="d-stripe d-ochre" x="500" y="200" width="196" height="6"/><rect class="d-outline" x="500" y="200" width="196" height="66"/><text x="598.0" y="234.0" text-anchor="middle" class="d-title">Custodian releases</text><text x="598.0" y="252.0" text-anchor="middle" class="d-sub">the same PKR</text></g><path class="d-line d-flow" d="M714 233.0H739" marker-end="url(#d-arr-f)"/><g class="d-part" data-p=""><polygon class="d-top" points="740,200 754,192.3 950,192.3 936,200"/><polygon class="d-side" points="936,200 950,192.3 950,258.3 936,266"/><rect class="d-front" x="740" y="200" width="196" height="66"/><rect class="d-stripe d-ochre" x="740" y="200" width="196" height="6"/><rect class="d-outline" x="740" y="200" width="196" height="66"/><text x="838.0" y="234.0" text-anchor="middle" class="d-title">PKR reaches</text><text x="838.0" y="252.0" text-anchor="middle" class="d-sub">their own bank</text></g><rect class="d-swatch d-blue" x="20" y="308" width="16" height="10" rx="2"/><text x="42" y="317" text-anchor="start" class="d-mono">Your crypto</text><rect class="d-swatch d-green" x="136.6" y="308" width="16" height="10" rx="2"/><text x="158.6" y="317" text-anchor="start" class="d-mono">Digital, on Avalanche</text><rect class="d-swatch d-ochre" x="319.2" y="308" width="16" height="10" rx="2"/><text x="341.2" y="317" text-anchor="start" class="d-mono">Real, in Pakistan</text></svg></div>
+            <figcaption>The mint ceiling is part of the token contract: new PKR cannot be created past the reserve figure that was last recorded.</figcaption>
+          </figure>
+          <h3>Two ways to hold PKR</h3>
+          <p>Most people never touch issue and redeem. They swap into PKR from the desk, the auction or a pool, and swap back out the same way. Only the licensed operator mints or burns, and only against a confirmed reserve.</p>
+        </section>
+
+        <section class="psec" id="reserve" aria-labelledby="reserve-h">
+          <h2 id="reserve-h">What backs each PKR.</h2>
+          <p class="plead">The target is a reserve that is at least as large as the PKR in circulation, held in assets that turn into cash quickly. Crypto that passes through Kerb is never part of that reserve.</p>
+          <figure class="pfig">
+            <div class="kdraw"><svg class="kdraw__svg kdraw__svg--wide" viewBox="0 0 960 250" aria-hidden="true" focusable="false"><text x="20" y="26" text-anchor="start" class="d-mono">Proposed starting policy for the PKR reserve (set by rule, not a live figure)</text><rect class="d-front" x="20" y="52" width="230.0" height="84"/><rect class="d-stripe d-ochre" x="20" y="52" width="230.0" height="6"/><rect class="d-outline" x="20" y="52" width="230.0" height="84"/><text x="135.0" y="92" text-anchor="middle" class="d-big">25%</text><text x="135.0" y="114" text-anchor="middle" class="d-sub">Cash and overnight</text><rect class="d-front" x="250.0" y="52" width="414.0" height="84"/><rect class="d-stripe d-ochre" x="250.0" y="52" width="414.0" height="6"/><rect class="d-outline" x="250.0" y="52" width="414.0" height="84"/><text x="457.0" y="92" text-anchor="middle" class="d-big">45%</text><text x="457.0" y="114" text-anchor="middle" class="d-sub">T-bills, 1 month or less</text><rect class="d-front" x="664.0" y="52" width="184.0" height="84"/><rect class="d-stripe d-ochre" x="664.0" y="52" width="184.0" height="6"/><rect class="d-outline" x="664.0" y="52" width="184.0" height="84"/><text x="756.0" y="92" text-anchor="middle" class="d-big">20%</text><text x="756.0" y="114" text-anchor="middle" class="d-sub">T-bills, 1 to 6 months</text><rect class="d-front" x="848.0" y="52" width="92.0" height="84"/><rect class="d-stripe d-green" x="848.0" y="52" width="92.0" height="6"/><rect class="d-outline" x="848.0" y="52" width="92.0" height="84"/><text x="894.0" y="92" text-anchor="middle" class="d-big">10%</text><text x="894.0" y="114" text-anchor="middle" class="d-sub">Buffer</text><text x="20" y="168" text-anchor="start" class="d-mono">Time to turn into PKR for a redemption</text><line class="d-bound" x1="22" y1="184" x2="248.0" y2="184"/><text x="135.0" y="208" text-anchor="middle" class="d-sub">same day</text><line class="d-bound" x1="252.0" y1="184" x2="662.0" y2="184"/><text x="457.0" y="208" text-anchor="middle" class="d-sub">within a week</text><line class="d-bound" x1="666.0" y1="184" x2="846.0" y2="184"/><text x="756.0" y="208" text-anchor="middle" class="d-sub">within a month</text><line class="d-bound" x1="850.0" y1="184" x2="938.0" y2="184"/><text x="894.0" y="208" text-anchor="middle" class="d-sub">extra cushion</text></svg></div>
+            <figcaption>The split is a starting policy that the operator would publish and keep under review. It is not a measured balance sheet.</figcaption>
+          </figure>
+          <h3>Publish it so people can check</h3>
+          <ul>
+            <li>A reserve report on a fixed schedule, signed off by an independent accounting firm.</li>
+            <li>The reserve figure written on-chain, so the token&#8217;s mint ceiling follows it.</li>
+            <li>A plain page that shows reserve, supply and the buffer above one to one.</li>
+          </ul>
+        </section>
+
+        <section class="psec" id="peers" aria-labelledby="peers-h">
+          <h2 id="peers-h">How the big names do it, and what Kerb takes from them.</h2>
+          <p class="plead">Kerb does not invent a new trust model. It copies the practices that have worked and adds on-chain limits they leave to the issuer.</p>
+          <div class="pcompare">
+            <table>
+              <thead><tr><th>Project</th><th>How it stays backed</th><th>What Kerb takes from it</th></tr></thead>
+              <tbody>
+                <tr><td>Tether (USDT)</td><td>Publishes a quarterly attestation by an independent firm. At 30 September 2026 it reported assets of $191.5 billion against $183.5 billion of tokens, a buffer of $7.95 billion, with most reserves in short-term U.S. Treasury bills.[1]</td><td>A published buffer above one to one, and a reserve made of short, liquid assets.</td></tr>
+                <tr><td>xStocks</td><td>Each token is backed 1:1 by the underlying share, held in segregated custody accounts at regulated custodians. Proof of reserves is public. Issuing and redeeming with the issuer runs on market days, while the token trades 24/7 on secondary markets.[2]</td><td>Segregated custody for shares, public proof of reserves, and split issuance hours versus trading hours.</td></tr>
+                <tr><td>USDC and Dai in March 2023</td><td>USDC could not reach $3.3 billion of reserves held at Silicon Valley Bank, about 8% of its total. Redemptions paused over the weekend and the price fell below one dollar. Dai ran swap facilities that let people trade in and out at fixed prices.[3]</td><td>Spread reserves across banks, keep cash that is reachable the same day, and keep a fixed-price swap desk running.</td></tr>
+                <tr><td>Pakistan regulation</td><td>The Virtual Assets Act, 2026 requires service providers to hold a licence from PVARA before serving users in Pakistan.[4]</td><td>Operate through a licensed Pakistani entity, apply for the sandbox and a no-objection certificate first.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="psec" id="peg" aria-labelledby="peg-h">
+          <h2 id="peg-h">How the price of PKR is held.</h2>
+          <p class="plead">The reserve makes PKR redeemable. Market tools keep the price near one PKR in between. Kerb runs four tools together, so no single one has to hold alone.</p>
+          <div class="kcols">
+            <div class="kcard"><h3>1. The swap desk</h3><p>The desk quotes a fixed spread around the oracle rate. If PKR trades below its rate anywhere else, buying it at the desk and selling elsewhere closes the gap. The spread is 0.30% each way on the preview network.</p></div>
+            <div class="kcard"><h3>2. The hourly auction</h3><p>All orders in a round settle at one price. A crowd of sellers in one minute cannot push the price for the next buyer, because everyone in the round gets the same number.</p></div>
+            <div class="kcard"><h3>3. Open pools</h3><p>Outside liquidity providers add depth. Each pool prices by a fixed formula with no admin, and a 0.30% fee pays the people who supply it.</p></div>
+            <div class="kcard"><h3>4. Guard rails</h3><p>The rate is rejected if it is older than three days or jumps more than 5% in one update. The mint ceiling follows the recorded reserve. Transfers can be paused without touching balances.</p></div>
+          </div>
+          <h3>Balancing the desk behind the scenes</h3>
+          <p>The desk holds two piles: PKR and dollars. If it sells too much PKR, its PKR pile runs low. If it buys too much, the dollar pile runs low. The proposed rule is to nudge the spread, not stop trading.</p>
+          <div class="pmath"><code>inventory = PKR on hand / (PKR on hand + dollars on hand valued in PKR)
+target    = 50%, comfort band 30% to 70%
+inside the band    : spread stays at its base level
+outside the band   : widen the spread on the side that drains the short pile,
+                     narrow it on the side that refills it
+at the edge        : stop that side, keep the other side open</code></div>
+          <p>Reserve cash and the minting route refill the desk when PKR runs short. Profits from fees refill it when dollars run short. The operator never needs to trade against its own customers to rebalance.</p>
+        </section>
+
+        <section class="psec" id="bear" aria-labelledby="bear-h">
+          <h2 id="bear-h">What happens when markets turn.</h2>
+          <p class="plead">A stablecoin is tested on its worst week. These are the cases we plan for, each with the rule that covers it and what a holder should expect.</p>
+          <div class="pscen">
+            <article><h3>Crypto falls 50%</h3><p>Dollar tokens and AVAX lose value.</p><p>The reserve behind PKR is cash and bills in Pakistan, so a crypto fall does not touch it. Crypto that people swap in passes through the desk and is converted promptly, so the desk does not sit on large price risk. Pool providers who hold AVAX do carry it, which is why pools list that risk next to each pool.</p></article>
+            <article><h3>Everyone redeems at once</h3><p>A run on PKR.</p><p>Reserve is laddered so that a quarter is cash the same day and most of the rest is reachable within a week. Redemptions are served in order, with a daily limit per person that widens as cash comes in. The desk&#8217;s spread widens as its cash pile shrinks, which slows the rush without closing the door.</p></article>
+            <article><h3>PKR falls against the dollar</h3><p>Devaluation.</p><p>PKR holders carry PKR risk by definition. Kerb does not hide that. Reserve bills earn the local rate, which helps offset. The rate guard rejects sudden jumps, and the hourly auction softens panic selling into one price. A dollar exit is always open.</p></article>
+            <article><h3>A bank holding reserve fails</h3><p>Counterparty loss.</p><p>The March 2023 episode showed the danger of keeping a large share at one bank.[3] Reserve cash is split across several banks, with a limit per bank, and a published buffer sits above one to one to absorb a shortfall.</p></article>
+            <article><h3>The stock market halts</h3><p>Pakistan Stock Exchange closed or frozen.</p><p>Stock tokens follow a published price feed. When the market is closed or the feed is old, buying and selling is limited and the app says so. This mirrors how xStocks separates trading hours from issuing hours.[2]</p></article>
+            <article><h3>A lender defaults</h3><p>Borrowers fail to repay.</p><p>Advances are made only against money that is already on its way, each wallet has a credit line, and repayment is taken from the incoming payment before it reaches the borrower. Loss is capped at the credit line, and the lender vault is sized to lose a portion without reaching depositors&#8217; main balance.</p></article>
+          </div>
+          <p class="pnote">Honest limit: no design removes risk. The goal is that every bad week has a written rule, a published limit and a way out.</p>
+        </section>
+
+        <section class="psec" id="ops" aria-labelledby="ops-h">
+          <h2 id="ops-h">How it runs day to day.</h2>
+          <div class="kcols">
+            <div class="kcard"><h3>Rate feeds</h3><ul><li>The USD to PKR rate is pushed every six hours from a public source.</li><li>Pakistani stock prices are pushed every half hour on market days.</li><li>Each update is bounded by the rate guard.</li></ul></div>
+            <div class="kcard"><h3>Reserve routine</h3><ul><li>Reserve figure refreshed on a fixed schedule.</li><li>Independent report published each quarter.</li><li>Mint ceiling updated only after the report.</li></ul></div>
+            <div class="kcard"><h3>Monitoring</h3><ul><li>Alerts on oracle age, desk inventory and pool depth.</li><li>Alert on any reserve shortfall against supply.</li><li>A public status page for holders.</li></ul></div>
+            <div class="kcard"><h3>If something breaks</h3><ul><li>Pause transfers or one market, not balances.</li><li>Say what happened on the status page within the hour.</li><li>Resume only after the cause is fixed and checked.</li></ul></div>
+          </div>
+          <p>Compliance sits alongside this: operate through a licensed Pakistani entity, check identity for anyone minting or redeeming directly, and keep an audit trail.[4]</p>
+        </section>
+
+        <section class="psec" id="status" aria-labelledby="status-h">
+          <h2 id="status-h">What is built today, and what is planned.</h2>
+          <p class="plead">Everything marked live runs on the Avalanche Fuji test network today. Reserve, custody and licensing in this document describe the production design.</p>
+          <div class="pcompare">
+            <table>
+              <thead><tr><th>Area</th><th>On Fuji today</th><th>For production</th></tr></thead>
+              <tbody>
+                <tr><td>PKR token</td><td>Live, with mint ceiling and a pause switch.</td><td>Operator mints only against a confirmed reserve.</td></tr>
+                <tr><td>Swap desk</td><td>Live, with posted fees and an oracle guard.</td><td>Spread rule that follows desk inventory.</td></tr>
+                <tr><td>Hourly auction</td><td>Live, capped at 48 orders per round.</td><td>Larger rounds, more markets.</td></tr>
+                <tr><td>Open pools</td><td>Seven live: AVAX, three metals, three stocks.</td><td>More assets, deeper liquidity programs.</td></tr>
+                <tr><td>Lend and advance</td><td>Live, with credit lines.</td><td>Credit scoring and larger vaults.</td></tr>
+                <tr><td>Stock tokens</td><td>Live as price trackers with a feed.</td><td>Backed by custodian-held shares with public proof of reserves.</td></tr>
+                <tr><td>Reserve, custody, licence</td><td>Test setup.</td><td>Licensed entity, banks, custodian and independent reports.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="psec" id="roadmap" aria-labelledby="roadmap-h">
+          <h2 id="roadmap-h">What comes next.</h2>
+          <div class="proad">
+            <article><h3>Next: make it real</h3><ul><li>Apply to the PVARA sandbox.</li><li>Sign a custodian and two reserve banks.</li><li>Publish the first reserve page and report.</li><li>Replace test dollars with real USDT and USDC.</li></ul></article>
+            <article><h3>After: make it useful</h3><ul><li>Mobile app with local payment top-ups.</li><li>Pay-from-PKR cards and bill payments.</li><li>Remittance route for workers abroad.</li><li>Yield on idle PKR through reserve bills.</li></ul></article>
+            <article><h3>Later: make it open</h3><ul><li>More stocks and a PSX index token.</li><li>Sukuk and government bond tokens.</li><li>Shared reserve proofs checked by anyone.</li><li>Move reserve oversight to a council with several signers.</li></ul></article>
+          </div>
+        </section>
+
+        <section class="psec" id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="psrc">[1] <a href="https://tether.io/news/tether-generates-1-5-billion-in-q3-net-operating-profit-as-reserve-buffer-doubles-to-almost-8-billion/">Tether, Q3 2026 attestation announcement, 30 October 2026</a></p>
+          <p class="psrc">[2] <a href="https://docs.xstocks.fi/docs/frequently-asked-questions">xStocks documentation, frequently asked questions</a></p>
+          <p class="psrc">[3] <a href="https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html">Federal Reserve, FEDS Notes: lessons from the SVB failure and its impact on stablecoins</a></p>
+          <p class="psrc">[4] <a href="https://www.pvara.gov.pk/licensing">PVARA, licensing under the Virtual Assets Act, 2026</a></p>
+          <p class="pnote">Figures about other projects are quoted from those pages. Kerb figures describe the Fuji preview network. The reserve split and the desk rule are proposals, not measured results.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="Kerb home">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+            <span class="brand__word">Kerb</span>
+          </a>
+          <p>
+            Pakistan on-chain. Buy digital PKR with your crypto at today&#8217;s rate, hold tokens that follow Pakistani shares and gold, then lend and earn from one wallet.
+          </p>
+        
+          <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="app/">Wallet</a></li>
+            <li><a href="demo.html">Try the demo</a></li>
+            <li><a href="pitch.html">Pitch and platform guide</a></li>
+            <li><a href="docs.html">Technical guide</a></li>
+            <li><a href="index.html#how-title">How Kerb works</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Details</h4>
+          <ul>
+            <li><a href="docs.html#kpkr">Digital PKR</a></li>
+            <li><a href="docs.html#peg">Instant desk</a></li>
+            <li><a href="docs.html#batch">Hourly auction</a></li>
+            <li><a href="docs.html#advance">Cash advances</a></li>
+            <li><a href="docs.html#psx">Pakistan stocks</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>
+          Preview software on a test network. Not an offer of securities, deposits or investment advice. Prices shown are examples.
+        </p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, preview network</p>
+      </div>
+    </div>
+  </footer></script>
 <script type="text/plain" data-k="r:/app"><a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-head">
@@ -5974,6 +6662,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -6202,6 +6891,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -6551,6 +7241,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -6847,6 +7538,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -7213,6 +7905,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -7460,6 +8153,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -7749,6 +8443,7 @@ PegModule:
         <a href="pools.html">Pools</a>
         <a href="../docs.html">Docs</a>
         <a href="../demo.html">Demo</a>
+        <a href="../pitch.html">Pitch</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn--primary" href="swap.html">Get PKR</a>
@@ -8950,9 +9645,9 @@ PegModule:
     price8: 27642000000n, /* 276.42 PKR per USD */
     avaxUsd8: 3000000000n, /* $30.00 per AVAX, fixed reference */
     advance: 25000000000n, /* 25,000 kPKR gross */
-    advanceFeeBps: 100n, /* 1% */
-    pegTinBps: 25n, /* 0.25% USDT -> kPKR */
-    pegToutBps: 25n, /* 0.25% kPKR -> USDT */
+    advanceFeeBps: 200n, /* 2%, as set on Fuji */
+    pegTinBps: 30n, /* 0.30% USDT -> kPKR, as set on Fuji */
+    pegToutBps: 30n, /* 0.30% kPKR -> USDT, as set on Fuji */
     creditLine: 100000000000n /* 100,000 kPKR */
   };
 
@@ -9292,7 +9987,7 @@ PegModule:
         fmtK(q.gross) +
         " kPKR against the credit line and withholds " +
         fmtK(q.fee) +
-        " kPKR (1%) for lenders up front.",
+        " kPKR (2%) for lenders up front.",
       { value: q.net, decimals: 6, symbol: "kPKR", sign: "pos" }
     );
     sim.t += 90;
@@ -11108,7 +11803,145 @@ PegModule:
   }
 })();
 </script>
-<script type="application/json" id="k-manifest">{"routes":{"/":{"file":"index.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Kerb is where you buy PKR stablecoin with USDT, AVAX and other digital money. Today's rate, clear fees, every PKR backed by real cash.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb | Buy digital PKR with your crypto\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:motion"}]},"/docs":{"file":"docs.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Kerb protocol documentation: kPKR, the PegModule desk, BatchFX auctions, AVAX routing, advances, PSX trackers, on-chain hosting, addresses, and integration examples.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Documentation, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"}]},"/demo":{"file":"demo.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"A no-wallet simulation of Kerb's freelancer flow: an AVAX payment settles in an hourly WAVAX/kPKR batch auction at one uniform price, and the advance hook repays a freelancer's kPKR draw.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb, Interactive demo: one invoice, one batch, one price\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:demo"}]},"/app":{"file":"app/index.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb, your PKR wallet\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/swap":{"file":"app/swap.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Turn dollars or AVAX into digital PKR at today's rate with Kerb.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Get PKR, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/auction":{"file":"app/auction.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Hourly auction, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/earn":{"file":"app/earn.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Lend spare digital PKR, earn a share of the desk's fees, and withdraw your lend balance whenever you want.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Lend PKR, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:earn"}]},"/app/credit":{"file":"app/credit.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Take PKR against a pending client payout, then pay it back when the money lands.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Cash advance, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/stocks":{"file":"app/stocks.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Track an OGDC listing on-chain with one-to-one backing and dividends folded into the price.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Stock tracker, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:stocks"}]},"/app/pools":{"file":"app/pools.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Swap AVAX, gold, silver, platinum and Pakistani stocks for digital PKR in open pools, or add to a pool and earn a share of every swap fee.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Pools: swap and earn, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:pools"}]}}}</script>
+<script type="text/plain" data-k="js:showcase">/* ==========================================================================
+   Kerb: showcase layer for the overview and pitch pages.
+   - [data-draw]     the machine drawing. Tap a numbered tag to dim everything else.
+   - [data-journey]  a route that inks itself as you scroll, with a rider on the line.
+   Progressive enhancement: with this script absent, the drawing and the journey steps are
+   fully visible and readable. Respects prefers-reduced-motion.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  ready(function () {
+    /* ---- machine drawing: tag focus ---- */
+    document.querySelectorAll("[data-draw]").forEach(function (root) {
+      var tags = Array.prototype.slice.call(root.querySelectorAll("[data-tag]"));
+      var note = root.querySelector("[data-note]");
+      var idle = note ? note.getAttribute("data-idle") : "";
+      var current = null;
+      function apply(n) {
+        current = n;
+        if (n == null) root.removeAttribute("data-focus");
+        else root.setAttribute("data-focus", String(n));
+        root.querySelectorAll(".d-part").forEach(function (p) {
+          var list = (p.getAttribute("data-p") || "").split(" ");
+          p.classList.toggle("is-on", n != null && list.indexOf(String(n)) >= 0);
+        });
+        tags.forEach(function (t) {
+          t.setAttribute("aria-pressed", String(String(n) === t.getAttribute("data-tag")));
+        });
+        if (note) {
+          var t = n == null ? null : tags.filter(function (x) { return x.getAttribute("data-tag") === String(n); })[0];
+          note.innerHTML = t ? t.getAttribute("data-text") : idle;
+        }
+      }
+      tags.forEach(function (t) {
+        t.addEventListener("click", function () {
+          var n = t.getAttribute("data-tag");
+          apply(current === n ? null : n);
+        });
+      });
+      /* balloons in the drawing are clickable too */
+      root.querySelectorAll(".d-balloon").forEach(function (b) {
+        b.style.cursor = "pointer";
+        b.addEventListener("click", function () {
+          var n = b.getAttribute("data-n");
+          apply(current === n ? null : n);
+        });
+      });
+      apply(null);
+    });
+
+    /* ---- scroll-drawn journey ---- */
+    document.querySelectorAll("[data-journey]").forEach(function (root) {
+      var svgs = Array.prototype.slice.call(root.querySelectorAll("svg"));
+      var steps = Array.prototype.slice.call(root.querySelectorAll("[data-step]"));
+      var meter = root.querySelector("[data-meter]");
+      if (!svgs.length || !steps.length) return;
+      var n = steps.length;
+
+      if (reduce) {
+        steps.forEach(function (s) { s.classList.add("is-done"); });
+        svgs.forEach(function (svg) {
+          var nodes = svg.querySelectorAll(".j-node");
+          for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("is-done");
+          var r = svg.querySelector(".j-rider"); if (r) r.style.display = "none";
+        });
+        return;
+      }
+
+      root.classList.add("kjourney--live");
+      var paths = svgs.map(function (svg) {
+        var p = svg.querySelector(".j-path");
+        return { svg: svg, path: p, len: p ? p.getTotalLength() : 0, rider: svg.querySelector(".j-rider"), nodes: svg.querySelectorAll(".j-node") };
+      });
+      var anchors = paths.map(function (o) {
+        /* where each station sits along the path, as a fraction of its length */
+        var out = [];
+        for (var i = 0; i < o.nodes.length; i++) {
+          var t = o.nodes[i].getAttribute("transform").match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/);
+          var x = parseFloat(t[1]), y = parseFloat(t[2]), best = 0, bd = 1e9;
+          for (var k = 0; k <= 200; k++) {
+            var pt = o.path.getPointAtLength(o.len * k / 200);
+            var d = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+            if (d < bd) { bd = d; best = k / 200; }
+          }
+          out.push(best);
+        }
+        return out;
+      });
+
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var r = root.getBoundingClientRect();
+        var span = r.height - window.innerHeight;
+        var p = span > 0 ? clamp(-r.top / span, 0, 1) : 1;
+        /* leave a little scroll at each end to arrive and to leave */
+        var u = clamp((p - 0.04) / 0.9, 0, 1);
+        var idx = clamp(Math.floor(u * n - 0.0001), 0, n - 1);
+        paths.forEach(function (o, i) {
+          if (!o.path) return;
+          var anchorsHere = anchors[i];
+          /* map u (0..1 across all steps) onto the path through the station anchors */
+          var seg = u * (n - 1), a = clamp(Math.floor(seg), 0, n - 2), f = seg - a;
+          var frac = anchorsHere[a] + (anchorsHere[a + 1] - anchorsHere[a]) * ease(f);
+          if (u >= 1) frac = 1;
+          o.path.style.strokeDasharray = "1 1";
+          o.path.style.strokeDashoffset = String(1 - frac);
+          var pt = o.path.getPointAtLength(o.len * frac);
+          if (o.rider) o.rider.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+          for (var k = 0; k < o.nodes.length; k++) {
+            var reached = frac >= anchorsHere[k] - 0.002;
+            o.nodes[k].classList.toggle("is-done", reached && k < idx);
+            o.nodes[k].classList.toggle("is-now", k === idx);
+          }
+        });
+        steps.forEach(function (s, k) {
+          s.classList.toggle("is-now", k === idx);
+          s.classList.toggle("is-done", k < idx);
+        });
+        if (meter) meter.textContent = String(idx + 1) + " of " + n;
+      }
+      function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    });
+  });
+})();
+</script>
+<script type="application/json" id="k-manifest">{"routes":{"/":{"file":"index.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Kerb is where you buy PKR stablecoin with USDT, AVAX and other digital money, then hold Pakistani shares and gold, lend and earn. Every PKR backed by real cash.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb | Pakistan on-chain: buy PKR, hold shares and gold, earn\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:motion"},{"n":"js:showcase"}]},"/docs":{"file":"docs.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Kerb protocol documentation: kPKR, the PegModule desk, BatchFX auctions, AVAX routing, advances, PSX trackers, on-chain hosting, addresses, and integration examples.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Documentation, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"}]},"/demo":{"file":"demo.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"A no-wallet simulation of Kerb's freelancer flow: an AVAX payment settles in an hourly WAVAX/kPKR batch auction at one uniform price, and the advance hook repays a freelancer's kPKR draw.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb, Interactive demo: one invoice, one batch, one price\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:demo"}]},"/pitch":{"file":"pitch.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"How Kerb works end to end: issuing and redeeming PKR, what backs it, how the price is held, how it survives a bear market, and what comes next.\">\u003cmeta name=\"page-type\" content=\"software\">\u003cmeta name=\"site-kind\" content=\"software\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb | Pitch and platform guide\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:kerb"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:showcase"}]},"/app":{"file":"app/index.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Kerb, your PKR wallet\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/swap":{"file":"app/swap.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Turn dollars or AVAX into digital PKR at today's rate with Kerb.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Get PKR, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/auction":{"file":"app/auction.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Hourly auction, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/earn":{"file":"app/earn.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Lend spare digital PKR, earn a share of the desk's fees, and withdraw your lend balance whenever you want.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Lend PKR, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:earn"}]},"/app/credit":{"file":"app/credit.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Take PKR against a pending client payout, then pay it back when the money lands.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Cash advance, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"}]},"/app/stocks":{"file":"app/stocks.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Track an OGDC listing on-chain with one-to-one backing and dividends folded into the price.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Stock tracker, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:stocks"}]},"/app/pools":{"file":"app/pools.html","htmlAttrs":" lang=\"en\" data-type=\"software\"","bodyAttrs":" class=\"app-page\"","head":[{"k":"raw","h":"\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta name=\"description\" content=\"Swap AVAX, gold, silver, platinum and Pakistani stocks for digital PKR in open pools, or add to a pool and earn a share of every swap fee.\">\u003cmeta name=\"theme-color\" content=\"#f5f3ed\">\u003ctitle>Pools: swap and earn, Kerb\u003c/title>\u003clink rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iI0U4NDE0MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0IDE0LjEpIHNjYWxlKDEuMTQpIHRyYW5zbGF0ZSgtMTMuNyAtMTQpIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNi4xIDcuMWgzLjd2MTMuOEg2LjF6Ii8+PHBhdGggZD0iTTExLjggMTIuNSAxNS44IDcuMWg0LjZsLTQgNS40eiIvPjxwYXRoIGQ9Ik0xMi40IDIwLjkgMTYuNyAxNC40bDQuNSA2LjV6Ii8+PC9nPjwvc3ZnPgo=\">"},{"k":"css","n":"css:styles"},{"k":"css","n":"css:app"},{"k":"css","n":"css:kerb"},{"k":"style","t":"[hidden]{display:none !important;}"},{"k":"js","t":"document.documentElement.classList.add(\"js\")"}],"tail":[{"n":"js:app"},{"n":"js:core"},{"n":"js:pools"}]}}}</script>
 <script data-k="js:app">/* ==========================================================================
    Kerb — shared application script
    Plain browser JS. No dependencies, no build step, no network resources.
