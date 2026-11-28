@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerb, your PKR wallet</title>
+  <meta name="description" content="Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=1795857445">
+  <link rel="stylesheet" href="assets/app.css?v=1795857445">
+  <link rel="stylesheet" href="../assets/kerb.css?v=1795857445">
+  <style>[hidden]{display:none !important;}</style>
+  <script src="../assets/app.js?v=1795857445" defer></script>
+  <script src="assets/app-core.js?v=1795857445" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="../index.html" aria-label="Kerb home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+        <span class="brand__word">Kerb</span>
+      </a>
+      <nav class="nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="../index.html">Overview</a>
+        <a href="index.html" aria-current="page">Wallet</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../demo.html">Demo</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn--primary" href="swap.html">Get PKR</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <svg class="menu-open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+          <svg class="menu-close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero">
+      <div class="wrap app-hero__grid">
+        <div class="app-hero__copy">
+                    <h1>Buy PKR. Then put them to work.</h1>
+          <p class="app-hero__lede">Swap your crypto for digital PKR at today's rate. Then lend them, borrow against them, or follow Pakistani stocks.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="swap.html">Get PKR</a>
+            <a class="btn btn--ghost btn--lg" href="../demo.html">See how it works</a>
+          </div>
+        </div>
+        <div class="app-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <rect x="26" y="40" width="112" height="70" rx="10" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+            <text x="82" y="82" text-anchor="middle" font-family="ui-monospace,monospace" font-size="26" font-weight="700" fill="currentColor">$</text>
+            <rect x="162" y="110" width="112" height="70" rx="10" fill="var(--accent)" stroke="currentColor" stroke-width="2"/>
+            <text x="218" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-size="22" font-weight="700" fill="var(--paper)">₨</text>
+            <path d="M138 75 C 170 75, 150 145, 162 145" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 6" stroke-linecap="round"/>
+            <path d="M156 138 l8 7 7-9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap app-shell">
+      <noscript>
+        <div class="banner">
+          <div><strong>JavaScript is required.</strong> This wallet reads live chain state and signs
+          transactions in your browser, so it cannot run with scripting off.</div>
+        </div>
+      </noscript>
+
+      <!-- Wallet bar (shared) -->
+      <div class="wallet-bar">
+        <div class="wallet-bar__state">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2.5 8.5h15M13.5 12.2h1.8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+          <div class="wallet-bar__text">
+            <strong id="wallet-account">No wallet connected</strong>
+            <span id="wallet-network">Your balances load once you connect. Until then you still see live chain numbers.</span>
+          </div>
+        </div>
+        <div class="wallet-bar__actions">
+          <span class="badge" id="addr-badge" hidden>read-only</span>
+          <button class="btn btn--ghost btn--sm" id="switch-fuji" type="button" data-write hidden>Switch to Fuji</button>
+          <button class="btn btn--primary btn--sm" id="connect-wallet" type="button">Connect wallet</button>
+          <button class="btn btn--quiet btn--sm" id="refresh" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="banner" id="banner-network" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l6 11.1H2L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8 6v3.4M8 11.4v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div>
+          <strong id="banner-network-title">Wrong network.</strong>
+          <span id="banner-network-text">Switch your wallet to Avalanche Fuji to send transactions. Reads keep working.</span>
+        </div>
+      </div>
+
+      <div class="banner banner--neutral" id="banner-deploy" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.9v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div><strong>This build has no contracts.</strong> Balances read as unavailable and every action is disabled. Nothing will break.</div>
+      </div>
+
+      <div class="banner" id="banner-stale" hidden>
+        <div><strong>The PKR rate is being refreshed.</strong> Instant swaps at the desk rate pause for a moment while it updates. The hourly auction and the pools keep working.</div>
+      </div>
+
+      <p class="app-status" id="app-status" role="status" aria-live="polite">
+        <span id="app-status-text">Ready. Nothing is sent without your confirmation.</span>
+        <a id="app-status-link" href="#" target="_blank" rel="noopener" hidden>View transaction</a>
+      </p>
+
+      <div class="faucet" id="faucet">
+        <div class="faucet__text">
+          <strong>New here? Get test money first.</strong>
+          <span>This is a test network, so the money is free. You need a little test AVAX for network fees, and some test dollars to swap.</span>
+        </div>
+        <div class="faucet__actions">
+          <button class="btn btn--primary btn--sm" type="button" id="faucet-usdt" data-write>Get 1,000 test dollars</button>
+          <a class="btn btn--ghost btn--sm" href="https://core.app/tools/testnet-faucet/?subnet=c&amp;token=c" target="_blank" rel="noopener">Get test AVAX</a>
+        </div>
+      </div>
+
+      <!-- Balance strip (shared) -->
+      <h2 class="app-h2">What's in your wallet</h2>
+      <div class="balance-grid mb-24" id="balances">
+        <div class="balance">
+          <div class="balance__label">Digital PKR (kPKR)</div>
+          <div class="balance__value num" id="bal-kpkr">…</div>
+          <div class="balance__sub">What you can spend</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Dollars (USDT)</div>
+          <div class="balance__value num" id="bal-usdt">…</div>
+          <div class="balance__sub">Ready to convert</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">AVAX</div>
+          <div class="balance__value num" id="bal-avax">…</div>
+          <div class="balance__sub">For network fees</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Stock tracker (OGDC)</div>
+          <div class="balance__value num" id="bal-xogdc">…</div>
+          <div class="balance__sub">Pakistan equity exposure</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Lent PKR</div>
+          <div class="balance__value num" id="bal-shares">…</div>
+          <div class="balance__sub" id="bal-shares-sub">Earning a fee</div>
+        </div>
+      </div>
+
+      <!-- Choices -->
+      <h2 class="app-h2" style="margin-top:8px;">What do you want to do?</h2>
+      <p class="muted" style="margin:0 0 4px;max-width:60ch;">Each one is its own simple page. You can always come back here.</p>
+      <div class="hub-grid">
+
+        <a class="choice" href="swap.html">
+          <span class="choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+          <span class="choice__title">Get PKR</span>
+          <p class="choice__desc">Swap dollars or AVAX for digital PKR at today's rate. Done in seconds.</p>
+          <span class="choice__go">Open <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="choice" href="auction.html">
+          <span class="choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 13V8M12 3v2M9 3h6"/></svg></span>
+          <span class="choice__title">Get a better price</span>
+          <p class="choice__desc">Join the hourly auction. Everyone gets one fair price, and you choose the lowest rate you will take.</p>
+          <span class="choice__go">Open <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="choice" href="earn.html">
+          <span class="choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 12c0-2.5-1.8-4.5-4.5-4.5C7.5 10 9.3 12 12 12z"/><path d="M5 20h14"/></svg></span>
+          <span class="choice__title">Lend your spare PKR</span>
+          <p class="choice__desc">Lend PKR you are not using and earn a share of the fees. Take them back any time.</p>
+          <span class="choice__go">Open <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="choice" href="credit.html">
+          <span class="choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></svg></span>
+          <span class="choice__title">Get an advance on a payout</span>
+          <p class="choice__desc">Waiting on money that is on its way? Borrow against it now and repay when it arrives.</p>
+          <span class="choice__go">Open <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="choice" href="stocks.html">
+          <span class="choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></span>
+          <span class="choice__title">Hold Pakistani stocks</span>
+          <p class="choice__desc">Track a Pakistan Stock Exchange listing (OGDC) on-chain, fully backed one-to-one.</p>
+          <span class="choice__go">Open <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="../index.html" aria-label="Kerb home">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+            <span class="brand__word">Kerb</span>
+          </a>
+          <p>Digital PKR, an instant desk, an hourly auction, a lending pool, cash advances, and Pakistani stock exposure, on Avalanche Fuji.</p>
+        
+          <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>Do</h4>
+          <ul>
+            <li><a href="swap.html">Get PKR</a></li>
+            <li><a href="auction.html">Hourly auction</a></li>
+            <li><a href="pools.html">Pools</a></li>
+            <li><a href="earn.html">Lend PKR</a></li>
+            <li><a href="credit.html">Cash advance</a></li>
+            <li><a href="stocks.html">Stocks</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="../index.html">Overview</a></li>
+            <li><a href="../docs.html">How it works</a></li>
+            <li><a href="../demo.html">Offline demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>Testnet software. Not an offer of securities, deposits, or investment advice. Not affiliated with PSX, Upwork, Fiverr, or Payoneer. Illustrative marks only.</p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb · Fuji 43113</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

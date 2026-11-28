@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lend PKR, Kerb</title>
+  <meta name="description" content="Lend spare digital PKR, earn a share of the desk's fees, and withdraw your lend balance whenever you want.">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=1795857445">
+  <link rel="stylesheet" href="assets/app.css?v=1795857445">
+  <link rel="stylesheet" href="../assets/kerb.css?v=1795857445">
+  <style>[hidden]{display:none !important;}</style>
+  <script src="../assets/app.js?v=1795857445" defer></script>
+  <script src="assets/app-core.js?v=1795857445" defer></script>
+  <script src="assets/earn.js?v=1795857445" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="../index.html" aria-label="Kerb home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+        <span class="brand__word">Kerb</span>
+      </a>
+      <nav class="nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="../index.html">Overview</a>
+        <a href="index.html" aria-current="page">Wallet</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../demo.html">Demo</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn--primary" href="swap.html">Get PKR</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <svg class="menu-open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+          <svg class="menu-close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero">
+      <div class="wrap app-hero__grid">
+        <div class="app-hero__copy">
+          <a class="app-hero__back" href="index.html">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Back to wallet
+          </a>
+          <h1 id="earn-h1">Lend your PKR.</h1>
+          <p class="app-hero__lede" id="earn-lede">Lend PKR you are not using and earn a share of cash-advance fees. Withdraw whenever you want.</p>
+          <div class="outcome-row" aria-label="What you get">
+            <span class="outcome-chip">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 4.5v7M5.7 6.2h3.5a1.4 1.4 0 0 1 0 2.8H6.3a1.4 1.4 0 0 0 0 2.8h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
+              Earn a fee
+            </span>
+            <span class="outcome-chip">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Withdraw anytime
+            </span>
+            <span class="outcome-chip">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5 13 5v6l-5 2.5L3 11V5l5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="m6 8 1.4 1.4L10.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Backs real advances
+            </span>
+          </div>
+        </div>
+        <div class="app-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M150 170v-75" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M150 123c-29 0-48-17-52-45 29 1 48 17 52 45Z" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M150 107c3-28 21-43 49-42-3 27-20 42-49 42Z" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M121 170h58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="150" cy="188" rx="48" ry="11" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M150 174v14M139 181h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap app-shell">
+      <noscript>
+        <div class="banner">
+          <div><strong>JavaScript is required.</strong> This wallet reads live chain state and signs
+          transactions in your browser, so it cannot run with scripting off.</div>
+        </div>
+      </noscript>
+
+      <!-- Wallet bar (shared) -->
+      <div class="wallet-bar">
+        <div class="wallet-bar__state">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2.5 8.5h15M13.5 12.2h1.8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+          <div class="wallet-bar__text">
+            <strong id="wallet-account">No wallet connected</strong>
+            <span id="wallet-network">Your balances load once you connect. Until then you still see live chain numbers.</span>
+          </div>
+        </div>
+        <div class="wallet-bar__actions">
+          <span class="badge" id="addr-badge" hidden>read-only</span>
+          <button class="btn btn--ghost btn--sm" id="switch-fuji" type="button" data-write hidden>Switch to Fuji</button>
+          <button class="btn btn--primary btn--sm" id="connect-wallet" type="button">Connect wallet</button>
+          <button class="btn btn--quiet btn--sm" id="refresh" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="banner" id="banner-network" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l6 11.1H2L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8 6v3.4M8 11.4v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div>
+          <strong id="banner-network-title">Wrong network.</strong>
+          <span id="banner-network-text">Switch your wallet to Avalanche Fuji to send transactions. Reads keep working.</span>
+        </div>
+      </div>
+
+      <div class="banner banner--neutral" id="banner-deploy" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.9v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div><strong>This build has no contracts.</strong> Balances read as unavailable and every action is disabled. Nothing will break.</div>
+      </div>
+
+      <div class="banner" id="banner-stale" hidden>
+        <div><strong>The PKR rate is being refreshed.</strong> Instant swaps at the desk rate pause for a moment while it updates. The hourly auction and the pools keep working.</div>
+      </div>
+
+      <p class="app-status" id="app-status" role="status" aria-live="polite">
+        <span id="app-status-text">Ready. Nothing is sent without your confirmation.</span>
+        <a id="app-status-link" href="#" target="_blank" rel="noopener" hidden>View transaction</a>
+      </p>
+
+      <div class="faucet" id="faucet">
+        <div class="faucet__text">
+          <strong>New here? Get test money first.</strong>
+          <span>This is a test network, so the money is free. You need a little test AVAX for network fees, and some test dollars to swap.</span>
+        </div>
+        <div class="faucet__actions">
+          <button class="btn btn--primary btn--sm" type="button" id="faucet-usdt" data-write>Get 1,000 test dollars</button>
+          <a class="btn btn--ghost btn--sm" href="https://core.app/tools/testnet-faucet/?subnet=c&amp;token=c" target="_blank" rel="noopener">Get test AVAX</a>
+        </div>
+      </div>
+
+      <!-- Balance strip (shared) -->
+      <h2 class="app-h2">What's in your wallet</h2>
+      <div class="balance-grid mb-24" id="balances">
+        <div class="balance">
+          <div class="balance__label">Digital PKR (kPKR)</div>
+          <div class="balance__value num" id="bal-kpkr">…</div>
+          <div class="balance__sub">What you can spend</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Dollars (USDT)</div>
+          <div class="balance__value num" id="bal-usdt">…</div>
+          <div class="balance__sub">Ready to convert</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">AVAX</div>
+          <div class="balance__value num" id="bal-avax">…</div>
+          <div class="balance__sub">For network fees</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Stock tracker (OGDC)</div>
+          <div class="balance__value num" id="bal-xogdc">…</div>
+          <div class="balance__sub">Pakistan equity exposure</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Lent out</div>
+          <div class="balance__value num" id="bal-shares">…</div>
+          <div class="balance__sub" id="bal-shares-sub">Earning a fee</div>
+        </div>
+      </div>
+
+      <div class="segmented earn-tabs" role="tablist" aria-label="Ways to earn">
+        <button type="button" role="tab" id="earn-tab-lend" aria-pressed="true" aria-controls="earn-lend">Lend</button>
+        <button type="button" role="tab" id="earn-tab-pool" aria-pressed="false" aria-controls="earn-pool">Liquidity pool</button>
+      </div>
+
+      <div id="earn-lend" role="tabpanel" aria-labelledby="earn-tab-lend">
+            <div class="task-grid">
+        <section class="panel" aria-labelledby="pool-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="pool-title">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2.5 6.5h11M5.5 9.5h5" stroke="currentColor" stroke-width="1.2" fill="none"></path></svg>
+              Lend your PKR
+            </h2>
+            <span class="badge badge--accent" id="pool-fee-badge">fee …</span>
+          </div>
+          <div class="panel__body stack-16">
+            <div>
+              <div class="data-row"><span class="data-row__label">PKR in the pool</span><span class="data-row__value" id="pool-total-assets">…</span></div>
+              <div class="data-row"><span class="data-row__label">Lent out right now</span><span class="data-row__value" id="pool-total-outstanding">…</span></div>
+              <div class="data-row"><span class="data-row__label">Available to withdraw</span><span class="data-row__value" id="pool-idle">…</span></div>
+              <div class="meter mt-16" role="img" aria-label="Share of pool assets sitting idle" id="pool-meter"><span id="pool-meter-fill" style="width:0%"></span></div>
+              <div class="meter-row"><span>Idle</span><span id="pool-meter-label">…</span></div>
+            </div>
+
+            <div class="panel-divider"></div>
+
+            <form id="form-deposit" class="stack-12" data-contract="advancePool" novalidate>
+              <p class="card-kicker subhead">Add PKR</p>
+              <div class="field">
+                <label for="deposit-amount">Amount to lend</label>
+                <div class="amount-field">
+                  <input id="deposit-amount" type="text" inputmode="decimal" autocomplete="off" value="1000.00">
+                  <button type="button" class="amount-field__max" data-max="kpkr" data-target="deposit-amount">Max</button>
+                  <span class="amount-field__suffix">PKR</span>
+                </div>
+                <small>You get a lend balance that grows as fees come in.</small>
+              </div>
+              <button class="btn btn--ghost btn--block" type="submit" data-write>Lend PKR</button>
+              <p class="hint" data-form-note data-default="You allow the desk to use your PKR, then they're added to the pool for you.">You allow the desk to use your PKR, then they're added to the pool for you.</p>
+            </form>
+
+            <form id="form-redeem" class="stack-12" data-contract="advancePool" novalidate>
+              <div class="field">
+                <label for="redeem-shares">Take PKR back</label>
+                <div class="amount-field">
+                  <input id="redeem-shares" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+                  <button type="button" class="amount-field__max" data-max="shares" data-target="redeem-shares">Max</button>
+                  <span class="amount-field__suffix">lend balance</span>
+                </div>
+                <small>Enter your lend balance. Worth ≈ <span class="num" id="redeem-value">…</span> PKR right now.</small>
+              </div>
+              <button class="btn btn--ghost btn--block" type="submit" data-write>Withdraw PKR</button>
+              <p class="hint" data-form-note data-default="This turns your lend balance back into PKR and sends them to your wallet.">This turns your lend balance back into PKR and sends them to your wallet.</p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="task-aside" aria-label="How lending works">
+          <div>
+            <h3 class="app-h2">How it works</h3>
+            <ol class="steps">
+              <li>Add the PKR you don't need right now.</li>
+              <li>They earn a share of fees.</li>
+              <li>Withdraw whenever you like.</li>
+            </ol>
+          </div>
+          <p class="plain-note">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.8 13 4v8l-5 2.2L3 12V4l5-2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="m6 8 1.4 1.4L10.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span>Your lend balance is worth more the longer it earns.</span>
+          </p>
+        </aside>
+      </div>
+      </div>
+
+      <div id="earn-pool" role="tabpanel" aria-labelledby="earn-tab-pool" hidden>
+        <div class="task-grid">
+          <section class="panel" aria-labelledby="lp-title">
+            <div class="panel__head">
+              <h2 class="panel__title" id="lp-title">PKR and dollars pool</h2>
+              <span class="badge badge--accent">Earns on every swap</span>
+            </div>
+            <div class="panel__body stack-16">
+              <div>
+                <div class="lp-stats"><div class="data-row"><span class="data-row__label">PKR in the pool</span><span class="data-row__value" id="lp-res-kpkr">…</span></div>
+                <div class="data-row"><span class="data-row__label">Dollars in the pool</span><span class="data-row__value" id="lp-res-usdt">…</span></div>
+                <div class="data-row"><span class="data-row__label">Pool price</span><span class="data-row__value" id="lp-price">…</span></div>
+                <div class="data-row"><span class="data-row__label">Your share of the pool</span><span class="data-row__value" id="lp-mine">…</span></div></div>
+              </div>
+
+              <div class="panel-divider"></div>
+
+              <form id="form-lp-add" class="stack-12" data-contract="kerbPool" novalidate>
+                <h3 class="lp-sub">Add to the pool</h3>
+                <div class="field">
+                  <label for="lp-usdt">Dollars to add</label>
+                  <div class="amount-field">
+                    <input id="lp-usdt" type="text" inputmode="decimal" autocomplete="off" value="10.00">
+                    <button type="button" class="amount-field__max" id="lp-usdt-max">Max</button>
+                    <span class="amount-field__suffix">USDT</span>
+                  </div>
+                  <small id="lp-usdt-note">Connect a wallet to see your balance.</small>
+                </div>
+                <div class="field">
+                  <label for="lp-kpkr">PKR to add</label>
+                  <div class="amount-field">
+                    <input id="lp-kpkr" type="text" inputmode="decimal" autocomplete="off" value="">
+                    <span class="amount-field__suffix">PKR</span>
+                  </div>
+                  <small id="lp-kpkr-note">Filled in for you from the pool price. You can change it.</small>
+                </div>
+                <div class="swap-amount-out">
+                  <b id="lp-shares-est">0</b>
+                  <span>pool shares you get, at least</span>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit" id="lp-add-submit" data-write>Add to the pool</button>
+                <p class="hint" id="lp-add-note">Both amounts go in at the pool's price. Anything that doesn't match stays in your wallet.</p>
+              </form>
+
+              <div class="panel-divider"></div>
+
+              <form id="form-lp-remove" class="stack-12" data-contract="kerbPool" novalidate>
+                <div class="field">
+                  <label for="lp-remove-shares">Take your money out</label>
+                  <div class="amount-field">
+                    <input id="lp-remove-shares" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+                    <button type="button" class="amount-field__max" id="lp-remove-max">Max</button>
+                    <span class="amount-field__suffix">pool shares</span>
+                  </div>
+                  <small id="lp-remove-note">You get back <span class="num" id="lp-out-kpkr">0</span> PKR and <span class="num" id="lp-out-usdt">0</span> dollars.</small>
+                </div>
+                <button class="btn btn--ghost btn--block" type="submit" id="lp-remove-submit" data-write>Withdraw</button>
+              </form>
+            </div>
+          </section>
+
+          <aside class="task-aside" aria-label="How the pool works">
+            <div>
+              <h3 class="app-h2">How it works</h3>
+              <ol class="steps">
+                <li>Add PKR and dollars together. You get pool shares.</li>
+                <li>Each swap through the pool pays a 0.30% fee. It stays in the pool.</li>
+                <li>Your shares are worth more as trades come in. Withdraw any time.</li>
+              </ol>
+            </div>
+            <section class="panel" aria-labelledby="lp-swap-title">
+              <div class="panel__head"><h2 class="panel__title" id="lp-swap-title">Swap through the pool</h2></div>
+              <div class="panel__body stack-12">
+                <div class="segmented" role="group" aria-label="Swap direction">
+                  <button type="button" id="lp-dir-usdt" aria-pressed="true">Dollars to PKR</button>
+                  <button type="button" id="lp-dir-kpkr" aria-pressed="false">PKR to dollars</button>
+                </div>
+                <form id="form-lp-swap" class="stack-12" data-contract="kerbPool" novalidate>
+                  <div class="field">
+                    <label for="lp-swap-amount" id="lp-swap-label">Dollars to swap</label>
+                    <div class="amount-field">
+                      <input id="lp-swap-amount" type="text" inputmode="decimal" autocomplete="off" value="1.00">
+                      <span class="amount-field__suffix" id="lp-swap-suffix">USDT</span>
+                    </div>
+                  </div>
+                  <div class="swap-amount-out"><b id="lp-swap-out">0</b><span id="lp-swap-unit">PKR, at least</span></div>
+                  <p class="hint" id="lp-swap-rate">…</p>
+                  <button class="btn btn--ghost btn--block" type="submit" id="lp-swap-submit" data-write>Swap through the pool</button>
+                  
+                </form>
+              </div>
+            </section>
+            <p class="plain-note">
+              <span>Pool shares are an open position, not a deposit. If prices move, you can get back a different mix of PKR and dollars than you put in.</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="../index.html" aria-label="Kerb home">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+            <span class="brand__word">Kerb</span>
+          </a>
+          <p>Digital PKR, an instant desk, an hourly auction, a lending pool, cash advances, and Pakistani stock exposure, on Avalanche Fuji.</p>
+        
+          <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>Do</h4>
+          <ul>
+            <li><a href="swap.html">Get PKR</a></li>
+            <li><a href="auction.html">Hourly auction</a></li>
+            <li><a href="pools.html">Pools</a></li>
+            <li><a href="earn.html">Lend PKR</a></li>
+            <li><a href="credit.html">Cash advance</a></li>
+            <li><a href="stocks.html">Stocks</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="../index.html">Overview</a></li>
+            <li><a href="../docs.html">How it works</a></li>
+            <li><a href="../demo.html">Offline demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>Testnet software. Not an offer of securities, deposits, or investment advice. Not affiliated with PSX, Upwork, Fiverr, or Payoneer. Illustrative marks only.</p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, Fuji 43113</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

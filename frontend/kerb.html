@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerb dapp — kPKR settlement on Avalanche Fuji</title>
+<meta name="description" content="Connect a wallet on Avalanche Fuji to trade kPKR, bid AVAX in an hourly batch, draw an advance, and inspect the PSX tracker.">
+<meta name="theme-color" content="#f4f0e6">
+<style>
+:root{--paper:#f4f0e6;--paper-2:#faf8f2;--ink:#1b211c;--muted:#626b63;--line:#d8d2c4;--green:#0d5c3d;--green-2:#0a4630;--soft:#e8eee7;--warn:#8a3d16;--warn-bg:#f7e8db;--red:#8b2525;--r:6px}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green)}
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-100px;z-index:20;background:var(--ink);color:var(--paper-2);padding:10px 14px;border-radius:var(--r)}
+.skip:focus{top:10px}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.site-head{border-bottom:1px solid var(--line);background:rgba(250,248,242,.8)}
+.head-in{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.11em;text-transform:uppercase;line-height:1.2}
+.head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.chain-pill{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);padding:8px 10px;border-radius:999px;color:var(--muted);background:var(--paper-2)}
+.chain-pill.ok{color:var(--green);border-color:#9bbcab;background:#edf4ef}
+.chain-pill.bad{color:var(--warn);border-color:#d9b394;background:var(--warn-bg)}
+main{padding:44px 0 64px}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:40px;align-items:end;padding:10px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0 0 12px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(36px,5.7vw,68px);line-height:.98;letter-spacing:-.055em;margin:0;max-width:13ch;font-weight:650}
+.hero p:last-child{margin:0;color:var(--muted);max-width:34ch;font-size:16px;padding-bottom:4px}
+.notice{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--r);padding:13px 15px;margin-top:18px;font-size:14px}
+.notice strong{display:block;margin-bottom:2px}
+.notice.warn{border-color:#d9b394;background:var(--warn-bg);color:#5f381f}
+.wallet-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:30px}
+.wallet-id{display:flex;align-items:center;gap:12px;min-width:0}
+.wallet-dot{width:9px;height:9px;border-radius:50%;background:#a7a094;flex:none;box-shadow:0 0 0 4px rgba(0,0,0,.035)}
+.wallet-dot.on{background:var(--green)}
+.wallet-text{display:flex;flex-direction:column;min-width:0}
+.wallet-text strong{font:600 13px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.wallet-text span{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid transparent;border-radius:var(--r);min-height:42px;padding:10px 15px;background:var(--green);color:#fff;font:600 13px/1.2 inherit;cursor:pointer;text-align:center;transition:background .15s,transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){background:var(--green-2)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(13,92,61,.28);outline-offset:2px}
+.btn:disabled{opacity:.43;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover:not(:disabled){background:var(--soft)}
+.btn.sm{min-height:36px;padding:8px 11px;font-size:12px}
+.balances{margin-bottom:34px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:13px}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.025em;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.balance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.balance{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.balance .label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}
+.balance .value{font-size:clamp(20px,2.8vw,29px);line-height:1.15;margin-top:12px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.balance .sub{font-size:11px;color:var(--muted);margin-top:6px;min-height:17px}
+.markets{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.panel-head{padding:19px 20px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:start}
+.panel-head p{margin:5px 0 0;font-size:12px;color:var(--muted);max-width:42ch}
+.panel-body{padding:20px}
+.panel-foot{padding:13px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.badge{flex:none;border-radius:999px;border:1px solid #b9cfc1;background:#edf4ef;color:var(--green);padding:4px 8px;font:700 10px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+.badge.grey{border-color:var(--line);background:var(--paper);color:var(--muted)}
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px;font-size:12px;font-weight:650}
+.field-label span{font-weight:400;color:var(--muted);font-size:11px}
+.input,select{width:100%;border:1px solid #c9c2b3;background:#fffdf8;border-radius:5px;min-height:44px;padding:10px 12px;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.input::placeholder{color:#9a978f}
+select{appearance:auto}
+.inline{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.quote{margin:14px 0;padding:12px 13px;background:var(--soft);border-radius:5px;border:1px solid #d5e0d6}
+.quote-row{display:flex;justify-content:space-between;gap:15px;align-items:baseline}
+.quote-row span{font-size:12px;color:#415149}
+.quote-row strong{font-size:19px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.quote-meta{font-size:11px;color:#59675e;margin-top:4px;min-height:16px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.block{width:100%}
+.read-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.read{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted #d8d2c4;font-size:12px;min-width:0}
+.read span{color:var(--muted)}
+.read strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.countdown{display:flex;align-items:baseline;gap:9px;margin:5px 0 15px}
+.countdown strong{font:600 clamp(30px,5vw,43px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.countdown span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.countdown.ready strong{color:var(--green);font-size:26px}
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hint{color:var(--muted);font-size:11px;line-height:1.45;margin:7px 0 0}
+.status-line{min-height:24px;margin:24px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--green)}
+.status-line.err{color:var(--red)}
+.psx{margin-top:18px}
+.psx .panel-body{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.psx h3{font-size:14px;margin:0 0 9px}
+.psx p{margin:0;color:var(--muted);font-size:12px;max-width:48ch}
+.site-foot{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:11px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-in p{margin:0;max-width:70ch}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:18px}.hero p:last-child{max-width:55ch}.markets{grid-template-columns:1fr}.balance-grid{grid-template-columns:1fr 1fr}.psx .panel-body{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}main{padding-top:28px}.head-in{align-items:flex-start;padding:14px 0}.brand small{display:none}.head-actions{gap:6px}.chain-pill{font-size:10px;padding:7px 8px}.hero{padding-bottom:24px}.wallet-bar{align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:22px}.wallet-bar .actions{width:100%}.wallet-bar .btn{flex:1}.balance-grid{grid-template-columns:1fr 1fr;gap:8px}.balance{padding:13px}.balance .value{font-size:22px}.panel-head,.panel-body{padding:16px}.read-grid,.two-fields{grid-template-columns:1fr}.panel-head{flex-direction:column;gap:8px}.psx .panel-body{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the dapp</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#" aria-label="Kerb dapp">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <rect width="28" height="28" rx="3" fill="#f5f3ed"></rect>
+        <path d="M8 7h3.4v5.2L16.6 7h4.3l-5.6 5.9L21.2 21h-4.4l-4-5.6-1.4 1.3V21H8V7Z" fill="#191813"></path>
+        <rect x="8" y="23" width="12" height="1.5" fill="#3e9a70"></rect>
+      </svg>
+      <span>Kerb<small>Fuji settlement desk</small></span>
+    </a>
+    <div class="head-actions">
+      <span class="chain-pill" id="chainBadge">Wallet not connected</span>
+      <button class="btn ghost sm" type="button" id="connectBtn">Connect wallet</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="pageTitle">
+    <div>
+      <p class="eyebrow">Avalanche Fuji · chain 43113</p>
+      <h1 id="pageTitle">Rupee settlement, settled on-chain.</h1>
+    </div>
+    <p>Trade kPKR against USDT, bid native AVAX into the hourly batch, draw against a credit line, and inspect the PSX tracker. Testnet assets only.</p>
+  </section>
+
+  <div class="notice warn" id="deployNotice" hidden>
+    <strong>Contracts are not deployed on this build.</strong>
+    The address map is zeroed, so reads have no target and every transaction control is disabled. Add the deployed Fuji addresses in the marked <code>ADDR</code> block to activate this desk.
+  </div>
+  <div class="notice warn" id="networkBanner" role="alert" hidden>
+    <strong>Wrong network.</strong>
+    This dapp writes only on Avalanche Fuji. <button class="btn sm" type="button" id="switchBtn">Switch to Fuji</button>
+  </div>
+
+  <div class="wallet-bar">
+    <div class="wallet-id">
+      <i class="wallet-dot" id="walletDot" aria-hidden="true"></i>
+      <div class="wallet-text">
+        <strong id="walletText">No wallet provider found</strong>
+        <span id="gateHint">Reads come from the Fuji RPC. Writes need a connected wallet.</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost sm" type="button" id="refreshBtn">Refresh reads</button>
+    </div>
+  </div>
+
+  <section class="balances" aria-labelledby="balancesTitle">
+    <div class="section-head">
+      <h2 id="balancesTitle">Your balances</h2>
+      <span class="small muted">Fuji testnet</span>
+    </div>
+    <div class="balance-grid">
+      <div class="balance">
+        <div class="label"><span>kPKR</span><span>6 dp</span></div>
+        <div class="value mono" id="balKpkr">—</div>
+        <div class="sub" id="subKpkr">Connect to view your position</div>
+      </div>
+      <div class="balance">
+        <div class="label"><span>USDT</span><span>6 dp</span></div>
+        <div class="value mono" id="balUsdt">—</div>
+        <div class="sub">Mock settlement dollar</div>
+      </div>
+      <div class="balance">
+        <div class="label"><span>AVAX</span><span>native</span></div>
+        <div class="value mono" id="balAvax">—</div>
+        <div class="sub">Gas and batch input</div>
+      </div>
+      <div class="balance">
+        <div class="label"><span>xOGDC</span><span>18 dp</span></div>
+        <div class="value mono" id="balPsx">—</div>
+        <div class="sub">Tokenized PSX tracker</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="markets">
+    <article class="panel" aria-labelledby="pegTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="pegTitle">Peg desk</h2>
+          <p>Swap against the module's inventory at the oracle rate. The input token is approved first, then the swap is submitted.</p>
+        </div>
+        <span class="badge">Instant</span>
+      </div>
+      <div class="panel-body">
+        <div class="field">
+          <label class="field-label" for="pegSide">Direction</label>
+          <select id="pegSide">
+            <option value="sell">Sell USDT for kPKR</option>
+            <option value="buy">Buy USDT with kPKR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pegAmount" id="pegAmountLabel">USDT amount <span>6 decimals</span></label>
+          <input class="input" id="pegAmount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="pegHint">
+          <p class="hint" id="pegHint">Quoted live from the oracle. The module needs enough inventory for the payout.</p>
+        </div>
+        <div class="quote" aria-live="polite">
+          <div class="quote-row"><span>You receive</span><strong class="mono" id="pegOut">—</strong></div>
+          <div class="quote-meta" id="pegQuoteMeta">Enter an amount to see the quote.</div>
+        </div>
+        <button class="btn block" type="button" id="pegSwap" data-write>Sell USDT</button>
+        <div class="read-grid" style="margin-top:14px">
+          <div class="read"><span>USD/PKR</span><strong id="pegPrice">—</strong></div>
+          <div class="read"><span>Fee in / out</span><strong id="pegFees">—</strong></div>
+          <div class="read"><span>kPKR inventory</span><strong id="pegInvKpkr">—</strong></div>
+          <div class="read"><span>USDT inventory</span><strong id="pegInvUsdt">—</strong></div>
+        </div>
+      </div>
+      <div class="panel-foot" id="oracleMeta">Oracle freshness will appear after the first read.</div>
+    </article>
+
+    <article class="panel" aria-labelledby="avaxTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="avaxTitle">AVAX / kPKR router</h2>
+          <p>The router trades native AVAX against kPKR in market 1: it wraps AVAX for a sell order, or takes kPKR for a buy order. After settlement, claim the ticket; AVAX proceeds arrive unwrapped.</p>
+        </div>
+        <span class="badge">Market 1</span>
+      </div>
+      <div class="panel-body">
+        <div class="field">
+          <label class="field-label" for="avaxDir">Direction</label>
+          <select class="input" id="avaxDir">
+            <option value="in">AVAX to kPKR</option>
+            <option value="out">kPKR to AVAX</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="avaxAmount" id="avaxAmountLabel">AVAX to commit <span>native, 18 decimals</span></label>
+          <input class="input" id="avaxAmount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label class="field-label" for="avaxLimit">Limit price <span>kPKR per AVAX, 6 dp</span></label>
+          <input class="input" id="avaxLimit" inputmode="decimal" autocomplete="off" placeholder="e.g. 27600">
+          <p class="hint" id="avaxLimitHint">Lowest kPKR per AVAX you accept, encoded as kPKR base units per 1e18 AVAX base units.</p>
+        </div>
+        <button class="btn block" type="button" id="avaxSwap" data-write>Sell AVAX for kPKR</button>
+        <div class="read-grid" style="margin-top:14px">
+          <div class="read"><span>Router tickets</span><strong id="ticketCount">—</strong></div>
+          <div class="read"><span>Execution</span><strong>Batch, then claim</strong></div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <div class="inline">
+          <div class="field" style="margin:0">
+            <label class="field-label" for="ticketId">Ticket ID to claim</label>
+            <input class="input" id="ticketId" inputmode="numeric" autocomplete="off" placeholder="0">
+          </div>
+          <button class="btn ghost" type="button" id="claimForBtn" data-write>Claim</button>
+        </div>
+        <p class="hint">Anyone may call <code>claimFor</code>; proceeds always go to the ticket owner. The batch epoch must be settled first.</p>
+      </div>
+    </article>
+
+    <article class="panel" aria-labelledby="batchTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="batchTitle">WAVAX / kPKR batch</h2>
+          <p>One uniform clearing price each hour. Settlement is permissionless; claims open after the epoch closes.</p>
+        </div>
+        <span class="badge" id="batchEpochBadge">Epoch —</span>
+      </div>
+      <div class="panel-body">
+        <div class="countdown" id="batchClockWrap" aria-live="polite">
+          <strong id="batchClock">—</strong>
+          <span id="batchClockLabel">until settle</span>
+        </div>
+        <div class="read-grid">
+          <div class="read"><span>Current epoch</span><strong id="batchEpoch">—</strong></div>
+          <div class="read"><span>Orders this epoch</span><strong id="batchOrders">—</strong></div>
+        </div>
+        <button class="btn block" type="button" id="settleBtn" data-write style="margin-top:14px">Settle market 1</button>
+        <div class="two-fields" style="margin-top:16px">
+          <div class="field" style="margin:0">
+            <label class="field-label" for="claimEpoch">Epoch</label>
+            <input class="input" id="claimEpoch" inputmode="numeric" autocomplete="off" placeholder="0">
+          </div>
+          <div class="field" style="margin:0">
+            <label class="field-label" for="claimOrder">Order ID</label>
+            <input class="input" id="claimOrder" inputmode="numeric" autocomplete="off" placeholder="0">
+          </div>
+        </div>
+        <button class="btn ghost block" type="button" id="claimBatchBtn" data-write style="margin-top:10px">Claim batch order</button>
+      </div>
+      <div class="panel-foot">A 10 bps protocol fee is taken from filled output. Unfilled input is returned with the claim.</div>
+    </article>
+
+    <article class="panel" aria-labelledby="advanceTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="advanceTitle">Advance line</h2>
+          <p>Draw kPKR against an attested credit line. Repayment approves kPKR to the pool first.</p>
+        </div>
+        <span class="badge grey">kADV vault</span>
+      </div>
+      <div class="panel-body">
+        <div class="read-grid">
+          <div class="read"><span>Credit line</span><strong id="creditLine">—</strong></div>
+          <div class="read"><span>Outstanding</span><strong id="advanceOwed">—</strong></div>
+          <div class="read"><span>Available</span><strong id="advanceAvailable">—</strong></div>
+          <div class="read"><span>Fee</span><strong id="advanceFee">—</strong></div>
+        </div>
+        <div class="field" style="margin-top:15px">
+          <label class="field-label" for="drawAmount">Draw amount <span>kPKR</span></label>
+          <input class="input" id="drawAmount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+          <p class="hint" id="drawQuote">The fee is withheld from the gross draw.</p>
+        </div>
+        <button class="btn block" type="button" id="drawBtn" data-write>Draw advance</button>
+        <div class="field" style="margin-top:16px">
+          <label class="field-label" for="repayAmount">Repay amount <span>kPKR</span></label>
+          <input class="input" id="repayAmount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <button class="btn ghost block" type="button" id="repayBtn" data-write>Approve and repay</button>
+      </div>
+      <div class="panel-foot" id="poolMeta">Pool liquidity and vault assets load from the chain.</div>
+    </article>
+  </div>
+
+  <article class="panel psx" aria-labelledby="psxTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="psxTitle">PSX tracker</h2>
+        <p>xOGDC is an 18-decimal tracker with a dividend multiplier. Mint and redeem are restricted to approved participants; ordinary transfers remain open.</p>
+      </div>
+      <span class="badge grey">Read-only</span>
+    </div>
+    <div class="panel-body">
+      <div>
+        <h3>Tracker supply</h3>
+        <div class="read"><span>Your xOGDC</span><strong id="psxBalance">—</strong></div>
+        <div class="read"><span>Total supply</span><strong id="psxSupply">—</strong></div>
+        <div class="read"><span>Attested reserve</span><strong id="psxReserve">—</strong></div>
+        <div class="read"><span>Dividend multiplier</span><strong id="psxMultiplier">—</strong></div>
+      </div>
+      <div>
+        <h3>Reserve note</h3>
+        <p id="psxNote">The attested reserve is denominated in display share units and must cover total supply. The multiplier only increases when dividends are distributed. This build exposes no primary-market actions.</p>
+      </div>
+    </div>
+    <div class="panel-foot">Not a security offering. Testnet tracker only.</div>
+  </article>
+
+  <p class="status-line" id="statusLine" role="status" aria-live="polite">Ready. Reads use the Fuji RPC.</p>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p>Testnet software. Not an offer of securities, deposits, or investment advice. Not affiliated with PSX, Upwork, Fiverr, or Payoneer.</p>
+    <p class="nowrap">Kerb · Avalanche Fuji 43113</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/*KERB_ADDR_START*/
+var ADDR = {
+  kpkr: "0x0000000000000000000000000000000000000000",
+  usdt: "0x0000000000000000000000000000000000000000",
+  oracle: "0x0000000000000000000000000000000000000000",
+  pegModule: "0x0000000000000000000000000000000000000000",
+  batchFx: "0x0000000000000000000000000000000000000000",
+  router: "0x0000000000000000000000000000000000000000",
+  advancePool: "0x0000000000000000000000000000000000000000",
+  psxTracker: "0x0000000000000000000000000000000000000000"
+};
+/*KERB_ADDR_END*/
+
+var SEL = {
+  balanceOf: "0x70a08231",
+  totalSupply: "0x18160ddd",
+  reserveCap: "0x2223a5da",
+  price: "0xa035b1fe",
+  latest: "0x52bfe789",
+  updatedAt: "0x7519ab50",
+  maxStalePeriod: "0x7361e5ff",
+  tin: "0x568d4b6f",
+  tout: "0xfae036d5",
+  inventory: "0x15d52a5c",
+  creditLine: "0x1c3536e7",
+  outstanding: "0xde58bafa",
+  availableCredit: "0x5886216f",
+  drawAdvance: "0xc0d3afbe",
+  repay: "0x371fd8e6",
+  sellUsdt: "0xe03754bd",
+  buyUsdt: "0xd2a649cd",
+  approve: "0x095ea7b3",
+  allowance: "0xdd62ed3e",
+  settle: "0x8df82800",
+  claim: "0xefa9a9be",
+  timeToSettle: "0x6f3eca3d",
+  currentEpoch: "0x0593aae7",
+  orderCount: "0x84387623",
+  swapAvaxIn: "0x696114bc",
+  swapAvaxOut: "0x483766b6",
+  claimFor: "0xbd2fb91d",
+  ticketCount: "0xcfbd900f",
+  totalAssets: "0x01e1d114",
+  totalOutstanding: "0x16078d04",
+  idleLiquidity: "0x92f6b31c",
+  feeBps: "0x24a9d853",
+  multiplier: "0x1b3ed722",
+  attestedReserve: "0x84859051"
+};
+
+var CHAIN_ID = "0xa869";
+var RPC = "https://api.avax-test.network/ext/bc/C/rpc";
+var ZERO = /^0x0{40}$/i;
+var BPS = 10000n;
+var PRICE_SCALE = 100000000n;
+
+var provider = window.ethereum || null;
+var account = null;
+var chainId = null;
+var busy = false;
+var refreshing = false;
+var listenersBound = false;
+var batchReadAt = 0;
+var claimEpochTouched = false;
+var deployed = Object.keys(ADDR).every(function (k) {
+  return typeof ADDR[k] === "string" && /^0x[0-9a-fA-F]{40}$/.test(ADDR[k]) && !ZERO.test(ADDR[k]);
+});
+
+var S = {
+  balances: { kpkr: null, usdt: null, avax: null, psx: null },
+  supply: null,
+  cap: null,
+  price: null,
+  latest: null,
+  maxStale: null,
+  tin: null,
+  tout: null,
+  inventory: null,
+  batch: null,
+  ticketCount: null,
+  advance: null,
+  psx: { supply: null, reserve: null, multiplier: null }
+};
+
+function $(id) { return document.getElementById(id); }
+function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
+function isZero(a) { return !a || ZERO.test(a); }
+function hex(v) { return "0x" + BigInt(v).toString(16); }
+function word(v) { return BigInt(v).toString(16).padStart(64, "0"); }
+function encAddr(a) { return String(a).replace(/^0x/i, "").toLowerCase().padStart(64, "0"); }
+function delay(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+function shortAddr(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "No account"; }
+function errorText(e) {
+  var err = e && (e.error || e);
+  return (err && (err.message || err.reason)) || (e && e.message) || "Transaction failed.";
+}
+function say(msg, bad) {
+  var el = $("statusLine");
+  el.textContent = msg;
+  el.classList.toggle("err", !!bad);
+}
+
+function fmt(v, dec, dp) {
+  if (v === null || v === undefined) return "—";
+  var n = BigInt(v);
+  if (n < 0n) return "—";
+  var s = n.toString();
+  if (dec > 0) s = s.padStart(dec + 1, "0");
+  var whole = dec > 0 ? s.slice(0, -dec) : s;
+  var frac = dec > 0 ? s.slice(-dec) : "";
+  whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  if (dp !== null && dp !== undefined) frac = frac.slice(0, dp).replace(/0+$/, "");
+  return whole + (frac ? "." + frac : "");
+}
+
+function parseAmount(raw, dec) {
+  var t = String(raw || "").trim().replace(/,/g, "");
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)) return null;
+  var parts = t.split(".");
+  var whole = parts[0] || "0";
+  var frac = parts[1] || "";
+  if (frac.length > dec) return null;
+  return BigInt((whole + frac.padEnd(dec, "0")).replace(/^0+(?=\d)/, ""));
+}
+
+function parseUint(raw) {
+  var t = String(raw || "").trim();
+  return /^\d+$/.test(t) ? BigInt(t) : null;
+}
+
+function positive(input, dec, label) {
+  var v = parseAmount(input.value, dec);
+  if (v === null || v <= 0n) throw new Error("Enter a valid " + label + ".");
+  return v;
+}
+
+async function rpc(method, params) {
+  var res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: method, params: params }),
+    cache: "no-store"
+  });
+  if (!res.ok) throw new Error("Fuji RPC returned HTTP " + res.status + ".");
+  var body = await res.json();
+  if (body.error) throw new Error(body.error.message || "Fuji RPC error.");
+  return body.result;
+}
+
+async function readUint(to, selector, args) {
+  if (!to || isZero(to)) return null;
+  var result = await rpc("eth_call", [{ to: to, data: selector + (args || "") }, "latest"]);
+  if (!result || result === "0x") return null;
+  return BigInt(result);
+}
+
+async function readTuple(to, selector) {
+  if (!to || isZero(to)) return null;
+  var result = await rpc("eth_call", [{ to: to, data: selector }, "latest"]);
+  if (!result || result === "0x") return null;
+  var body = result.slice(2).match(/.{64}/g) || [];
+  return body.map(function (w) { return BigInt("0x" + w); });
+}
+
+function canWrite() {
+  return deployed && !!provider && !!account && chainId === CHAIN_ID && !busy;
+}
+
+function walletRequest(method, params) {
+  if (!provider) return Promise.reject(new Error("No injected wallet provider found."));
+  return provider.request({ method: method, params: params || [] });
+}
+
+async function waitForReceipt(hash) {
+  for (var i = 0; i < 150; i++) {
+    var receipt = await walletRequest("eth_getTransactionReceipt", [hash]);
+    if (receipt) {
+      if (receipt.status && receipt.status !== "0x1") throw new Error("Transaction reverted on-chain.");
+      return receipt;
+    }
+    await delay(2000);
+  }
+  throw new Error("No receipt after five minutes. Check the transaction in your wallet.");
+}
+
+async function sendTx(to, data, value) {
+  if (!canWrite()) throw new Error("Connect a wallet on Fuji with the contracts deployed.");
+  var tx = { from: account, to: to, data: data };
+  if (value && BigInt(value) > 0n) tx.value = hex(value);
+  var hash = await walletRequest("eth_sendTransaction", [tx]);
+  say("Transaction submitted. Waiting for the receipt…");
+  return waitForReceipt(hash);
+}
+
+async function ensureApproval(token, spender, amount, symbol) {
+  var allowance = await readUint(token, SEL.allowance, encAddr(account) + encAddr(spender));
+  if (allowance === null) throw new Error("Could not read the " + symbol + " allowance.");
+  if (allowance >= amount) return;
+  say("Approve " + symbol + " in your wallet…");
+  await sendTx(token, SEL.approve + encAddr(spender) + word(amount));
+  say(symbol + " approved. Continue in your wallet…");
+}
+
+function pegQuote(amount, side) {
+  if (amount === null || amount <= 0n || S.price === null || S.price === 0n) return null;
+  var rate = side === "sell" ? S.tin : S.tout;
+  if (rate === null) return null;
+  var gross = side === "sell" ? amount * S.price / PRICE_SCALE : amount * PRICE_SCALE / S.price;
+  var fee = gross * rate / BPS;
+  return { gross: gross, fee: fee, out: gross - fee, rate: rate };
+}
+
+function batchLeft() {
+  if (!S.batch || S.batch.seconds === null) return null;
+  var elapsed = Math.floor((Date.now() - batchReadAt) / 1000);
+  var left = Number(S.batch.seconds) - elapsed;
+  return left > 0 ? left : 0;
+}
+
+function clockText(secs) {
+  if (secs === null) return "—";
+  if (secs === 0) return "Ready";
+  var h = Math.floor(secs / 3600);
+  var m = Math.floor((secs % 3600) / 60);
+  var s = secs % 60;
+  if (h) return h + "h " + String(m).padStart(2, "0") + "m";
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function renderWallet() {
+  var badge = $("chainBadge");
+  var isFuji = chainId === CHAIN_ID;
+  badge.textContent = chainId ? (isFuji ? "Fuji 43113" : "Network " + parseInt(chainId, 16)) : "Wallet not connected";
+  badge.className = "chain-pill" + (chainId ? (isFuji ? " ok" : " bad") : "");
+  $("walletText").textContent = account ? shortAddr(account) : (provider ? "Wallet not connected" : "No wallet provider found");
+  $("walletDot").className = "wallet-dot" + (account && isFuji ? " on" : "");
+  $("connectBtn").textContent = account ? "Wallet connected" : "Connect wallet";
+  $("connectBtn").disabled = !provider || busy;
+  $("networkBanner").hidden = !(provider && chainId && !isFuji);
+  $("deployNotice").hidden = deployed;
+  var hint;
+  if (!provider) hint = "Open this page in a wallet-enabled browser to transact.";
+  else if (!deployed) hint = "No contract addresses configured; transaction controls are disabled.";
+  else if (!account) hint = "Connect a wallet to trade, settle, draw, or repay.";
+  else if (!isFuji) hint = "Switch to Avalanche Fuji (43113) to enable writes.";
+  else if (busy) hint = "Waiting for the wallet or a Fuji receipt…";
+  else hint = "Reads come from the Fuji RPC. Writes ask for wallet confirmation.";
+  $("gateHint").textContent = hint;
+}
+
+function renderControls() {
+  renderWallet();
+  var blocked = !deployed || !account || chainId !== CHAIN_ID || busy;
+  document.querySelectorAll("[data-write]").forEach(function (el) { el.disabled = blocked; });
+  var settleBtn = $("settleBtn");
+  var left = batchLeft();
+  settleBtn.disabled = blocked || !S.batch || left === null || left > 0;
+  if (!deployed) {
+    $("pegSwap").disabled = true;
+    $("avaxSwap").disabled = true;
+    $("claimForBtn").disabled = true;
+    $("settleBtn").disabled = true;
+    $("claimBatchBtn").disabled = true;
+    $("drawBtn").disabled = true;
+    $("repayBtn").disabled = true;
+  }
+}
+
+function renderBalances() {
+  var b = S.balances;
+  setText("balKpkr", fmt(b.kpkr, 6, 2));
+  setText("balUsdt", fmt(b.usdt, 6, 2));
+  setText("balAvax", fmt(b.avax, 18, 4));
+  setText("balPsx", fmt(b.psx, 18, 4));
+  if (!deployed) setText("subKpkr", "Deployment required");
+  else if (!account) setText("subKpkr", "Connect to view your position");
+  else setText("subKpkr", "Supply " + fmt(S.supply, 6, 2) + " / cap " + fmt(S.cap, 6, 2));
+}
+
+function renderPeg() {
+  var side = $("pegSide").value;
+  var isSell = side === "sell";
+  $("pegAmountLabel").innerHTML = isSell ? "USDT amount <span>6 decimals</span>" : "kPKR amount <span>6 decimals</span>";
+  $("pegSwap").textContent = isSell ? "Approve USDT and sell" : "Approve kPKR and buy";
+  setText("pegPrice", S.price === null ? "—" : "Rs " + fmt(S.price, 8, 2) + " / USD");
+  setText("pegFees", S.tin === null || S.tout === null ? "—" : (Number(S.tin) / 100).toFixed(2) + "% / " + (Number(S.tout) / 100).toFixed(2) + "%");
+  setText("pegInvKpkr", S.inventory ? fmt(S.inventory.kpkr, 6, 2) : "—");
+  setText("pegInvUsdt", S.inventory ? fmt(S.inventory.usdt, 6, 2) : "—");
+  if (S.latest && S.latest.length > 1) {
+    var stamp = new Date(Number(S.latest[1]) * 1000);
+    var age = Math.max(0, Math.floor(Date.now() / 1000) - Number(S.latest[1]));
+    var freshness = S.maxStale === null ? "" : (BigInt(age) <= S.maxStale ? " · within staleness window" : " · stale feed");
+    setText("oracleMeta", "Oracle updated " + stamp.toLocaleString() + freshness + ".");
+  } else {
+    setText("oracleMeta", deployed ? "Oracle freshness unavailable." : "No oracle configured on this build.");
+  }
+
+  var amount = parseAmount($("pegAmount").value, 6);
+  var q = pegQuote(amount, side);
+  var outUnit = isSell ? "kPKR" : "USDT";
+  setText("pegOut", q ? fmt(q.out, 6, 2) + " " + outUnit : "— " + outUnit);
+  if (!deployed) {
+    setText("pegQuoteMeta", "Deployment required.");
+  } else if (amount === null || amount <= 0n) {
+    setText("pegQuoteMeta", "Enter an amount to see the quote.");
+  } else if (!q) {
+    setText("pegQuoteMeta", "The oracle or fee read is unavailable.");
+  } else {
+    setText("pegQuoteMeta", "Gross " + fmt(q.gross, 6, 2) + " · fee " + fmt(q.fee, 6, 2) + " · " + (Number(q.rate) / 100).toFixed(2) + "%");
+  }
+}
+
+function renderAvax() {
+  setText("ticketCount", fmt(S.ticketCount, 0, 0));
+}
+
+function renderBatch() {
+  var batch = S.batch;
+  setText("batchEpoch", batch && batch.epoch !== null ? fmt(batch.epoch, 0, 0) : "—");
+  setText("batchEpochBadge", batch && batch.epoch !== null ? "Epoch " + fmt(batch.epoch, 0, 0) : "Epoch —");
+  setText("batchOrders", batch && batch.count !== null ? fmt(batch.count, 0, 0) : "—");
+  if (batch && batch.epoch !== null && batch.epoch > 0n && !claimEpochTouched) {
+    $("claimEpoch").value = (batch.epoch - 1n).toString();
+  }
+  var left = batchLeft();
+  setText("batchClock", clockText(left));
+  setText("batchClockLabel", left === 0 ? "to settle now" : "until settle");
+  $("batchClockWrap").classList.toggle("ready", left === 0);
+}
+
+function renderAdvance() {
+  var a = S.advance;
+  setText("creditLine", a ? fmt(a.line, 6, 2) + " kPKR" : "—");
+  setText("advanceOwed", a ? fmt(a.outstanding, 6, 2) + " kPKR" : "—");
+  setText("advanceAvailable", a ? fmt(a.available, 6, 2) + " kPKR" : "—");
+  setText("advanceFee", a && a.feeBps !== null ? (Number(a.feeBps) / 100).toFixed(2) + "%" : "—");
+  setText("poolMeta", a ? "Pool: " + fmt(a.idle, 6, 2) + " kPKR idle · " + fmt(a.totalOutstanding, 6, 2) + " outstanding · " + fmt(a.totalAssets, 6, 2) + " total assets." : "Pool liquidity and vault assets are unavailable.");
+  var amount = parseAmount($("drawAmount").value, 6);
+  if (!a || a.feeBps === null || amount === null || amount <= 0n) {
+    setText("drawQuote", "The fee is withheld from the gross draw.");
+  } else {
+    var fee = amount * a.feeBps / BPS;
+    setText("drawQuote", "Gross " + fmt(amount, 6, 2) + " · fee " + fmt(fee, 6, 2) + " · net " + fmt(amount - fee, 6, 2) + " kPKR to you.");
+  }
+}
+
+function renderPsx() {
+  setText("psxBalance", fmt(S.balances.psx, 18, 4) + " xOGDC");
+  setText("psxSupply", fmt(S.psx.supply, 18, 4));
+  setText("psxReserve", fmt(S.psx.reserve, 18, 4));
+  setText("psxMultiplier", S.psx.multiplier === null ? "—" : fmt(S.psx.multiplier, 18, 6) + "×");
+}
+
+function renderAll() {
+  renderControls();
+  renderBalances();
+  renderPeg();
+  renderAvax();
+  renderBatch();
+  renderAdvance();
+  renderPsx();
+}
+
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  renderControls();
+  var jobs = [];
+  function put(setter, promise) {
+    jobs.push(promise.then(setter).catch(function () { setter(null); }));
+  }
+
+  if (account) {
+    put(function (v) { S.balances.avax = v; }, rpc("eth_getBalance", [account, "latest"]).then(function (v) { return BigInt(v); }));
+  } else {
+    S.balances.avax = null;
+  }
+
+  if (!deployed) {
+    S.balances.kpkr = S.balances.usdt = S.balances.psx = null;
+    S.balances.avax = account ? S.balances.avax : null;
+    S.supply = S.cap = S.price = S.latest = S.maxStale = S.tin = S.tout = null;
+    S.inventory = S.batch = S.ticketCount = S.advance = null;
+    S.psx = { supply: null, reserve: null, multiplier: null };
+    await Promise.all(jobs);
+    renderAll();
+    refreshing = false;
+    return;
+  }
+
+  if (account) {
+    put(function (v) { S.balances.kpkr = v; }, readUint(ADDR.kpkr, SEL.balanceOf, encAddr(account)));
+    put(function (v) { S.balances.usdt = v; }, readUint(ADDR.usdt, SEL.balanceOf, encAddr(account)));
+    put(function (v) { S.balances.psx = v; }, readUint(ADDR.psxTracker, SEL.balanceOf, encAddr(account)));
+  } else {
+    S.balances.kpkr = S.balances.usdt = S.balances.psx = null;
+  }
+
+  put(function (v) { S.supply = v; }, readUint(ADDR.kpkr, SEL.totalSupply));
+  put(function (v) { S.cap = v; }, readUint(ADDR.kpkr, SEL.reserveCap));
+  put(function (v) { S.price = v; }, readUint(ADDR.oracle, SEL.price));
+  put(function (v) { S.tin = v; }, readUint(ADDR.pegModule, SEL.tin));
+  put(function (v) { S.tout = v; }, readUint(ADDR.pegModule, SEL.tout));
+  put(function (v) { S.maxStale = v; }, readUint(ADDR.oracle, SEL.maxStalePeriod));
+  put(function (v) { S.latest = v; }, readTuple(ADDR.oracle, SEL.latest));
+  put(function (v) {
+    S.inventory = v ? { kpkr: v[0], usdt: v[1] } : null;
+  }, readTuple(ADDR.pegModule, SEL.inventory));
+  put(function (v) { S.ticketCount = v; }, readUint(ADDR.router, SEL.ticketCount));
+  put(function (v) { S.psx.supply = v; }, readUint(ADDR.psxTracker, SEL.totalSupply));
+  put(function (v) { S.psx.reserve = v; }, readUint(ADDR.psxTracker, SEL.attestedReserve));
+  put(function (v) { S.psx.multiplier = v; }, readUint(ADDR.psxTracker, SEL.multiplier));
+
+  put(function (v) { S.batch = v; }, (async function () {
+    var epoch = await readUint(ADDR.batchFx, SEL.currentEpoch, word(1));
+    var pair = await Promise.all([
+      readUint(ADDR.batchFx, SEL.timeToSettle, word(1)),
+      epoch === null ? Promise.resolve(null) : readUint(ADDR.batchFx, SEL.orderCount, word(1) + word(epoch))
+    ]);
+    return { epoch: epoch, seconds: pair[0], count: pair[1] };
+  })());
+
+  put(function (v) { S.advance = v; }, (async function () {
+    var reads = await Promise.all([
+      account ? readUint(ADDR.advancePool, SEL.creditLine, encAddr(account)) : Promise.resolve(null),
+      account ? readUint(ADDR.advancePool, SEL.outstanding, encAddr(account)) : Promise.resolve(null),
+      account ? readUint(ADDR.advancePool, SEL.availableCredit, encAddr(account)) : Promise.resolve(null),
+      readUint(ADDR.advancePool, SEL.feeBps),
+      readUint(ADDR.advancePool, SEL.totalOutstanding),
+      readUint(ADDR.advancePool, SEL.idleLiquidity),
+      readUint(ADDR.advancePool, SEL.totalAssets)
+    ]);
+    return { line: reads[0], outstanding: reads[1], available: reads[2], feeBps: reads[3], totalOutstanding: reads[4], idle: reads[5], totalAssets: reads[6] };
+  })());
+
+  await Promise.all(jobs);
+  if (S.batch) batchReadAt = Date.now();
+  renderAll();
+  refreshing = false;
+}
+
+async function doSwitch() {
+  try {
+    await walletRequest("wallet_switchEthereumChain", [{ chainId: CHAIN_ID }]);
+  } catch (e) {
+    var code = e && (e.code || (e.data && e.data.originalError && e.data.originalError.code));
+    if (code !== 4902) throw e;
+    await walletRequest("wallet_addEthereumChain", [{
+      chainId: CHAIN_ID,
+      chainName: "Avalanche Fuji",
+      nativeCurrency: { name: "Avalanche", symbol: "AVAX", decimals: 18 },
+      rpcUrls: [RPC]
+    }]);
+  }
+  chainId = await walletRequest("eth_chainId", []);
+}
+
+async function switchToFuji() {
+  try {
+    say("Switch the wallet to Avalanche Fuji…");
+    await doSwitch();
+    await refresh();
+    say("Wallet is on Fuji. Transaction controls remain gated by deployment and account.");
+  } catch (e) {
+    say(errorText(e), true);
+  }
+}
+
+async function connect() {
+  if (!provider) {
+    say("No injected wallet provider found. Open this page in a wallet-enabled browser.", true);
+    return;
+  }
+  try {
+    say("Open the wallet and approve the connection…");
+    var accounts = await walletRequest("eth_requestAccounts", []);
+    account = accounts && accounts[0] ? accounts[0] : null;
+    chainId = await walletRequest("eth_chainId", []);
+    var onFuji = chainId === CHAIN_ID;
+    if (account && !onFuji) {
+      try {
+        await doSwitch();
+        onFuji = true;
+      } catch (e) {
+        onFuji = false;
+      }
+    }
+    await refresh();
+    if (!account) say("No account was returned by the wallet.", true);
+    else if (onFuji) say("Wallet connected on Avalanche Fuji.");
+    else say("Wallet connected on the wrong network. Switch to Fuji to enable writes.", true);
+  } catch (e) {
+    say(errorText(e), true);
+  }
+}
+
+function bindProvider() {
+  if (!provider || listenersBound || !provider.on) return;
+  listenersBound = true;
+  provider.on("accountsChanged", function (accounts) {
+    account = accounts && accounts[0] ? accounts[0] : null;
+    refresh().catch(function (e) { say(errorText(e), true); });
+  });
+  provider.on("chainChanged", function (id) {
+    chainId = id;
+    refresh().catch(function (e) { say(errorText(e), true); });
+  });
+  provider.on("disconnect", function () {
+    account = null;
+    chainId = null;
+    renderControls();
+    say("Wallet disconnected.", true);
+  });
+}
+
+function run(work) {
+  if (busy) return;
+  if (!deployed) { say("Contracts are not deployed on this build.", true); return; }
+  if (!account) { say("Connect a wallet first.", true); return; }
+  if (chainId !== CHAIN_ID) { say("Switch the wallet to Avalanche Fuji first.", true); return; }
+  busy = true;
+  renderControls();
+  Promise.resolve().then(work).then(refresh).catch(function (e) {
+    say(errorText(e), true);
+  }).finally(function () {
+    busy = false;
+    renderControls();
+    renderPeg();
+    renderAdvance();
+  });
+}
+
+function ticketFromReceipt(receipt) {
+  var logs = (receipt && receipt.logs) || [];
+  for (var i = logs.length - 1; i >= 0; i--) {
+    var log = logs[i];
+    if (log.address && log.address.toLowerCase() === ADDR.router.toLowerCase() && log.topics && log.topics.length > 1) {
+      try { return BigInt(log.topics[1]).toString(); } catch (e) { /* keep looking */ }
+    }
+  }
+  return null;
+}
+
+$("connectBtn").addEventListener("click", connect);
+$("switchBtn").addEventListener("click", switchToFuji);
+$("refreshBtn").addEventListener("click", function () {
+  say("Refreshing Fuji reads…");
+  refresh().then(function () { say("Reads refreshed."); }).catch(function (e) { say(errorText(e), true); });
+});
+$("pegSide").addEventListener("change", renderPeg);
+$("pegAmount").addEventListener("input", renderPeg);
+$("drawAmount").addEventListener("input", renderAdvance);
+$("claimEpoch").addEventListener("input", function () { claimEpochTouched = true; });
+
+$("pegSwap").addEventListener("click", function () {
+  run(async function () {
+    var amount = positive($("pegAmount"), 6, "swap amount");
+    var side = $("pegSide").value;
+    var q = pegQuote(amount, side);
+    if (!q) throw new Error("A complete oracle quote is not available.");
+    var inputToken = side === "sell" ? ADDR.usdt : ADDR.kpkr;
+    var inputSymbol = side === "sell" ? "USDT" : "kPKR";
+    await ensureApproval(inputToken, ADDR.pegModule, amount, inputSymbol);
+    say("Confirm the peg swap in your wallet…");
+    var data = (side === "sell" ? SEL.sellUsdt : SEL.buyUsdt) + word(amount) + encAddr(account);
+    await sendTx(ADDR.pegModule, data);
+    say(side === "sell" ? "Peg sale confirmed: USDT swapped for kPKR." : "Peg purchase confirmed: kPKR swapped for USDT.");
+  });
+});
+
+$("avaxDir").addEventListener("change", function () {
+  var out = $("avaxDir").value === "out";
+  $("avaxAmountLabel").innerHTML = out
+    ? "kPKR to commit <span>6 decimals</span>"
+    : "AVAX to commit <span>native, 18 decimals</span>";
+  $("avaxLimitHint").textContent = out
+    ? "Highest kPKR per AVAX you will pay, encoded as kPKR base units per 1e18 AVAX base units."
+    : "Lowest kPKR per AVAX you accept, encoded as kPKR base units per 1e18 AVAX base units.";
+  $("avaxSwap").textContent = out ? "Buy AVAX with kPKR" : "Sell AVAX for kPKR";
+});
+
+$("avaxSwap").addEventListener("click", function () {
+  run(async function () {
+    var out = $("avaxDir").value === "out";
+    var amount = positive($("avaxAmount"), out ? 6 : 18, out ? "kPKR amount" : "AVAX amount");
+    var limit = positive($("avaxLimit"), 6, "limit price");
+    var receipt;
+    if (out) {
+      await ensureApproval(ADDR.kpkr, ADDR.router, amount, "kPKR");
+      say("Confirm the kPKR batch order in your wallet…");
+      receipt = await sendTx(ADDR.router, SEL.swapAvaxOut + word(1) + word(amount) + word(limit));
+    } else {
+      say("Confirm the AVAX batch order in your wallet…");
+      receipt = await sendTx(ADDR.router, SEL.swapAvaxIn + word(1) + word(limit), amount);
+    }
+    var ticket = ticketFromReceipt(receipt);
+    var what = out ? "kPKR buy order" : "AVAX sell order";
+    if (ticket !== null) {
+      $("ticketId").value = ticket;
+      say(what + " submitted as router ticket #" + ticket + ".");
+    } else {
+      say(what + " submitted. Use the router ticket count to find its ID.");
+    }
+  });
+});
+
+$("claimForBtn").addEventListener("click", function () {
+  run(async function () {
+    var ticket = parseUint($("ticketId").value);
+    if (ticket === null) throw new Error("Enter a valid router ticket ID.");
+    say("Confirm the ticket claim in your wallet…");
+    await sendTx(ADDR.router, SEL.claimFor + word(ticket));
+    say("Ticket #" + ticket + " claimed. kPKR and any AVAX refund went to the ticket owner.");
+  });
+});
+
+$("settleBtn").addEventListener("click", function () {
+  run(async function () {
+    var left = batchLeft();
+    if (left === null) throw new Error("The batch countdown is not available.");
+    if (left > 0) throw new Error("The current epoch has not ended yet.");
+    say("Confirm batch settlement in your wallet…");
+    await sendTx(ADDR.batchFx, SEL.settle + word(1));
+    say("Market 1 settled. The next epoch is open and claims are enabled.");
+  });
+});
+
+$("claimBatchBtn").addEventListener("click", function () {
+  run(async function () {
+    var epoch = parseUint($("claimEpoch").value);
+    var order = parseUint($("claimOrder").value);
+    if (epoch === null) throw new Error("Enter a valid epoch.");
+    if (order === null) throw new Error("Enter a valid order ID.");
+    say("Confirm the batch claim in your wallet…");
+    await sendTx(ADDR.batchFx, SEL.claim + word(1) + word(epoch) + word(order));
+    say("Batch order " + order + " in epoch " + epoch + " claimed.");
+  });
+});
+
+$("drawBtn").addEventListener("click", function () {
+  run(async function () {
+    var amount = positive($("drawAmount"), 6, "draw amount");
+    say("Confirm the advance draw in your wallet…");
+    await sendTx(ADDR.advancePool, SEL.drawAdvance + word(amount));
+    say("Advance drawn. The fee was withheld and the net kPKR was sent to your wallet.");
+  });
+});
+
+$("repayBtn").addEventListener("click", function () {
+  run(async function () {
+    var amount = positive($("repayAmount"), 6, "repayment amount");
+    await ensureApproval(ADDR.kpkr, ADDR.advancePool, amount, "kPKR");
+    say("Confirm the repayment in your wallet…");
+    await sendTx(ADDR.advancePool, SEL.repay + word(amount));
+    say("Repayment confirmed. Any excess over the outstanding balance was not pulled.");
+  });
+});
+
+setInterval(function () {
+  if (!S.batch) return;
+  renderBatch();
+  renderControls();
+}, 1000);
+
+(async function init() {
+  bindProvider();
+  renderAll();
+  say(deployed ? "Ready. Reads use the Fuji RPC." : "Contracts are not deployed on this build. Reads and writes are disabled.");
+  try {
+    if (provider) {
+      var accounts = await walletRequest("eth_accounts", []);
+      account = accounts && accounts[0] ? accounts[0] : null;
+      chainId = await walletRequest("eth_chainId", []);
+    }
+    await refresh();
+  } catch (e) {
+    say(errorText(e), true);
+  }
+})();
+</script>
+</body>
+</html>

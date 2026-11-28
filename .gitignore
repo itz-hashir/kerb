@@ -1,0 +1,8 @@
+out/
+cache/
+.env
+broadcast/
+.superpowers/
+site/.vercel/
+*.log
+node_modules/

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerb wallet has moved</title>
+  <meta http-equiv="refresh" content="0; url=app/">
+  <link rel="canonical" href="app/">
+  <script>
+    (function () {
+      var map = { 'peg-title': 'swap.html', 'avax-title': 'swap.html', 'batch-title': 'auction.html',
+        'pool-title': 'earn.html', 'credit-title': 'credit.html', 'psx-title': 'stocks.html' };
+      var page = map[location.hash.slice(1)] || '';
+      location.replace('app/' + page);
+    })();
+  </script>
+</head>
+<body>
+  <p>The Kerb wallet has moved. <a href="app/">Open the wallet</a>.</p>
+</body>
+</html>

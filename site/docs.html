@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation, Kerb</title>
+  <meta name="description" content="Kerb protocol documentation: kPKR, the PegModule desk, BatchFX auctions, AVAX routing, advances, PSX trackers, on-chain hosting, addresses, and integration examples.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=1795857445">
+  <link rel="stylesheet" href="assets/kerb.css?v=1795857445">
+  <script src="assets/app.js?v=1795857445" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="index.html" aria-label="Kerb home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+        <span class="brand__word">Kerb</span>
+      </a>
+      <nav class="nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="app/">Wallet</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="demo.html">Demo</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn--primary" href="app/">Open the app</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <svg class="menu-open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+          <svg class="menu-close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="page-hero" aria-labelledby="docs-title">
+        <h1 id="docs-title">Documentation for the Kerb settlement stack</h1>
+        <p class="lede">
+          A PKR token, an inventory-backed FX desk, an hourly batch auction, an AVAX router,
+          a lending vault, and tokenized PSX exposure. The contracts are the source of truth;
+          this page explains how the pieces fit and how to call them.
+        </p>
+        <div class="page-hero__meta">
+          <span class="badge badge--accent">Avalanche Fuji</span>
+          <span class="badge">chainId 43113</span>
+          <span class="badge badge--warn">Testnet only</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap docs-shell">
+      <nav class="toc" aria-label="Documentation contents">
+        <p class="toc__title">On this page</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#peg">Peg desk</a></li>
+          <li><a href="#batch">BatchFX auction</a></li>
+          <li><a href="#router">KerbRouter AVAX path</a></li>
+          <li><a href="#advance">AdvancePool</a></li>
+          <li><a href="#psx">PSX tracker</a></li>
+          <li><a href="#onchain">On-chain site</a></li>
+          <li><a href="#addresses">Contract addresses</a></li>
+          <li><a href="#examples">Integration examples</a></li>
+          <li><a href="#risks">Risks and limits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <div class="docs-main">
+        <section class="doc-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>
+            Kerb is a Pakistani-PKR settlement system on Avalanche Fuji. Its unit of account
+            is <span id="kpkr"><strong>kPKR</strong></span>, a 6-decimal ERC-20 whose supply can
+            rise only while total supply stays at or below the attested
+            <code>reserveCap()</code>. Minting and burning are restricted to the
+            <code>MINTER</code> role; transfers can be paused, while mint and burn remain open.
+          </p>
+          <p>
+            The system separates four jobs. PegModule makes an instant USDT↔kPKR market from its
+            own inventory and never mints. BatchFX collects orders into one-hour epochs and clears
+            each market at a single price. KerbRouter trades native AVAX both ways through the
+            WAVAX/kPKR market: wrap and sell AVAX for kPKR, or spend kPKR to buy WAVAX and unwrap
+            it on claim. AdvancePool lends kPKR against attested freelancer credit lines, while
+            PsxTracker models a custodied PSX share as an 18-decimal token.
+          </p>
+          <div class="callout">
+            <strong>Read this on the testnet.</strong> Fuji deployments use mock USDT and an
+            owner-pushed USD/PKR oracle. No real deposit, custody, securities, or payment
+            relationship is created. Zero addresses in the browser configuration mean the
+            contracts are not deployed on that build; reads and writes for those entries are
+            unavailable.
+          </div>
+          <p>
+            All token amounts are integer base units. kPKR and USDT use 6 decimals; WAVAX, AVAX,
+            and the PSX tracker use 18. A displayed “276.42” PKR per USD is therefore
+            <code>27642000000</code> at the oracle's 8 decimals.
+          </p>
+        </section>
+
+        <section class="doc-section" id="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Architecture</h2>
+          <p>
+            Tokens and accounting stay on-chain; price attestation, credit limits, custody
+            reserves, and administrator actions depend on trusted off-chain inputs. That boundary
+            is deliberate and appears again in the risks section.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Contract</th>
+                  <th scope="col">Responsibility</th>
+                  <th scope="col">Key surface</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>kPKR</strong></td>
+                  <td>6-decimal PKR token with an attested reserve ceiling.</td>
+                  <td><code>reserveCap</code>, <code>mint</code>, <code>burn</code>, <code>paused</code></td>
+                </tr>
+                <tr>
+                  <td><strong>PkrOracle</strong></td>
+                  <td>Push price for PKR per USD at 8 decimals, with staleness and step breakers.</td>
+                  <td><code>price</code>, <code>latest</code>, <code>maxStalePeriod</code></td>
+                </tr>
+                <tr>
+                  <td><strong>PegModule</strong></td>
+                  <td>Instant USDT/kPKR exchange from funded inventory; no issuance.</td>
+                  <td><code>sellUsdt</code>, <code>buyUsdt</code>, <code>inventory</code></td>
+                </tr>
+                <tr>
+                  <td><strong>BatchFX</strong></td>
+                  <td>Uniform-price limit-order auctions with pro-rata fills and a 10 bps fee.</td>
+                  <td><code>submitOrder</code>, <code>settle</code>, <code>claim</code></td>
+                </tr>
+                <tr>
+                  <td><strong>KerbRouter</strong></td>
+                  <td>Routes native AVAX both ways through BatchFX's WAVAX market and forwards claims.</td>
+                  <td><code>swapAvaxIn</code>, <code>swapAvaxOut</code>, <code>claimFor</code>, <code>ticketCount</code></td>
+                </tr>
+                <tr>
+                  <td><strong>AdvancePool</strong></td>
+                  <td>ERC4626 kPKR vault for lenders and credit-line advances for freelancers.</td>
+                  <td><code>deposit</code>, <code>drawAdvance</code>, <code>repay</code>, <code>onSettle</code></td>
+                </tr>
+                <tr>
+                  <td><strong>PsxTracker</strong></td>
+                  <td>18-decimal tracker with AP-gated issuance and multiplier-based dividends.</td>
+                  <td><code>mint</code>, <code>redeem</code>, <code>multiplier</code></td>
+                </tr>
+                <tr>
+                  <td><strong>KerbSite</strong></td>
+                  <td>Optional on-chain HTML host built from SSTORE2 chunks.</td>
+                  <td><code>html</code>, <code>addChunk</code>, <code>chunkCount</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">
+            The Fuji deploy script creates three BatchFX markets: 0 for USDT/kPKR, 1 for
+            WAVAX/kPKR, and 2 for the PSX tracker/kPKR. Token order matters: the first token is
+            tokenA and the second is tokenB.
+          </p>
+        </section>
+
+        <section class="doc-section" id="peg" aria-labelledby="peg-title">
+          <h2 id="peg-title">Peg desk</h2>
+          <p>
+            PegModule is an inventory desk, not an issuer. <code>sellUsdt(usdtIn, to)</code> pulls
+            USDT and pays kPKR from the desk's balance. <code>buyUsdt(kpkrIn, to)</code> pulls
+            kPKR and pays USDT from its balance. Approve PegModule on the input token first. A
+            swap reverts if the required output exceeds the desk's inventory.
+          </p>
+          <div class="code-block"><pre><code><span class="c"># Both tokens have 6 decimals; price has 8 decimals.</span>
+sell: gross = usdtIn * price / 1e8
+      out   = gross - gross * tin / 10_000
+
+buy:  gross = kpkrIn * 1e8 / price
+      out   = gross - gross * tout / 10_000</code></pre></div>
+          <p>
+            <code>tin()</code> and <code>tout()</code> are basis-point spreads set by the owner,
+            each capped at 500 bps (5%). The two divisions floor. Fees are retained in kind: USDT
+            from the sell-USDT direction and kPKR from the buy-USDT direction. The owner can
+            withdraw only the accounted surplus with <code>skim</code>, not the quoting inventory.
+          </p>
+          <p>
+            <code>inventory()</code> returns <code>(kpkrBalance, usdtBalance)</code>. These
+            balances are the hard limit on instant size; there is no AMM curve and no minting
+            backstop behind the desk.
+          </p>
+          <div class="callout" id="peg-defense">
+            <strong>Peg defense.</strong> Supply cannot be inflated through the desk because it
+            never mints. Oracle reads fail closed when the price is stale, and a swap cannot pay
+            more than the inventory actually held. The trade-off is capacity: a large swap waits
+            for inventory or uses BatchFX.
+          </div>
+          <p>
+            <code>sellUsdt</code> requires <code>allowance(user, PegModule) &gt;= usdtIn</code>;
+            <code>buyUsdt</code> requires the same allowance on kPKR. Use
+            <code>Kerb.quote.sellUsdt</code> or <code>Kerb.quote.buyUsdt</code> with the current
+            8-decimal price and bps settings to preview the result.
+          </p>
+        </section>
+
+        <section class="doc-section" id="batch" aria-labelledby="batch-title">
+          <h2 id="batch-title">BatchFX uniform-price auction</h2>
+          <p>
+            BatchFX runs one order book per market and one epoch at a time. The Fuji deployment
+            sets a one-hour <code>epochDuration</code>. Orders can be submitted only before the
+            epoch ends. At most 128 live orders fit in an epoch.
+          </p>
+          <h3>Markets and prices</h3>
+          <p>
+            A price is a wad: tokenB base units per <code>1e18</code> tokenA base units. This is
+            not the same as “tokenB per whole tokenA” when the two tokens have different
+            decimals. Market 0 is USDT/kPKR, market 1 is WAVAX/kPKR, and market 2 is the PSX
+            tracker/kPKR.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Side</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Pays</th>
+                  <th scope="col">Receives</th>
+                  <th scope="col">Limit rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>BuyA</code></td>
+                  <td>0</td>
+                  <td>tokenB, amount is in tokenB units</td>
+                  <td>tokenA</td>
+                  <td>Accepts clearing price at or below the limit.</td>
+                </tr>
+                <tr>
+                  <td><code>SellA</code></td>
+                  <td>1</td>
+                  <td>tokenA, amount is in tokenA units</td>
+                  <td>tokenB</td>
+                  <td>Accepts clearing price at or above the limit.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <code>submitOrder(marketId, side, amountIn, limitPrice)</code> pulls the input token,
+            so approve BatchFX first. It returns an <code>orderId</code> valid inside the current
+            epoch.
+          </p>
+          <h3>Epochs and clearing</h3>
+          <p>
+            Each submitted limit price is a candidate. For every candidate, the contract sums
+            willing tokenA supply and willing tokenA demand, then selects the candidate with the
+            greatest matched volume. Both sides are pro-rated to that volume. An uncrossed book
+            settles with a zero clearing price and zero fills; orders can still claim their
+            refunds. Settlement opens the next epoch at the settlement timestamp rather than a
+            fixed wall-clock boundary.
+          </p>
+          <p>
+            <code>settle(marketId)</code> is permissionless after the epoch ends.
+            <code>currentEpoch(marketId)</code>, <code>timeToSettle(marketId)</code>, and
+            <code>orderCount(marketId, epoch)</code> expose the auction state.
+          </p>
+          <h3>Claims and fee</h3>
+          <p>
+            After settlement, the order owner calls
+            <code>claim(marketId, epoch, orderId)</code>. The claim pays the filled output minus
+            <code>FEE_BPS = 10</code> (0.10%) and refunds any unfilled input. Unfilled orders
+            receive their committed input back; the fee applies only to output actually filled.
+          </p>
+          <p>
+            When a claim has a non-zero output, BatchFX approves the configured
+            <code>IAdvanceHook</code> for that output and calls
+            <code>onSettle(orderOwner, outputToken, netOutput)</code>. The hook may pull kPKR to
+            repay an open freelancer advance, and the rest goes to the trader. A failing hook is
+            caught and takes nothing, so it cannot block a claim.
+          </p>
+          <div class="callout">
+            The hook honors kPKR only. On the WAVAX market a seller receives kPKR, which can repay
+            an advance; a buyer receiving WAVAX does not trigger a kPKR repayment.
+          </div>
+        </section>
+
+        <section class="doc-section" id="router" aria-labelledby="router-title">
+          <h2 id="router-title">KerbRouter AVAX path</h2>
+          <p>
+            BatchFX pulls the input token from the order owner. Native AVAX is not an ERC-20,
+            so KerbRouter becomes the owner and records a ticket for the user. On market 1,
+            where tokenA is WAVAX and tokenB is kPKR, the router supports both directions.
+          </p>
+          <p>
+            <code>swapAvaxIn(marketId, limitPrice)</code> is payable: it wraps
+            <code>msg.value</code> into WAVAX and submits a <code>SellA</code> order. The user
+            ends up selling AVAX for kPKR. <code>swapAvaxOut(marketId, amountIn, limitPrice)</code>
+            (<code>0x483766b6</code>) pulls tokenB (kPKR on market 1) from the caller, so approve
+            the router first, and submits a <code>BuyA</code> order. The user ends up buying
+            WAVAX with kPKR. Both functions return a <code>ticketId</code>.
+          </p>
+          <ol>
+            <li>Use market 1. Its tokenA is WAVAX and its tokenB is kPKR.</li>
+            <li>For AVAX in, call swapAvaxIn with AVAX value. For kPKR in, approve kPKR to the router and call swapAvaxOut.</li>
+            <li>The router places the order and records user, market, epoch, order id, and the <code>buy</code> side.</li>
+            <li>Anyone calls <code>settle(1)</code> on BatchFX after the epoch, then <code>claimFor(ticketId)</code>.</li>
+          </ol>
+          <p>
+            <code>claimFor</code> settles the router-owned order and pays the recorded user. A
+            <code>buy=true</code> ticket receives its WAVAX output as native AVAX and gets
+            unfilled kPKR back as kPKR. A <code>buy=false</code> ticket receives kPKR output and
+            gets unfilled WAVAX back as native AVAX. Any WAVAX on either leg is unwrapped; other
+            tokens are forwarded as ERC-20. The call is permissionless because it cannot redirect
+            funds, and <code>ClaimedFor</code> reports the actual refund amount. The BatchFX epoch
+            must already be settled. <code>ticketCount()</code> returns the number of tickets;
+            <code>ticket(id)</code> returns the stored record, including <code>buy</code>.
+            <code>AvaxOrderSubmitted</code> includes the same boolean as its trailing argument.
+          </p>
+        </section>
+
+        <section class="doc-section" id="advance" aria-labelledby="advance-title">
+          <h2 id="advance-title">AdvancePool for lenders and freelancers</h2>
+          <p>
+            AdvancePool is an ERC4626 vault over kPKR. Its share token is <code>kADV</code> with
+            6 decimals. Lenders approve kPKR, call <code>deposit(assets, receiver)</code>, and
+            receive shares. They exit with <code>redeem(shares, receiver, owner)</code> or
+            <code>withdraw</code>, subject to idle liquidity.
+          </p>
+          <h3>Lender accounting</h3>
+          <p>
+            <code>totalAssets()</code> equals idle kPKR plus the face value of outstanding
+            advances. A draw withholds a flat fee, transfers only the net amount, and books the
+            gross receivable. The withheld fee therefore lifts the vault's asset value at draw
+            time. Receivables cannot be withdrawn before borrowers repay, so
+            <code>maxWithdraw</code> and <code>maxRedeem</code> cap exits at current idle
+            liquidity. <code>totalOutstanding()</code> and <code>idleLiquidity()</code> expose the
+            split.
+          </p>
+          <h3>Freelancer credit</h3>
+          <p>
+            The owner or <code>UPDATER</code> attests <code>creditLine(user)</code> off-chain and
+            records it with <code>setCreditLine</code>. A freelancer can draw while
+            <code>outstanding + amount &lt;= creditLine</code>. <code>availableCredit(user)</code>
+            is the remaining headroom.
+          </p>
+          <p>
+            <code>drawAdvance(amount)</code> treats <code>amount</code> as the gross debt.
+            <code>feeBps</code> is withheld and the net is transferred. The fee is capped at
+            <code>MAX_FEE_BPS = 1_000</code> (10%), though the live value is set by the owner.
+            <code>repay(amount)</code> pulls up to the outstanding debt, so approve kPKR to the
+            pool first; overpayment is capped, not reverted.
+          </p>
+          <p>
+            The BatchFX hook calls <code>onSettle(user, token, amount)</code>. Only the configured
+            <code>hookCaller</code> may call it, and only kPKR is honored. It pulls
+            <code>min(outstanding, amount, allowance)</code> and reduces the advance. That makes
+            converting a payout to kPKR through BatchFX an automatic repayment path when the
+            freelancer has an outstanding balance.
+          </p>
+        </section>
+
+        <section class="doc-section" id="psx" aria-labelledby="psx-title">
+          <h2 id="psx-title">PSX tracker</h2>
+          <p>
+            PsxTracker is an 18-decimal ERC-20 representing one custodied Pakistan Stock Exchange
+            share. The Fuji deployment creates <code>xOGDC</code>. Ordinary transfers are open.
+            Primary mint and redeem are restricted to addresses holding the <code>AP</code> role,
+            the on-chain KYC/whitelist gate.
+          </p>
+          <h3>Multiplier dividends</h3>
+          <p>
+            Balances use a value-accrual multiplier. Internal accounting stays in raw shares;
+            <code>balanceOf</code> and <code>totalSupply</code> report display units:
+          </p>
+          <div class="code-block"><pre><code>display = raw * multiplier / 1e18
+
+<span class="c"># Initially:</span>
+multiplier = 1e18
+<span class="c"># A 200 bps dividend raises it by 2% of its current value.</span></code></pre></div>
+          <p>
+            <code>distributeDividend(bps)</code> accepts 1 to 10,000 bps, raises the multiplier,
+            and checks that the resulting display supply remains covered by
+            <code>attestedReserve</code>. Reserves are attested by the owner or <code>UPDATER</code>
+            in display units. <code>multiplier()</code> reports the 1e18-scaled factor;
+            <code>rawBalanceOf</code>, <code>rawTotalSupply</code>, <code>toRawShares</code>, and
+            <code>toDisplayAmount</code> expose the conversion.
+          </p>
+          <h3>Restricted mint and redeem</h3>
+          <p>
+            <code>mint(to, shares)</code> is AP-only and reverts if display supply would exceed
+            the attested reserve. <code>redeem(from, shares)</code> is also AP-only; the AP burns
+            a holder's shares and releases the custodied underlying off-chain. Display-to-raw
+            conversions round down, while raw-unit conservation remains exact. The inherited
+            ERC-20 <code>Transfer</code> and <code>Approval</code> events report raw units, so
+            indexers should read <code>balanceOf</code> and <code>totalSupply</code> for display
+            amounts.
+          </p>
+        </section>
+
+        <section class="doc-section" id="onchain" aria-labelledby="onchain-title">
+          <h2 id="onchain-title">On-chain site <span class="badge">Optional</span></h2>
+          <p>
+            KerbSite is an optional, advanced hosting path. The hosted site in this repository is
+            the default interface. KerbSite stores a complete HTML document as SSTORE2 data
+            chunks and returns it from <code>html()</code>, following the ERC-8244 entry point.
+          </p>
+          <p>
+            <code>addChunk(bytes)</code> appends, <code>setChunk(index, bytes)</code> replaces, and
+            <code>clearChunks()</code> drops every pointer. All three are owner-only.
+            <code>chunkCount()</code> and <code>chunkAt(index)</code> inspect the layout.
+            <code>html()</code> concatenates the chunks in insertion order and returns an empty
+            string when none exist.
+          </p>
+          <p>
+            One chunk may hold at most <code>MAX_CHUNK_SIZE = 24_575</code> bytes: the 24,576-byte
+            contract code cap minus SSTORE2's STOP byte. On Fuji, the source recommends chunks of
+            roughly 8,000 to 12,000 bytes for deploy scripts. A replacement chunk deploys new code;
+            the old data contract is orphaned rather than destroyed.
+          </p>
+        </section>
+
+        <section class="doc-section" id="addresses" aria-labelledby="addresses-title">
+          <h2 id="addresses-title">Contract addresses</h2>
+          <p>
+            These entries read <code>Kerb.config.ADDR</code> from <code>assets/app.js</code> at
+            runtime. Copy and Snowtrace actions are enabled only for a non-zero configured
+            address. The values below are shortened for display; the copy button uses the full
+            address.
+          </p>
+          <p class="callout" id="address-status" role="status" aria-live="polite">
+            Address values are read from the shared Kerb configuration. Zero addresses are not
+            deployed on this build.
+          </p>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>kPKR</h3>
+              <span class="badge badge--accent">PKR token</span>
+            </div>
+            <div class="contract-block__body">
+              <p>6-decimal ERC-20. Minting is capped by the attested reserve ceiling.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="kpkr">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="kpkr" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="kpkr" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>MockUSDT</h3>
+              <span class="badge">Test asset</span>
+            </div>
+            <div class="contract-block__body">
+              <p>6-decimal Fuji test dollar used by the peg desk and market 0.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="usdt">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="usdt" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="usdt" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>PkrOracle</h3>
+              <span class="badge badge--warn">Attested feed</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Owner-pushed USD/PKR price with 8 decimals and two breakers.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="oracle">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="oracle" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="oracle" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>PegModule</h3>
+              <span class="badge">Instant FX</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Inventory-only USDT↔kPKR desk. It never mints kPKR.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="pegModule">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="pegModule" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="pegModule" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>BatchFX</h3>
+              <span class="badge">Auction</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Uniform-price epochs for markets 0, 1, and 2.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="batchFx">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="batchFx" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="batchFx" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>KerbRouter</h3>
+              <span class="badge">AVAX routing</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Routes AVAX and kPKR through market 1 and holds batch tickets for its users.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="router">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="router" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="router" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>AdvancePool</h3>
+              <span class="badge">kPKR vault</span>
+            </div>
+            <div class="contract-block__body">
+              <p>ERC4626 lender vault and freelancer credit-line manager.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="advancePool">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="advancePool" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="advancePool" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>PsxTracker</h3>
+              <span class="badge">xOGDC</span>
+            </div>
+            <div class="contract-block__body">
+              <p>18-decimal tokenized PSX share with AP-gated primary mint and redeem.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="psxTracker">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="psxTracker" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="psxTracker" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>KerbSite</h3>
+              <span class="badge">Optional host</span>
+            </div>
+            <div class="contract-block__body">
+              <p>On-chain HTML chunks. The hosted site is the default interface.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="kerbSite">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="kerbSite" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="kerbSite" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>KerbPool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>The original PKR and dollars pool. Anyone can add to it or swap through it.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="kerbPool">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="kerbPool" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="kerbPool" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>AVAX and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Swap AVAX for PKR and back, or add to the pool. Used through the AVAX router.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolAvax">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolAvax" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolAvax" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>AVAX router</h3>
+              <span class="badge">Helper</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Wraps and unwraps AVAX for you so the pool can be used with plain AVAX in one transaction.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="avaxRouter">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="avaxRouter" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="avaxRouter" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>Gold and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Each gold token stands for one troy ounce held in custody.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolGold">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolGold" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolGold" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>Silver and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Each silver token stands for one troy ounce held in custody.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolSilver">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolSilver" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolSilver" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>Platinum and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Each platinum token stands for one troy ounce held in custody.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolPlatinum">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolPlatinum" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolPlatinum" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>OGDC and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Swap the OGDC share tracker for PKR, or add to the pool.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolOGDC">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolOGDC" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolOGDC" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>HUBC and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Swap the HUBC share tracker for PKR, or add to the pool.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolHUBC">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolHUBC" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolHUBC" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>LUCK and PKR pool</h3>
+              <span class="badge">Open pool</span>
+            </div>
+            <div class="contract-block__body">
+              <p>Swap the LUCK share tracker for PKR, or add to the pool.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="poolLUCK">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="poolLUCK" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="poolLUCK" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contract-block">
+            <div class="contract-block__head">
+              <h3>Stock price feed</h3>
+              <span class="badge">Price feed</span>
+            </div>
+            <div class="contract-block__body">
+              <p>The latest OGDC closing price, posted each trading day from the Pakistan Stock Exchange page.</p>
+              <div class="flex flex-between flex-wrap gap-12">
+                <code data-addr="psxFeed">not deployed</code>
+                <div class="btn-row">
+                  <button class="btn btn--quiet btn--sm" type="button" data-copy-contract="psxFeed" disabled>Copy</button>
+                  <a class="btn btn--quiet btn--sm" data-explorer="psxFeed" aria-disabled="true">Snowtrace</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="doc-section" id="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">Integration examples</h2>
+          <p>
+            The commands use <code>cast</code> and environment variables for deployed addresses.
+            Set <code>FUJI_RPC</code>, <code>KPKR</code>, <code>USDT</code>, <code>ORACLE</code>,
+            <code>PEG</code>, <code>BATCH</code>, <code>ROUTER</code>, <code>POOL</code>,
+            <code>PSX</code>, <code>USER</code>, and <code>PRIVATE_KEY</code> in your own shell.
+            Nothing below contains a live deployment address.
+          </p>
+          <h3>Read state with cast call</h3>
+          <div class="code-block"><pre><code>export FUJI_RPC="https://api.avax-test.network/ext/bc/C/rpc"
+
+cast call "$KPKR"   "reserveCap()(uint256)"                 --rpc-url "$FUJI_RPC"
+cast call "$ORACLE" "latest()(uint256,uint256)"             --rpc-url "$FUJI_RPC"
+cast call "$PEG"    "tin()(uint256)"                        --rpc-url "$FUJI_RPC"
+cast call "$PEG"    "tout()(uint256)"                       --rpc-url "$FUJI_RPC"
+cast call "$PEG"    "inventory()(uint256,uint256)"          --rpc-url "$FUJI_RPC"
+cast call "$BATCH"  "currentEpoch(uint256)(uint256)" 1      --rpc-url "$FUJI_RPC"
+cast call "$BATCH"  "timeToSettle(uint256)(uint256)" 1      --rpc-url "$FUJI_RPC"
+cast call "$POOL"   "availableCredit(address)(uint256)" "$USER" --rpc-url "$FUJI_RPC"
+cast call "$PSX"    "multiplier()(uint256)"                 --rpc-url "$FUJI_RPC"</code></pre></div>
+          <p class="hint">
+            The integer results are base units; divide by the token's
+            10<sup>decimals</sup> for display.
+          </p>
+
+          <h3>Approve and swap on the peg desk</h3>
+          <div class="code-block"><pre><code><span class="c"># 10.000000 USDT, then a peg-desk sale.</span>
+AMOUNT=10000000
+cast send "$USDT" "approve(address,uint256)" "$PEG" "$AMOUNT" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+cast send "$PEG" "sellUsdt(uint256,address)" "$AMOUNT" "$USER" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"</code></pre></div>
+          <p>
+            For <code>buyUsdt</code>, approve kPKR to <code>$PEG</code> and call
+            <code>buyUsdt(uint256,address)</code> with the gross kPKR amount. The recipient can be
+            any non-zero address.
+          </p>
+
+          <h3>Submit, settle, and claim a BatchFX order</h3>
+          <div class="code-block"><pre><code><span class="c"># Market 0 is USDT/kPKR. SellA pays USDT and receives kPKR.</span>
+<span class="c"># Limit example: 276.42 kPKR per USDT as a wad.</span>
+AMOUNT=10000000
+LIMIT=276420000000000000000
+cast send "$USDT" "approve(address,uint256)" "$BATCH" "$AMOUNT" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+cast send "$BATCH" "submitOrder(uint256,uint8,uint256,uint256)" 0 1 "$AMOUNT" "$LIMIT" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+
+<span class="c"># After the epoch ends, settlement is permissionless.</span>
+cast send "$BATCH" "settle(uint256)" 0 \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+<span class="c"># EPOCH and ORDER_ID are the values recorded for your submission.</span>
+cast send "$BATCH" "claim(uint256,uint256,uint256)" 0 "$EPOCH" "$ORDER_ID" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"</code></pre></div>
+          <p>
+            The limit above is an example derived from the Fuji seed price, not a guarantee. The
+            sell side accepts at or above its limit. Use the current oracle value or a worse
+            limit for your direction. The returned order belongs to the current epoch; read the
+            <code>OrderSubmitted</code> event or <code>orderCount</code> to recover the id.
+          </p>
+
+          <h3>Route AVAX through market 1 in either direction</h3>
+          <div class="code-block"><pre><code><span class="c"># AVAX -> kPKR: wrap and sell WAVAX. WAD_LIMIT is a price in wad.</span>
+cast send "$ROUTER" "swapAvaxIn(uint256,uint256)" 1 "$WAD_LIMIT" \
+  --value 1ether --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+
+<span class="c"># kPKR -> AVAX: approve the router, then submit a BuyA order.</span>
+KPKR_IN=100000000
+cast send "$KPKR" "approve(address,uint256)" "$ROUTER" "$KPKR_IN" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+cast send "$ROUTER" "swapAvaxOut(uint256,uint256,uint256)" 1 "$KPKR_IN" "$WAD_LIMIT" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"
+
+<span class="c"># After settle(1), anyone can forward either ticket to its owner.</span>
+cast send "$ROUTER" "claimFor(uint256)" "$TICKET_ID" \
+  --private-key "$PRIVATE_KEY" --rpc-url "$FUJI_RPC"</code></pre></div>
+          <p>
+            A swapAvaxOut ticket receives native AVAX on claim and has any unfilled kPKR
+            refunded. A swapAvaxIn ticket receives kPKR and has any unfilled WAVAX unwrapped to
+            native AVAX. Both tickets retain an explicit <code>buy</code> side, and the
+            <code>AvaxOrderSubmitted</code> event ends with that boolean.
+          </p>
+
+          <h3>Read through the shared JS module</h3>
+          <div class="code-block"><pre><code><span class="c">// app.js has already set window.Kerb on this page.</span>
+const { ADDR, chain, isConfigured } = Kerb.config;
+
+if (!isConfigured(ADDR.oracle)) {
+  throw new Error("PkrOracle is not deployed on this build");
+}
+
+const call = Kerb.calldata.oraclePrice(ADDR.oracle);
+const returnData = await Kerb.ethCall(call.to, call.data); <span class="c">// eth_call</span>
+const price8 = Kerb.hexToBigInt(returnData);
+const pkrPerUsd = Kerb.fmt.units(price8, 8, 2);
+
+console.log({ chain: chain.name, pkrPerUsd });
+// pkrPerUsd is a display string; price8 is the raw 8-decimal BigInt.</code></pre></div>
+          <p>
+            <code>Kerb.calldata</code> provides hand-built descriptors for reads and writes,
+            including <code>submitOrder</code>, <code>claim</code>, <code>drawAdvance</code>, and
+            <code>swapAvaxIn</code>. <code>Kerb.readUint(to, data)</code> is the shorter call when
+            the return value is one unsigned integer. <code>Kerb.send(tx)</code> requires a
+            connected wallet.
+          </p>
+        </section>
+
+        <section class="doc-section" id="risks" aria-labelledby="risks-title">
+          <h2 id="risks-title">Risks and limits</h2>
+          <div class="callout">
+            <strong>Testnet only.</strong> Fuji contracts, mock USDT, sample PSX exposure, and
+            seeded prices are for development. Do not treat balances, returns, or collateral as
+            real-world assets or promises.
+          </div>
+          <h3>Oracle staleness and trust</h3>
+          <p>
+            PkrOracle is a push feed, not a decentralized production price feed. Its deploy
+            defaults are a one-day staleness window and a 500 bps per-update step breaker; the
+            owner can change both. <code>price()</code> reverts when unset or stale, which makes
+            state-changing flows fail closed. <code>latest()</code> never reverts, so UIs must
+            compare <code>updatedAt</code> with <code>maxStalePeriod</code> themselves. A
+            compromised updater remains a trust assumption within the breaker limits.
+          </p>
+          <h3>Inventory and liquidity limits</h3>
+          <p>
+            PegModule pays only from funded balances. Large orders can revert for insufficient
+            kPKR or USDT inventory, and no mint function can rescue the trade. AdvancePool exits
+            are capped by idle kPKR; outstanding receivables do not become liquid just because a
+            lender wants out. BatchFX orders may not fill, the book accepts at most 128 orders per
+            epoch, and settlement must happen before anyone can claim. A delayed settlement also
+            delays the next epoch because it starts at settlement time.
+          </p>
+          <h3>Role and attestation risk</h3>
+          <p>
+            The owner administers fees, markets, hooks, reserve caps, and tracker reserves.
+            <code>MINTER</code>, <code>UPDATER</code>, <code>PAUSER</code>, and <code>AP</code>
+            roles control issuance, attestations, transfer pause, and primary PSX mint/redeem.
+            Credit lines and PSX custody are off-chain claims represented on-chain; the contract
+            does not verify a freelancer's invoice or a custodian's shares by itself.
+          </p>
+          <h3>Interface and integration risk</h3>
+          <p>
+            Zero addresses leave the UI in a read-only, not-deployed state. Price and fee reads
+            can change between quote and transaction. Use explicit limits, check chainId 43113,
+            and verify each deployed address independently. The on-chain site path is optional and
+            adds deployment/update costs; the hosted site is not automatically mirrored on-chain.
+          </p>
+        </section>
+
+        <section class="doc-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <div class="faq">
+            <details>
+              <summary>Does PegModule mint kPKR when I sell USDT?</summary>
+              <div>
+                <p>
+                  No. It transfers kPKR that it already holds. Total supply is unchanged, and the
+                  swap reverts if the desk lacks enough kPKR to pay the quoted output.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Why can't native AVAX be submitted directly to BatchFX?</summary>
+              <div>
+                <p>
+                  BatchFX collects ERC-20 tokenA from the order owner. KerbRouter wraps AVAX
+                  into WAVAX for a SellA order. In the other direction it pulls kPKR (tokenB),
+                  approves BatchFX, and submits a BuyA order. The router owns either order and
+                  records a ticket for the user, who later claims through the router.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Who can settle an epoch or forward an AVAX ticket?</summary>
+              <div>
+                <p>
+                  Anyone. <code>settle</code> is permissionless once the epoch ends.
+                  <code>claimFor</code> is permissionless for either ticket direction because it
+                  always pays the recorded user. A normal BatchFX <code>claim</code> can be called only by that
+                  order's owner.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>When does the 10 bps fee apply?</summary>
+              <div>
+                <p>
+                  Only to a filled BatchFX output at claim time. <code>FEE_BPS</code> is 10, so
+                  the retained fee is 0.10% of the gross output. Unfilled input is refunded
+                  without that output fee.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can an advance repay automatically?</summary>
+              <div>
+                <p>
+                  Yes, when a BatchFX claim delivers kPKR to a borrower with outstanding debt and
+                  AdvancePool is configured as the hook caller. The pool pulls up to the debt and
+                  the claim's kPKR output; the rest goes to the borrower. Manual
+                  <code>repay</code> remains available.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Why do the contracts show “not deployed”?</summary>
+              <div>
+                <p>
+                  The shared configuration still has a zero address for that key. The page remains
+                  readable, but copy, Snowtrace, and writes for that contract are disabled. A
+                  configured non-zero address enables those actions at runtime.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Is this a production stablecoin or a security offering?</summary>
+              <div>
+                <p>
+                  No. The system is testnet software. The kPKR reserve cap, PSX custody, and
+                  attested credit lines are administrative models, and the sample tracker is not
+                  an offer of securities, deposits, or investment advice.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function wireDocsAddresses() {
+        var Kerb = window.Kerb;
+        if (!Kerb) return;
+
+        var status = document.getElementById("address-status");
+        var live = 0;
+        var total = 0;
+
+        Object.keys(Kerb.config.ADDR).forEach(function (key) {
+          total += 1;
+          var address = Kerb.config.ADDR[key];
+          if (!Kerb.config.isConfigured(address)) return;
+
+          live += 1;
+          var button = document.querySelector('[data-copy-contract="' + key + '"]');
+          var link = document.querySelector('[data-explorer="' + key + '"]');
+
+          if (button) {
+            button.disabled = false;
+            button.setAttribute("data-copy", address);
+            button.setAttribute("aria-label", "Copy " + key + " contract address");
+          }
+          if (link) {
+            link.href = Kerb.config.chain.explorer + "/address/" + address;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.removeAttribute("aria-disabled");
+          }
+        });
+
+        if (status) {
+          status.textContent = live === 0
+            ? "Contracts not deployed on this build. Copy and Snowtrace actions are unavailable."
+            : live + " of " + total + " addresses configured on " + Kerb.config.chain.name +
+              ". Unconfigured entries remain unavailable.";
+        }
+      }
+
+      if (window.Kerb) {
+        wireDocsAddresses();
+      } else {
+        document.addEventListener("DOMContentLoaded", wireDocsAddresses);
+      }
+    })();
+  </script>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="Kerb home">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+            <span class="brand__word">Kerb</span>
+          </a>
+          <p>
+            A PKR stablecoin, FX desk, advance pool, and tokenized-equity tracker for
+            Pakistan, built on Avalanche Fuji.
+          </p>
+        
+          <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="app/">Wallet</a></li>
+            <li><a href="demo.html">Interactive demo</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="index.html#system-title">System overview</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Protocol</h4>
+          <ul>
+            <li><a href="docs.html#kpkr">kPKR</a></li>
+            <li><a href="docs.html#peg">PegModule</a></li>
+            <li><a href="docs.html#batch">BatchFX</a></li>
+            <li><a href="docs.html#advance">AdvancePool</a></li>
+            <li><a href="docs.html#psx">PsxTracker</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>
+          Testnet software. Not an offer of securities, deposits, or investment advice.
+          Not affiliated with PSX, Upwork, Fiverr, or Payoneer. Illustrative marks only.
+        </p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, Fuji 43113</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

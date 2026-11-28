@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hourly auction, Kerb</title>
+  <meta name="description" content="Your digital PKR wallet on Avalanche Fuji. Turn dollars or AVAX into PKR, get a better price in the hourly auction, earn a fee, draw a cash advance, or hold Pakistani stock exposure.">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=1795857445">
+  <link rel="stylesheet" href="assets/app.css?v=1795857445">
+  <link rel="stylesheet" href="../assets/kerb.css?v=1795857445">
+  <style>[hidden]{display:none !important;}</style>
+  <script src="../assets/app.js?v=1795857445" defer></script>
+  <script src="assets/app-core.js?v=1795857445" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="../index.html" aria-label="Kerb home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+        <span class="brand__word">Kerb</span>
+      </a>
+      <nav class="nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="../index.html">Overview</a>
+        <a href="index.html" aria-current="page">Wallet</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../demo.html">Demo</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn--primary" href="swap.html">Get PKR</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <svg class="menu-open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+          <svg class="menu-close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero">
+      <div class="wrap app-hero__grid">
+        <div class="app-hero__copy">
+          <a class="app-hero__back" href="index.html">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to wallet
+          </a>
+          <h1>One fair price, once an hour.</h1>
+          <p class="app-hero__lede">Everyone in the round trades at the same settled price, and you set the worst rate you'll accept.</p>
+          <div class="outcome-row" aria-label="What you get">
+            <span class="outcome-chip">One uniform price</span>
+            <span class="outcome-chip">You set your limit</span>
+            <span class="outcome-chip">Refunds the rest</span>
+          </div>
+        </div>
+        <div class="app-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <rect x="34" y="148" width="232" height="18" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+            <path d="M52 157h56v-18h48v18h94" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="82" cy="66" r="38" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M82 43v25l17 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M82 18v7M82 107v7M34 66h7M123 66h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M170 34l31 31-13 13-31-31z" fill="var(--accent)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M184 50l22 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path d="M205 71l17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap app-shell">
+      <noscript>
+        <div class="banner">
+          <div><strong>JavaScript is required.</strong> This wallet reads live chain state and signs
+          transactions in your browser, so it cannot run with scripting off.</div>
+        </div>
+      </noscript>
+
+      <!-- Wallet bar (shared) -->
+      <div class="wallet-bar">
+        <div class="wallet-bar__state">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M2.5 8.5h15M13.5 12.2h1.8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+          <div class="wallet-bar__text">
+            <strong id="wallet-account">No wallet connected</strong>
+            <span id="wallet-network">Your balances load once you connect. Until then you still see live chain numbers.</span>
+          </div>
+        </div>
+        <div class="wallet-bar__actions">
+          <span class="badge" id="addr-badge" hidden>read-only</span>
+          <button class="btn btn--ghost btn--sm" id="switch-fuji" type="button" data-write hidden>Switch to Fuji</button>
+          <button class="btn btn--primary btn--sm" id="connect-wallet" type="button">Connect wallet</button>
+          <button class="btn btn--quiet btn--sm" id="refresh" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="banner" id="banner-network" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l6 11.1H2L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8 6v3.4M8 11.4v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div>
+          <strong id="banner-network-title">Wrong network.</strong>
+          <span id="banner-network-text">Switch your wallet to Avalanche Fuji to send transactions. Reads keep working.</span>
+        </div>
+      </div>
+
+      <div class="banner banner--neutral" id="banner-deploy" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.9v.2" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+        <div><strong>This build has no contracts.</strong> Balances read as unavailable and every action is disabled. Nothing will break.</div>
+      </div>
+
+      <div class="banner" id="banner-stale" hidden>
+        <div><strong>The PKR rate is being refreshed.</strong> Instant swaps at the desk rate pause for a moment while it updates. The hourly auction and the pools keep working.</div>
+      </div>
+
+      <p class="app-status" id="app-status" role="status" aria-live="polite">
+        <span id="app-status-text">Ready. Nothing is sent without your confirmation.</span>
+        <a id="app-status-link" href="#" target="_blank" rel="noopener" hidden>View transaction</a>
+      </p>
+
+      <div class="faucet" id="faucet">
+        <div class="faucet__text">
+          <strong>New here? Get test money first.</strong>
+          <span>This is a test network, so the money is free. You need a little test AVAX for network fees, and some test dollars to swap.</span>
+        </div>
+        <div class="faucet__actions">
+          <button class="btn btn--primary btn--sm" type="button" id="faucet-usdt" data-write>Get 1,000 test dollars</button>
+          <a class="btn btn--ghost btn--sm" href="https://core.app/tools/testnet-faucet/?subnet=c&amp;token=c" target="_blank" rel="noopener">Get test AVAX</a>
+        </div>
+      </div>
+
+      <!-- Balance strip (shared) -->
+      <h2 class="app-h2">What's in your wallet</h2>
+      <div class="balance-grid mb-24" id="balances">
+        <div class="balance">
+          <div class="balance__label">Digital PKR (kPKR)</div>
+          <div class="balance__value num" id="bal-kpkr">…</div>
+          <div class="balance__sub">What you can spend</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Dollars (USDT)</div>
+          <div class="balance__value num" id="bal-usdt">…</div>
+          <div class="balance__sub">Ready to convert</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">AVAX</div>
+          <div class="balance__value num" id="bal-avax">…</div>
+          <div class="balance__sub">For network fees</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Stock tracker (OGDC)</div>
+          <div class="balance__value num" id="bal-xogdc">…</div>
+          <div class="balance__sub">Pakistan equity exposure</div>
+        </div>
+        <div class="balance">
+          <div class="balance__label">Lent PKR</div>
+          <div class="balance__value num" id="bal-shares">…</div>
+          <div class="balance__sub" id="bal-shares-sub">Earning a fee</div>
+        </div>
+      </div>
+
+      <div class="task-grid">
+        <section class="panel" aria-labelledby="batch-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="batch-title">The hourly auction</h2>
+            <span class="badge">One fair price</span>
+          </div>
+          <div class="panel__body stack-16">
+            <div class="field">
+              <label for="batch-market">What you're trading</label>
+              <select id="batch-market">
+                <option value="0" selected>Dollars ↔ PKR</option>
+                <option value="1">AVAX ↔ PKR</option>
+                <option value="2">Stock tracker ↔ PKR</option>
+              </select>
+              <small id="batch-market-note">Everyone trading this pair settles at one fair price.</small>
+            </div>
+
+            <div class="batch-status">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>
+              <span>Round <b class="num" id="batch-epoch">…</b></span>
+              <span><b class="num" id="batch-orders">…</b> orders this round</span>
+              <span id="batch-state">reading</span>
+            </div>
+
+            <div class="batch-tools">
+              <div class="countdown-block">
+                <span class="field-label">Closes in</span>
+                <div class="countdown">
+                  <span class="countdown__time" id="batch-countdown">--:--</span>
+                  <span class="countdown__unit" id="batch-countdown-unit">min : sec</span>
+                </div>
+              </div>
+              <button class="btn btn--ghost" id="batch-settle" type="button" data-write data-contract="batchFx">Close the auction</button>
+            </div>
+            <p class="hint" id="batch-settle-note" data-form-note data-default="Anyone can close the round once the timer hits zero.">Anyone can close the round once the timer hits zero.</p>
+
+            <div class="panel-divider"></div>
+
+            <form id="form-order" class="stack-16" data-contract="batchFx" novalidate>
+              <p class="card-kicker subhead">Place your order</p>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="batch-side">Direction</label>
+                  <select id="batch-side">
+                    <option value="1" selected>Sell: pay in, get PKR</option>
+                    <option value="0">Buy: pay PKR, get it</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="batch-amount">Amount</label>
+                  <div class="amount-field">
+                    <input id="batch-amount" type="text" inputmode="decimal" autocomplete="off" value="100.00">
+                    <button type="button" class="amount-field__max" data-max="batch" data-target="batch-amount">Max</button>
+                    <span class="amount-field__suffix" id="batch-amount-suffix">dollars</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="batch-limit">The worst rate you'll accept</label>
+                <input id="batch-limit" type="text" inputmode="decimal" autocomplete="off" value="276.42">
+                <small class="mono" id="batch-limit-wad"></small>
+              </div>
+
+              <p class="hint" id="batch-pay-note">Approval is requested first; nothing clears until the round closes.</p>
+              <button class="btn btn--primary btn--block" type="submit" data-write>Place order</button>
+              <p class="hint" data-form-note data-default="Orders clear at one fair price after the round closes. Unfilled amounts are refunded when you collect.">Orders clear at one fair price after the round closes. Unfilled amounts are refunded when you collect.</p>
+            </form>
+
+            <div class="panel-divider"></div>
+
+            <form id="form-claim" class="stack-12" data-contract="batchFx" novalidate>
+              <p class="card-kicker subhead">Collect a finished order</p>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="claim-epoch">Round</label>
+                  <input id="claim-epoch" type="text" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <div class="field">
+                  <label for="claim-order">Order number</label>
+                  <input id="claim-order" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+                </div>
+              </div>
+              <button class="btn btn--ghost btn--block" type="submit" data-write>Collect</button>
+              <p class="hint" data-form-note data-default="Collect the trade shown above. You receive your trade and any unused amount is refunded.">Collect the trade shown above. You receive your trade and any unused amount is refunded.</p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="task-aside" aria-label="How the hourly auction works">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">How it works</h2>
+            </div>
+            <div class="panel__body">
+              <ol class="steps">
+                <li>Pick what you're trading.</li>
+                <li>Set your amount and worst rate.</li>
+                <li>Come back after the round closes to collect.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="plain-note">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.9v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            Unfilled amounts are refunded when you collect.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="../index.html" aria-label="Kerb home">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="#E84142"/><g transform="translate(14 14.1) scale(1.12) translate(-13.65 -14)" fill="#fff"><path d="M6.2 7.2h3.6v13.6H6.2z"/><path d="M11.4 12.9 15.5 7.2h4.5l-4.1 5.7z"/><path d="M12.1 20.8 16.6 14.3l4.5 6.5z"/></g></svg>
+            <span class="brand__word">Kerb</span>
+          </a>
+          <p>Digital PKR, an instant desk, an hourly auction, a lending pool, cash advances, and Pakistani stock exposure, on Avalanche Fuji.</p>
+        
+          <p class="foot-built"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.02 25.98h8.03c.7 0 1.15-.76.8-1.37l-4.02-6.89c-.35-.61-1.24-.61-1.6 0l-4.01 6.89c-.35.61.09 1.37.8 1.37Z" fill="#E84142"/><path d="m20.02 11.19-3.3-5.67c-.33-.57-1.17-.57-1.5 0L4.13 24.57c-.36.63.09 1.41.82 1.41h6.6c.7 0 1.35-.37 1.7-.98l6.76-11.6c.4-.68.4-1.53 0-2.21Z" fill="#E84142"/></svg><span>Built on Avalanche</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>Do</h4>
+          <ul>
+            <li><a href="swap.html">Get PKR</a></li>
+            <li><a href="auction.html">Hourly auction</a></li>
+            <li><a href="pools.html">Pools</a></li>
+            <li><a href="earn.html">Lend PKR</a></li>
+            <li><a href="credit.html">Cash advance</a></li>
+            <li><a href="stocks.html">Stocks</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="../index.html">Overview</a></li>
+            <li><a href="../docs.html">How it works</a></li>
+            <li><a href="../demo.html">Offline demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>Testnet software. Not an offer of securities, deposits, or investment advice. Not affiliated with PSX, Upwork, Fiverr, or Payoneer. Illustrative marks only.</p>
+        <p class="nowrap">© <span data-year>2026</span> Kerb, Fuji 43113</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

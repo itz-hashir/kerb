@@ -1,0 +1,258 @@
+/* Kerb app/ — task-page design system.
+   Built on the tokens in ../../assets/styles.css. Adds only what the task
+   pages need: the wallet hub choice cards, the illustrated page hero, and the
+   outcome/step framing that keeps each page in plain language. No literal
+   colours past this comment: every value is a site token. */
+
+:root {
+  --app-hero-ink: var(--accent-deep);
+  --step-dot: var(--accent);
+
+}
+
+/* carried over from the legacy dashboard inline block: panel wiring
+   relies on these (setHidden toggles [hidden]; status line; batch tools) */
+[hidden] { display: none !important; }
+.app-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: -8px 0 20px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  min-height: 1.3em;
+}
+.app-status a { font-family: var(--mono); font-size: 0.76rem; }
+.panel-divider { border-top: 1px solid var(--line); margin: 18px 0; }
+.panel .subhead { margin-bottom: 10px; }
+.peg-panel { display: block; }
+.batch-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; justify-content: space-between; }
+.batch-tools .countdown-block { min-width: 0; }
+.btn[aria-busy="true"] { opacity: 0.72; cursor: progress; }
+@media (max-width: 620px) {
+  .batch-tools { align-items: stretch; }
+}
+
+/* section headings on task pages */
+.app-h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ hero */
+.app-hero {
+  padding-block: clamp(28px, 4vw, 52px) clamp(22px, 3vw, 36px);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(120% 140% at 88% -10%, var(--accent-soft) 0%, transparent 55%),
+    var(--paper);
+}
+.app-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.app-hero__copy { min-width: 0; }
+.app-hero h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  overflow-wrap: break-word;
+}
+.app-hero__lede {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: var(--ink-2);
+  margin: 0 0 20px;
+}
+.app-hero__back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.app-hero__back:hover { color: var(--accent); }
+.app-hero__back svg { width: 15px; height: 15px; }
+.app-hero__art {
+  justify-self: end;
+  width: 100%;
+  max-width: 300px;
+  color: var(--accent);
+}
+.app-hero__art svg { width: 100%; height: auto; display: block; }
+@media (max-width: 760px) {
+  .app-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .app-hero__art { display: none; }
+}
+
+/* ------------------------------------------------- "what you get" chips */
+.outcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 4px;
+}
+.outcome-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--accent-deep);
+  min-width: 0;
+}
+.outcome-chip svg { width: 14px; height: 14px; flex: none; }
+
+/* ------------------------------------------------------- hub: choices */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: transform 140ms ease;
+}
+.choice:hover,
+.choice:focus-visible {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.choice__icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.choice__icon svg { width: 22px; height: 22px; }
+.choice__title {
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.choice__desc { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.choice__go {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.choice__go svg { width: 14px; height: 14px; transition: transform 140ms ease; }
+.choice:hover .choice__go svg { transform: translateX(3px); }
+
+/* --------------------------------------------------- steps (how it works) */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding: 12px 0 12px 40px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.steps li:last-child { border-bottom: 0; }
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------- action panel */
+.task-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .task-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.task-aside { display: grid; gap: 16px; }
+
+.plain-note {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.plain-note svg { width: 16px; height: 16px; flex: none; color: var(--accent); margin-top: 1px; }
+
+.rate-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0;
+}
+.rate-line__big {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.rate-line__sub { font-size: 0.8rem; color: var(--muted); }
+
+/* reduced motion: drop the lifts/slides, keep instant focus rings */
+@media (prefers-reduced-motion: reduce) {
+  .choice,
+  .choice__go svg { transition: none; }
+  .choice:hover { transform: none; }
+}
